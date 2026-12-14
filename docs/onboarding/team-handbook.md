@@ -19,7 +19,7 @@ Think of the website like a building the whole team can work on:
 
 ## See what's live right now
 
-The current live website is here: [mosaic-nextjs.vercel.app](https://mosaic-nextjs.vercel.app)
+The current live website is here: [mosaic-nextjs-zeta.vercel.app](https://mosaic-nextjs-zeta.vercel.app)
 
 Open it any time to see exactly what visitors see today. When you're working on your own copy, that live site is the "before" you're improving on.
 
