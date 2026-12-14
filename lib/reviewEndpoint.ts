@@ -14,19 +14,29 @@ export type ReviewEndpointResult = {
   stripQuery: boolean
 }
 
-// Decides where a review preview sends its notes. A ?review=<token> link
-// wins over a stored token and replaces it.
+// 16 is the note server's minimum token length. The allowlist keeps dot segments,
+// slashes and control characters out of the endpoint path.
+const TOKEN_PATTERN = /^[A-Za-z0-9_-]{16,128}$/
+
+function validToken(token: string | null | undefined): string | null {
+  return token && TOKEN_PATTERN.test(token) ? token : null
+}
+
+// Decides where a review preview sends its notes. A valid ?review=<token> link
+// wins over a stored token and replaces it. Invalid tokens count as no token.
 export function resolveReviewEndpoint({
   baseUrl,
   search,
   storedToken,
 }: ReviewEndpointInput): ReviewEndpointResult {
-  const queryToken = new URLSearchParams(search).get('review')?.trim() || null
-  const token = queryToken ?? storedToken
+  const params = new URLSearchParams(search)
+  const queryToken = validToken(params.get('review'))
+  const stored = validToken(storedToken)
+  const token = queryToken ?? stored
   const base = baseUrl?.trim().replace(/\/+$/, '')
   return {
-    endpoint: base && token ? `${base}/r/${encodeURIComponent(token)}` : null,
+    endpoint: base && token ? `${base}/r/${token}` : null,
     tokenToStore: queryToken && queryToken !== storedToken ? queryToken : null,
-    stripQuery: queryToken !== null,
+    stripQuery: params.has('review'),
   }
 }

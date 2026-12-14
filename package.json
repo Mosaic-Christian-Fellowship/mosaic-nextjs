@@ -28,7 +28,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/sanitize-html": "^2.16.1",
-    "agentation": "file:vendor/agentation-3.1.2-819d69e.tgz",
+    "agentation": "file:vendor/agentation-3.1.2-819d69e-nomap.tgz",
     "eslint": "^9",
     "eslint-config-next": "16.2.3",
     "tailwindcss": "^4",

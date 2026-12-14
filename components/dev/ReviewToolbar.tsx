@@ -38,6 +38,8 @@ export default function ReviewToolbar({ mode, baseUrl }: Props) {
       url.searchParams.delete('review')
       window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash)
     }
+    // localStorage and the address bar exist only in the browser, so the endpoint can't be derived during render without a hydration mismatch.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setEndpoint(result.endpoint)
   }, [mode, baseUrl])
 
