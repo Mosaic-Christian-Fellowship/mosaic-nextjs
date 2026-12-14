@@ -17,7 +17,7 @@ const inter = Inter({
   variable: '--next-inter',
 })
 
-const SITE_URL = 'https://mosaic-nextjs.vercel.app'
+const SITE_URL = 'https://mosaic-nextjs-zeta.vercel.app'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
