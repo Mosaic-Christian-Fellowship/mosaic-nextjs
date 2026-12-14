@@ -52,3 +52,6 @@ docs/handoffs/
 # Maintainer-only migration notes. Documents live infrastructure endpoints and
 # outstanding credential rotations — must never land in this PUBLIC repo.
 docs/onboarding/account-migration-tracker.md
+
+# bun is the package manager (bun.lock); Vercel installs with npm if this file exists
+package-lock.json
