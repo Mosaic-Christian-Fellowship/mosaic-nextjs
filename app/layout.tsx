@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, Poppins } from 'next/font/google'
 import './globals.css'
+import ReviewToolbar from '@/components/dev/ReviewToolbar'
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -50,6 +51,14 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 }
 
+// Local dev, or a preview built from the `review` branch. Never production.
+const reviewToolbarMode =
+  process.env.NODE_ENV !== 'production'
+    ? 'local'
+    : process.env.VERCEL_GIT_COMMIT_REF === 'review'
+      ? 'review'
+      : null
+
 const churchJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Church',
@@ -92,6 +101,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(churchJsonLd) }}
         />
         {children}
+        {reviewToolbarMode && (
+          <ReviewToolbar mode={reviewToolbarMode} baseUrl={process.env.NEXT_PUBLIC_AGENTATION_URL} />
+        )}
       </body>
     </html>
   )
