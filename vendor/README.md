@@ -1,0 +1,3 @@
+# vendor/
+
+`agentation-3.1.2-819d69e.tgz` is a build of Agentation, a page-annotation toolbar, taken from the maintainer's private repo (`kamicrafted/agentation`, commit `819d69e`). It is licensed under PolyForm Shield 1.0.0, and the tarball carries the `LICENSE` file; keep it with any copy. It is a devDependency used only for local development and `review` branch previews. To rebuild it, run `npx -y pnpm@10 install --frozen-lockfile` at the private repo root and `npx -y pnpm@10 build` in `package/` with Node 24, then run `npm pack` there, copy the tarball here under a name that includes the new commit, and update `package.json` and run `bun install`.
