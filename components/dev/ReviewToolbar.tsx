@@ -4,10 +4,10 @@ import dynamic from 'next/dynamic'
 import { useEffect, useState } from 'react'
 import { REVIEW_TOKEN_KEY, resolveReviewEndpoint } from '@/lib/reviewEndpoint'
 
-// next.config.ts sets this flag only for local dev and `review` builds. In other builds the
+// next.config.ts sets this flag only for builds that show the toolbar. In other builds the
 // import() below is dead code, so the agentation chunk is never emitted.
 const Agentation =
-  process.env.NEXT_PUBLIC_REVIEW_TOOLBAR === '1'
+  process.env.NEXT_PUBLIC_REVIEW_TOOLBAR
     ? dynamic(() => import('agentation').then((m) => m.Agentation), { ssr: false })
     : () => null
 
