@@ -18,6 +18,23 @@
   /* Muted grey darkened from #7F838A (3.81:1) to #6B7280 (4.83:1) for WCAG AA body text */
   --color-framer-grey: #6B7280;
 
+  /*
+    Warm scale: one hue (OKLCH 67), tuned from the Figma picks.
+    50 is the page, 100 an alternating band, 200 borders, 300 chip outlines and
+    the warm button, 900 text on warm. 100 can't go darker: #6B7280 and #0066FF
+    text only just reach 4.5:1 on it.
+  */
+  --color-warm-50: #FEF9F5;
+  --color-warm-100: #FFF6ED;
+  --color-warm-200: #ECDDCE;
+  --color-warm-300: #FAC68F;
+  --color-warm-400: #EDA759;
+  --color-warm-500: #D08A35;
+  --color-warm-600: #A76B20;
+  --color-warm-700: #815217;
+  --color-warm-800: #5F3C11;
+  --color-warm-900: #432A0C;
+
   /* Fast start, long soft landing. Used for menus and panels opening and closing. */
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
