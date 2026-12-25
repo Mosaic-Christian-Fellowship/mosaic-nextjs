@@ -23,8 +23,9 @@ const services = [
 export default function PlanVisitSection() {
   return (
     <section className="py-16 md:py-24 px-6">
-      {/* Phones: the photo is the top of the service-times card. From md it moves to its own column. */}
-      <div className="max-w-6xl mx-auto grid md:grid-cols-2 md:grid-rows-[auto_auto_1fr] md:gap-x-16 items-start">
+      {/* Phones: the photo is the top of the service-times card. From lg it moves to its own column
+          and fills the height beside it. Narrower columns would crop one person out. */}
+      <div className="max-w-6xl mx-auto grid lg:grid-cols-2 lg:grid-rows-[auto_auto_1fr] lg:gap-x-16 items-start">
         <div className="mb-8">
           <SectionHeader
             heading="What to Expect on a Sunday"
@@ -34,16 +35,17 @@ export default function PlanVisitSection() {
         <PlaceholderImage
           src="/what-to-expect-sunday.webp"
           label="Two people laughing together in their seats on a Sunday at Mosaic"
-          position="70% 35%"
-          aspectRatio="aspect-[544/257] md:aspect-[544/567]"
-          className="rounded-t-[12px] rounded-b-none md:rounded-2xl md:col-start-2 md:row-start-1 md:row-span-3"
+          position="64% 35%"
+          aspectRatio="aspect-[544/257] lg:aspect-auto"
+          sizes="(min-width: 1024px) 60vw, 100vw"
+          className="rounded-t-[12px] rounded-b-none lg:rounded-2xl lg:col-start-2 lg:row-start-1 lg:row-span-3 lg:self-stretch"
         />
         {/* One joined block: each row overlaps the one above by its 1px border. */}
         <ul className="flex flex-col">
           {services.map((s) => (
             <li
               key={s.time}
-              className="flex flex-col gap-3 p-4 sm:p-5 border border-warm-200 bg-white/80 not-first:-mt-px md:first:rounded-t-[12px] last:rounded-b-[12px]"
+              className="flex flex-col gap-3 p-4 sm:p-5 border border-warm-200 bg-white/80 not-first:-mt-px lg:first:rounded-t-[12px] last:rounded-b-[12px]"
             >
               <p className="sm:text-lg sm:leading-7 text-[#1E2024]">
                 <span className="font-semibold">{s.time}</span>{' '}
@@ -68,7 +70,7 @@ export default function PlanVisitSection() {
         </ul>
         <Link
           href="/im-new"
-          className="mt-8 text-center md:text-left md:justify-self-start text-[#0066FF] font-semibold text-[15px] hover:opacity-70 transition-opacity"
+          className="mt-8 text-center lg:text-left lg:justify-self-start text-[#0066FF] font-semibold text-[15px] hover:opacity-70 transition-opacity"
         >
           More info for first-time visitors →
         </Link>

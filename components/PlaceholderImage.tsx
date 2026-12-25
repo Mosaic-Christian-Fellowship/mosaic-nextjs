@@ -8,6 +8,8 @@ interface Props {
   src?: string
   /** CSS object-position for `src`, when a centered crop cuts someone off. */
   position?: string
+  /** next/image `sizes` for `src`, when the photo isn't in a column from 768px. */
+  sizes?: string
 }
 
 /*
@@ -21,6 +23,7 @@ export default function PlaceholderImage({
   className = '',
   src,
   position,
+  sizes = '(min-width: 768px) 60vw, 100vw',
 }: Props) {
   if (src) {
     return (
@@ -29,7 +32,7 @@ export default function PlaceholderImage({
           src={src}
           alt={label}
           fill
-          sizes="(min-width: 768px) 60vw, 100vw"
+          sizes={sizes}
           className="object-cover"
           style={{ objectPosition: position }}
         />
