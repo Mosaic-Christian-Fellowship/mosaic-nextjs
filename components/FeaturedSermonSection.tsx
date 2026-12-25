@@ -42,11 +42,11 @@ function LargeSermonCard({ sermon }: { sermon: SermonData }) {
             {sermon.seriesName}
           </p>
         )}
-        <h3 className="text-xl md:text-[22px] font-semibold text-[#1E2024] leading-[1.25]">{sermon.title}</h3>
         <p className="text-sm text-[#6B7280] leading-[1.6]">
           {speakerLabel(sermon.speaker) && `${speakerLabel(sermon.speaker)} · `}
           {formatDate(sermon.date)} · {formatDuration(sermon.duration)}
         </p>
+        <h3 className="text-xl md:text-[22px] font-semibold text-[#1E2024] leading-[1.25]">{sermon.title}</h3>
         {sermon.description && (
           <p className="text-sm text-[#6B7280] leading-[1.6] line-clamp-2 mt-1">{sermon.description}</p>
         )}
@@ -98,13 +98,13 @@ function SmallSermonCard({ sermon }: { sermon: SermonData }) {
             {sermon.seriesName}
           </p>
         )}
-        <h4 className="text-[15px] font-semibold text-[#1E2024] leading-[1.3] line-clamp-2">
-          {sermon.title}
-        </h4>
         <p className="text-xs text-[#6B7280] leading-[1.5]">
           {speakerLabel(sermon.speaker) && `${speakerLabel(sermon.speaker)} · `}
           {formatDate(sermon.date)}
         </p>
+        <h4 className="text-[15px] font-semibold text-[#1E2024] leading-[1.3] line-clamp-2">
+          {sermon.title}
+        </h4>
       </div>
     </a>
   )
