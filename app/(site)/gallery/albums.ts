@@ -1,11 +1,68 @@
 export type Photo = { src: string; width: number; height: number; alt: string }
 export type Album = { slug: string; title: string; year: string; cover: Photo; photos: Photo[] }
-/* Photos are a sample of each album on mosaicnj.org/gallery. Alt text describes the event only. */
+/* The 2026 albums come from the church's shared Drive. The rest are a sample of each album on mosaicnj.org/gallery. Alt text describes the event only. */
 function photo(slug: string, file: string, width: number, height: number, alt: string): Photo {
   return { src: `/gallery/${slug}/${file}.webp`, width, height, alt }
 }
 
 export const ALBUMS: Album[] = [
+  {
+    slug: 'womens-retreat-2026',
+    title: 'Women\'s Retreat 2026',
+    year: '2026',
+    cover: photo('womens-retreat-2026', 'cover', 1600, 900, 'Women\'s Retreat 2026'),
+    photos: [
+      photo('womens-retreat-2026', '01', 1600, 900, 'Women\'s Retreat 2026, photo 1'),
+      photo('womens-retreat-2026', '02', 1600, 900, 'Women\'s Retreat 2026, photo 2'),
+      photo('womens-retreat-2026', '03', 1600, 900, 'Women\'s Retreat 2026, photo 3'),
+      photo('womens-retreat-2026', '04', 1600, 900, 'Women\'s Retreat 2026, photo 4'),
+      photo('womens-retreat-2026', '05', 1600, 900, 'Women\'s Retreat 2026, photo 5'),
+      photo('womens-retreat-2026', '06', 1600, 900, 'Women\'s Retreat 2026, photo 6'),
+      photo('womens-retreat-2026', '07', 1600, 900, 'Women\'s Retreat 2026, photo 7'),
+      photo('womens-retreat-2026', '08', 1600, 900, 'Women\'s Retreat 2026, photo 8'),
+      photo('womens-retreat-2026', '09', 1600, 900, 'Women\'s Retreat 2026, photo 9'),
+      photo('womens-retreat-2026', '10', 1600, 900, 'Women\'s Retreat 2026, photo 10'),
+      photo('womens-retreat-2026', '11', 1600, 900, 'Women\'s Retreat 2026, photo 11'),
+      photo('womens-retreat-2026', '12', 1600, 900, 'Women\'s Retreat 2026, photo 12'),
+    ],
+  },
+  {
+    slug: 'mens-retreat-2026',
+    title: 'Men\'s Retreat 2026',
+    year: '2026',
+    cover: photo('mens-retreat-2026', 'cover', 1600, 900, 'Men\'s Retreat 2026'),
+    photos: [
+      photo('mens-retreat-2026', '01', 1600, 900, 'Men\'s Retreat 2026, photo 1'),
+      photo('mens-retreat-2026', '02', 1600, 900, 'Men\'s Retreat 2026, photo 2'),
+      photo('mens-retreat-2026', '03', 1600, 900, 'Men\'s Retreat 2026, photo 3'),
+      photo('mens-retreat-2026', '04', 1600, 900, 'Men\'s Retreat 2026, photo 4'),
+      photo('mens-retreat-2026', '05', 1600, 900, 'Men\'s Retreat 2026, photo 5'),
+      photo('mens-retreat-2026', '06', 1600, 900, 'Men\'s Retreat 2026, photo 6'),
+      photo('mens-retreat-2026', '07', 1600, 900, 'Men\'s Retreat 2026, photo 7'),
+      photo('mens-retreat-2026', '08', 1600, 900, 'Men\'s Retreat 2026, photo 8'),
+      photo('mens-retreat-2026', '09', 1600, 900, 'Men\'s Retreat 2026, photo 9'),
+    ],
+  },
+  {
+    slug: 'ya-retreat-2026',
+    title: 'YA Retreat 2026',
+    year: '2026',
+    cover: photo('ya-retreat-2026', 'cover', 1600, 900, 'YA Retreat 2026'),
+    photos: [
+      photo('ya-retreat-2026', '01', 1600, 900, 'YA Retreat 2026, photo 1'),
+      photo('ya-retreat-2026', '02', 1600, 900, 'YA Retreat 2026, photo 2'),
+      photo('ya-retreat-2026', '03', 1600, 900, 'YA Retreat 2026, photo 3'),
+      photo('ya-retreat-2026', '04', 1600, 900, 'YA Retreat 2026, photo 4'),
+      photo('ya-retreat-2026', '05', 1600, 900, 'YA Retreat 2026, photo 5'),
+      photo('ya-retreat-2026', '06', 1600, 900, 'YA Retreat 2026, photo 6'),
+      photo('ya-retreat-2026', '07', 1600, 900, 'YA Retreat 2026, photo 7'),
+      photo('ya-retreat-2026', '08', 1600, 900, 'YA Retreat 2026, photo 8'),
+      photo('ya-retreat-2026', '09', 1600, 900, 'YA Retreat 2026, photo 9'),
+      photo('ya-retreat-2026', '10', 1600, 900, 'YA Retreat 2026, photo 10'),
+      photo('ya-retreat-2026', '11', 1600, 900, 'YA Retreat 2026, photo 11'),
+      photo('ya-retreat-2026', '12', 1600, 900, 'YA Retreat 2026, photo 12'),
+    ],
+  },
   {
     slug: 'fallbbq2024',
     title: 'Fall BBQ 2024',

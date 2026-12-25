@@ -65,7 +65,7 @@ export default function Hero({
       {/* Phones: the video sits in the upper part so faces clear the text, and fades to
           black behind it. Stops are in px from the bottom, where the text is anchored;
           181px covers the video's lower edge. */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,1)_181px,rgba(0,0,0,0.7)_300px,rgba(0,0,0,0.4)_400px,rgba(0,0,0,0)_480px)] sm:bg-none sm:bg-black/40" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,1)_181px,rgba(0,0,0,0.7)_300px,rgba(0,0,0,0.4)_400px,rgba(0,0,0,0)_480px)] sm:bg-[linear-gradient(to_right,rgba(0,0,0,0.75)_0%,rgba(0,0,0,0.6)_30%,rgba(0,0,0,0)_60%)]" />
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 pt-[104px] pb-6 sm:py-24 w-full">
         <div className="max-w-[300px] sm:max-w-2xl mx-auto sm:mx-0 text-center sm:text-left flex flex-col gap-4 sm:gap-6">

@@ -113,7 +113,11 @@ export default function ImNew() {
       {/* Kids & Family */}
       <section id="for-families" className={`py-16 md:py-20 px-6 ${SECTION_OFFSET}`}>
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-          <PlaceholderImage label="Kids Ministry Photo" aspectRatio="aspect-[4/3]" />
+          <PlaceholderImage
+            src="/im-new/kids-ministry.webp"
+            label="Children's ministry teachers clapping and cheering"
+            aspectRatio="aspect-[4/3]"
+          />
           <div className="flex flex-col gap-6">
             <SectionHeader overline="Families Welcome" heading="Your Kids Are in Good Hands" />
             <p className="text-[#6B7280]">

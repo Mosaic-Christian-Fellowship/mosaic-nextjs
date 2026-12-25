@@ -3,19 +3,20 @@ import Link from 'next/link'
 
 export default function FullWidthBanner() {
   return (
-    <section className="relative py-20 md:py-32 px-6 overflow-hidden">
+    <section className="relative min-h-[660px] md:min-h-[720px] flex items-end pt-20 pb-12 md:pb-16 px-6 overflow-hidden bg-black">
       <Image
-        src="/framer/banner/banner.jpg"
+        src="/home/banner.webp"
         alt=""
         fill
         sizes="100vw"
         priority={false}
-        className="object-cover"
+        className="object-cover object-[64%_50%] md:object-center"
       />
-      <div className="absolute inset-0 bg-black/55" />
+      {/* Dark only behind the text, so the face above it stays clear. */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.85)_0%,rgba(0,0,0,0.7)_35%,rgba(0,0,0,0)_70%)]" />
 
       <div className="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center gap-8">
-        <h2 className="text-2xl md:text-[40px] font-semibold text-white leading-[1.2]">
+        <h2 className="text-2xl md:text-[40px] font-semibold text-white leading-[1.2] text-balance">
           We reach the lost for Christ, embrace them in the Gospel,
           and disciple them to Christ.
         </h2>

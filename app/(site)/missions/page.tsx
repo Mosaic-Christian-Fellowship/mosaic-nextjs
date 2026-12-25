@@ -31,6 +31,17 @@ const CURRENT_TRIPS: { place: string; work: string[]; photo?: string }[] = [
   { place: 'Cambodia', work: ['English Camp', 'Science VBS'] },
 ]
 
+const MISSION_PHOTOS: { src: string; alt: string; position?: string }[] = [
+  { src: '/missions/photos/argentina-team.webp', alt: 'A Mosaic team before a trip to Argentina' },
+  { src: '/missions/photos/ruins.webp', alt: 'A path through old stone ruins' },
+  { src: '/missions/photos/move-for-missions.webp', alt: 'Runners at Move for Missions', position: '60% 50%' },
+  { src: '/missions/photos/market.webp', alt: 'A covered market lined with rugs and textiles' },
+  { src: '/missions/photos/team-selfie.webp', alt: 'A Mosaic team taking a group selfie outdoors' },
+  { src: '/missions/photos/by-the-water.webp', alt: 'A parent and child beside a lake' },
+  { src: '/missions/photos/praying.webp', alt: 'People standing in a circle praying in a small church' },
+  { src: '/missions/photos/packing-meals.webp', alt: 'Volunteers packing meals together' },
+]
+
 const PLACES_SERVED = [
   'U.S.',
   'Mexico',
@@ -120,6 +131,20 @@ export default function Missions() {
         </div>
       </section>
 
+      {/* Photos from trips and outreach */}
+      <section className="py-16 md:py-20 px-6">
+        <div className="max-w-6xl mx-auto flex flex-col gap-12">
+          <SectionHeader heading="Photos from the field" centered />
+          <ul className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+            {MISSION_PHOTOS.map((p) => (
+              <li key={p.src}>
+                <PlaceholderImage src={p.src} label={p.alt} position={p.position} aspectRatio="aspect-[4/3]" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* Barnabas Vision Trips + local outreach */}
       <section className="py-16 md:py-20 px-6">
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-start">
@@ -142,6 +167,11 @@ export default function Missions() {
           </div>
           <div className="flex flex-col gap-6">
             <SectionHeader overline="Close to Home" heading="Local Outreach" />
+            <PlaceholderImage
+              src="/missions/local-outreach.webp"
+              label="A room full of volunteers packing meals"
+              aspectRatio="aspect-[4/3]"
+            />
             <ToFillIn
               items={[
                 {
