@@ -1,3 +1,4 @@
+import { RETIRED_SERIES } from './retired-series'
 import type { PlaylistConfig } from './sermons'
 
 export const YOUTUBE_CHANNEL_ID = 'UCgI1-OGVDlM5cXy0xhllT_w'
@@ -25,25 +26,45 @@ export const APPLE_PODCAST_SHOW_URL =
 // Because the master admits everything, curation happens in the 'excluded' list below,
 // which mirrors the playlists the church itself maintains as non-preaching. Staff can
 // reclassify a video by moving it between playlists in YouTube — no code change needed.
+// If an excluded playlist is deleted from the channel, the sermon sync fails on purpose
+// (the last good archive keeps serving) rather than publishing what that playlist hid.
 export const PLAYLISTS: PlaylistConfig[] = [
   { id: 'UUgI1-OGVDlM5cXy0xhllT_w', name: 'Channel uploads', kind: 'master' },
 
-  // Non-sermon content. 'Non-Sermon Series (YYYY)' are the church's own labels.
-  { id: 'PLTE5RdzlAcPU', name: 'End of Year Recap Videos', kind: 'excluded' },
-  { id: 'PLcVnilxMSYGIBRluW_HNkB3oVLzn2rVqa', name: 'Highlights!', kind: 'excluded' },
-  { id: 'PLf6zW0LhpFkc', name: 'Let\'s Talk', kind: 'excluded' },
-  { id: 'PLXScyIQngEbc', name: 'Non-Sermon Series (2021)', kind: 'excluded' },
-  { id: 'PLMcS9_NrCS4M', name: 'Non-Sermon Series (2023)', kind: 'excluded' },
-  { id: 'PLUwHa_RG4DTQ', name: 'Non-Sermon Series (2024)', kind: 'excluded' },
-  { id: 'PLLk3Ze_LUBWg', name: 'Non-Sermon Series (2025)', kind: 'excluded' },
+  // Non-sermon content.
+  // Was "Let's Talk". Also holds the three "Coffee Met Bagel" teachings, which stay published.
+  {
+    id: 'PLf6zW0LhpFkc',
+    name: 'Reach Embrace Disciple and Podcasts',
+    kind: 'excluded',
+    keep: ['G-otxLExFM4', 'wYUwYane4GY', 'nhAA2wHNw9w'],
+  },
   { id: 'PLcVnilxMSYGLxElwnvRqRXmlAyH4jHi42', name: 'See You Sunday', kind: 'excluded' },
-  { id: 'PLfCPBDaKai00', name: 'Seminars', kind: 'excluded' },
   { id: 'PLcVnilxMSYGLZdeUjrCE8ZPDlLZu6zOEC', name: 'Sermon Clips', kind: 'excluded' },
   { id: 'PLcVnilxMSYGJ9aPoAOxqP6VE1RtAPQnOw', name: 'Testimonies', kind: 'category', slug: 'testimonies' },
   { id: 'PLSyuqxO2rE7s', name: 'Welcome to Mosaic!', kind: 'excluded' },
+  { id: 'PLTeFHD4aBSDk', name: 'Seminars, Events, and Highlights', kind: 'excluded' },
+
+  // Full-length videos the archive has never published and that no excluded playlist on the
+  // channel covers any more. Delete an id to publish that video.
+  {
+    id: 'held-back',
+    name: 'Held back',
+    kind: 'excluded',
+    videoIds: [
+      'S4kQjvScXcU', // Let's Talk: Discipleship (panel)
+      'JUA5iho5saM', // From Strangers to Family (vision video)
+    ],
+  },
 
   // Sermon series, newest first. Adding a new series here is optional — an unlisted
   // series still appears in the archive, it just shows no series name.
+  //
+  // An entry with `videoIds` is a playlist the channel no longer has. It is not fetched;
+  // the ids keep the series name (and `?series=<id>`) on sermons already in the archive.
+  // These entries take precedence over the live playlists.
+  { id: 'PLV7YfeUWx0bU', name: 'Guard and Contend (2026)', kind: 'series' },
+  { id: 'PLEkN7-wwFrmg', name: 'Advent', kind: 'series' },
   { id: 'PLa7MUUaBoWM4', name: 'Different by Design (2026)', kind: 'series' },
   { id: 'PLG6ycQOcF6LA', name: 'Family Series (2026)', kind: 'series' },
   { id: 'PLJ9zQKneZnJ8', name: 'Holy Week Consecrate & Easter (2026)', kind: 'series' },
@@ -53,54 +74,60 @@ export const PLAYLISTS: PlaylistConfig[] = [
   { id: 'PLYul7S3Q4m4k', name: '1 Thessalonians (2025)', kind: 'series' },
   { id: 'PLDl3KhJZdQ-8', name: 'Advent & New Years Eve (2025)', kind: 'series' },
   { id: 'PLcVnilxMSYGI3tJD8kfKVO8JdTDuw416N', name: 'Healing, Anchoring, Thriving (2025)', kind: 'series' },
-  { id: 'PLKjuun3vlVUc', name: 'Holy Week Consecrate & Easter (2025)', kind: 'series' },
+  { id: 'PLKjuun3vlVUc', name: 'Holy Week Consecrate & Easter (2025)', kind: 'series', videoIds: RETIRED_SERIES['PLKjuun3vlVUc'] },
   { id: 'PLOnz-mzXgTP0', name: 'Missions Month (2025)', kind: 'series' },
-  { id: 'PLOzuzO5YDkjA', name: 'Mosaic Vision Series (2025)', kind: 'series' },
+  { id: 'PLOzuzO5YDkjA', name: 'Mosaic Vision Series (2025)', kind: 'series', videoIds: RETIRED_SERIES['PLOzuzO5YDkjA'] },
   { id: 'PLYDsYYw1YC18', name: 'Nehemiah (2025)', kind: 'series' },
   { id: 'PLD_nH7f2HsPM', name: 'Unfamiliar Prophets (2025)', kind: 'series' },
-  { id: 'PLYGZgP4MNkzM', name: 'Advent & New Years Eve (2024)', kind: 'series' },
-  { id: 'PLQITjbKVnt6E', name: 'Consecrate Holy Week (2024)', kind: 'series' },
-  { id: 'PLLGSE5sfHUGc', name: 'Family Series (2024)', kind: 'series' },
-  { id: 'PLf5F-jvWPyhU', name: 'Holy Week Consecrate & Easter (2024)', kind: 'series' },
+  { id: 'PLYGZgP4MNkzM', name: 'Advent & New Years Eve (2024)', kind: 'series', videoIds: RETIRED_SERIES['PLYGZgP4MNkzM'] },
+  { id: 'PLQITjbKVnt6E', name: 'Consecrate Holy Week (2024)', kind: 'series', videoIds: RETIRED_SERIES['PLQITjbKVnt6E'] },
+  { id: 'PLLGSE5sfHUGc', name: 'Family Series (2024)', kind: 'series', videoIds: RETIRED_SERIES['PLLGSE5sfHUGc'] },
+  { id: 'PLf5F-jvWPyhU', name: 'Holy Week Consecrate & Easter (2024)', kind: 'series', videoIds: RETIRED_SERIES['PLf5F-jvWPyhU'] },
   { id: 'PLWXgtIhUMlyw', name: 'Life in the Spirit (2024)', kind: 'series' },
-  { id: 'PLaM1vaCuCtnk', name: 'Missions Month (2024)', kind: 'series' },
-  { id: 'PLKyLHz1fl-wU', name: 'Mosaic Vision Series (2024)', kind: 'series' },
+  { id: 'PLaM1vaCuCtnk', name: 'Missions Month (2024)', kind: 'series', videoIds: RETIRED_SERIES['PLaM1vaCuCtnk'] },
+  { id: 'PLKyLHz1fl-wU', name: 'Mosaic Vision Series (2024)', kind: 'series', videoIds: RETIRED_SERIES['PLKyLHz1fl-wU'] },
   { id: 'PLcal0yONxVxU', name: 'Realign (2024)', kind: 'series' },
-  { id: 'PLSqnYMYZ-eTc', name: 'Victory Reimagined: Joshua (2024)', kind: 'series' },
-  { id: 'PLMGRL4ZFRW10', name: 'Advent & New Years Eve (2023)', kind: 'series' },
-  { id: 'PLYNdXsSeXsLg', name: 'Family Series (2023)', kind: 'series' },
+  { id: 'PLSqnYMYZ-eTc', name: 'Victory Reimagined: Joshua (2024)', kind: 'series', videoIds: RETIRED_SERIES['PLSqnYMYZ-eTc'] },
+  { id: 'PLMGRL4ZFRW10', name: 'Advent & New Years Eve (2023)', kind: 'series', videoIds: RETIRED_SERIES['PLMGRL4ZFRW10'] },
+  { id: 'PLYNdXsSeXsLg', name: 'Family Series (2023)', kind: 'series', videoIds: RETIRED_SERIES['PLYNdXsSeXsLg'] },
   { id: 'PLB9gSTDKU_lE', name: 'Great Faith (2023)', kind: 'series' },
-  { id: 'PLfvHkNjYHdIQ', name: 'Holy Week Consecrate & Easter (2023)', kind: 'series' },
-  { id: 'PLSl2an-2snc8', name: 'Missions Month (2023)', kind: 'series' },
-  { id: 'PLNcK-9YE-Fas', name: 'Mosaic Vision Series (2023)', kind: 'series' },
+  { id: 'PLfvHkNjYHdIQ', name: 'Holy Week Consecrate & Easter (2023)', kind: 'series', videoIds: RETIRED_SERIES['PLfvHkNjYHdIQ'] },
+  { id: 'PLSl2an-2snc8', name: 'Missions Month (2023)', kind: 'series', videoIds: RETIRED_SERIES['PLSl2an-2snc8'] },
+  { id: 'PLNcK-9YE-Fas', name: 'Mosaic Vision Series (2023)', kind: 'series', videoIds: RETIRED_SERIES['PLNcK-9YE-Fas'] },
   { id: 'PLPE_S_FZOWgk', name: 'Reconnecting with God: Psalms (2023)', kind: 'series' },
   { id: 'PLJlTufgtJg_c', name: 'The Unforgotten Church (2023)', kind: 'series' },
-  { id: 'PLYNttBQCGfj8', name: 'Christmas (2022)', kind: 'series' },
-  { id: 'PLcVnilxMSYGJ1peaxVCbERsviSnNHrqZU', name: 'Community (2022)', kind: 'series' },
-  { id: 'PLVGvO8G1YnoY', name: 'Consecrate Holy Week (2022)', kind: 'series' },
+  { id: 'PLYNttBQCGfj8', name: 'Christmas (2022)', kind: 'series', videoIds: RETIRED_SERIES['PLYNttBQCGfj8'] },
+  { id: 'PLcVnilxMSYGJ1peaxVCbERsviSnNHrqZU', name: 'Community (2022)', kind: 'series', videoIds: RETIRED_SERIES['PLcVnilxMSYGJ1peaxVCbERsviSnNHrqZU'] },
+  { id: 'PLVGvO8G1YnoY', name: 'Consecrate Holy Week (2022)', kind: 'series', videoIds: RETIRED_SERIES['PLVGvO8G1YnoY'] },
   { id: 'PLUNfqU1TR3x8', name: 'Discipleship (2022)', kind: 'series' },
-  { id: 'PLcVnilxMSYGJDSH5-Des6MbXJToUeEuwO', name: 'Hebrews (2022)', kind: 'series' },
-  { id: 'PLMi20rrQBXpo', name: 'Holy Week Consecrate (2022)', kind: 'series' },
-  { id: 'PLcVnilxMSYGJbMQwmKoeiT4g8SCJI8_Md', name: 'Jeremiah: Return to the Promise (2022)', kind: 'series' },
-  { id: 'PLbprPDypTTZo', name: 'Missions Month (2022)', kind: 'series' },
-  { id: 'PLcVnilxMSYGK7QtZXH3YQgDakfolV9U32', name: 'Serving Series (2022)', kind: 'series' },
-  { id: 'PLbOH4US-Tw0k', name: 'Advent & New Years Eve (2021)', kind: 'series' },
-  { id: 'PLECJkxJ_z9Cs', name: 'Church Reclaimed (2021)', kind: 'series' },
+  { id: 'PLcVnilxMSYGJDSH5-Des6MbXJToUeEuwO', name: 'Hebrews (2022)', kind: 'series', videoIds: RETIRED_SERIES['PLcVnilxMSYGJDSH5-Des6MbXJToUeEuwO'] },
+  { id: 'PLMi20rrQBXpo', name: 'Holy Week Consecrate (2022)', kind: 'series', videoIds: RETIRED_SERIES['PLMi20rrQBXpo'] },
+  { id: 'PLcVnilxMSYGJbMQwmKoeiT4g8SCJI8_Md', name: 'Jeremiah: Return to the Promise (2022)', kind: 'series', videoIds: RETIRED_SERIES['PLcVnilxMSYGJbMQwmKoeiT4g8SCJI8_Md'] },
+  { id: 'PLbprPDypTTZo', name: 'Missions Month (2022)', kind: 'series', videoIds: RETIRED_SERIES['PLbprPDypTTZo'] },
+  { id: 'PLcVnilxMSYGK7QtZXH3YQgDakfolV9U32', name: 'Serving Series (2022)', kind: 'series', videoIds: RETIRED_SERIES['PLcVnilxMSYGK7QtZXH3YQgDakfolV9U32'] },
+  { id: 'PLbOH4US-Tw0k', name: 'Advent & New Years Eve (2021)', kind: 'series', videoIds: RETIRED_SERIES['PLbOH4US-Tw0k'] },
+  { id: 'PLECJkxJ_z9Cs', name: 'Church Reclaimed (2021)', kind: 'series', videoIds: RETIRED_SERIES['PLECJkxJ_z9Cs'] },
   { id: 'PLMh4Ot45dyVI', name: 'Gospel Clarity (2021)', kind: 'series' },
   { id: 'PLaxrd2yJUuEU', name: 'Salt & Light (2021)', kind: 'series' },
-  { id: 'PLa-GlOEGxJeI', name: 'The Book of James (2021)', kind: 'series' },
+  { id: 'PLa-GlOEGxJeI', name: 'The Book of James (2021)', kind: 'series', videoIds: RETIRED_SERIES['PLa-GlOEGxJeI'] },
   { id: 'PLMCPCoi_qtzg', name: 'The Wedding Supper of the Lamb (2021)', kind: 'series' },
-  { id: 'PLJmS7BXn341o', name: 'Christmas (2020)', kind: 'series' },
-  { id: 'PLbR3iNZ3rgSI', name: 'Emotionally Healthy Spirituality (2020)', kind: 'series' },
-  { id: 'PLciR4CFSN74o', name: 'Mosaic Vision Series (2020)', kind: 'series' },
-  { id: 'PLTsG_ul83PKE', name: 'Philemon (2020)', kind: 'series' },
+  { id: 'PLJmS7BXn341o', name: 'Christmas (2020)', kind: 'series', videoIds: RETIRED_SERIES['PLJmS7BXn341o'] },
+  { id: 'PLbR3iNZ3rgSI', name: 'Emotionally Healthy Spirituality (2020)', kind: 'series', videoIds: RETIRED_SERIES['PLbR3iNZ3rgSI'] },
+  { id: 'PLciR4CFSN74o', name: 'Mosaic Vision Series (2020)', kind: 'series', videoIds: RETIRED_SERIES['PLciR4CFSN74o'] },
+  { id: 'PLTsG_ul83PKE', name: 'Philemon (2020)', kind: 'series', videoIds: RETIRED_SERIES['PLTsG_ul83PKE'] },
   { id: 'PLWLmfEoQLnBY', name: 'Visions of Hope in the Fire (2020)', kind: 'series' },
-  { id: 'PLcVnilxMSYGIJ9kSij-mS2W-eMB-ShIyc', name: 'Coffee Met Bagel - Relationship Series', kind: 'series' },
-  { id: 'PLVKPZdhxtwf0', name: 'Consecrate (January 2023)', kind: 'series' },
-  { id: 'PLEEZHSXW_DOs', name: 'Consecrate (January 2024)', kind: 'series' },
-  { id: 'PLJd9DrfRRU6I', name: 'Consecrate (January 2025)', kind: 'series' },
-  { id: 'PLMxfLl6LX2oc', name: 'Consecrate (January 2026)', kind: 'series' },
-  { id: 'PLcVnilxMSYGKQFAS8xgW0HhCZ8CVwWULL', name: 'Devotional Series', kind: 'series' },
+  { id: 'PLcVnilxMSYGIJ9kSij-mS2W-eMB-ShIyc', name: 'Coffee Met Bagel - Relationship Series', kind: 'series', videoIds: RETIRED_SERIES['PLcVnilxMSYGIJ9kSij-mS2W-eMB-ShIyc'] },
+  { id: 'PLVKPZdhxtwf0', name: 'Consecrate (January 2023)', kind: 'series', videoIds: RETIRED_SERIES['PLVKPZdhxtwf0'] },
+  { id: 'PLEEZHSXW_DOs', name: 'Consecrate (January 2024)', kind: 'series', videoIds: RETIRED_SERIES['PLEEZHSXW_DOs'] },
+  { id: 'PLJd9DrfRRU6I', name: 'Consecrate (January 2025)', kind: 'series', videoIds: RETIRED_SERIES['PLJd9DrfRRU6I'] },
+  { id: 'PLMxfLl6LX2oc', name: 'Consecrate (January 2026)', kind: 'series', videoIds: RETIRED_SERIES['PLMxfLl6LX2oc'] },
+  { id: 'PLcVnilxMSYGKQFAS8xgW0HhCZ8CVwWULL', name: 'Devotional Series', kind: 'series', videoIds: RETIRED_SERIES['PLcVnilxMSYGKQFAS8xgW0HhCZ8CVwWULL'] },
   { id: 'PLcVnilxMSYGJvNAPRGXzi32iLlTjfa7M8', name: 'Ministry Magnified', kind: 'series' },
   { id: 'PLcVnilxMSYGINcBu-kvqP7vsZr36fbcIY', name: 'Mosaic Community', kind: 'series' },
+
+  // Broader groupings the church created in September 2026. They only name sermons that no
+  // entry above has already claimed.
+  { id: 'PLJ0VA9-3CK0c', name: 'Victory Reimagined', kind: 'series' },
+  { id: 'PLBSa_5IiJNGw', name: 'Short Sermon Series', kind: 'series' },
+  { id: 'PLDOf9OfnIZ7w', name: 'Book of the Bible Sermons', kind: 'series' },
 ]

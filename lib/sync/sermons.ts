@@ -34,6 +34,13 @@ export interface PlaylistConfig {
    * (`videos:<slug>`) and the URL segment (`/messages/<slug>`).
    */
   slug?: string
+  /**
+   * Fixed membership. When set, the playlist is not fetched from YouTube: a retired
+   * series (the playlist is gone) or a hand-kept exclusion list.
+   */
+  videoIds?: string[]
+  /** Only for 'excluded': videos in this playlist that stay published. */
+  keep?: string[]
 }
 
 export interface SermonData {
@@ -64,6 +71,14 @@ export interface SyncSermonsResult {
   series: SeriesData[]
   /** Videos routed out of the sermon archive into their own collection, keyed by slug. */
   categories: Record<string, SermonData[]>
+  /** Ids of series and category playlists that YouTube no longer has; they were skipped. */
+  missingPlaylists: string[]
+}
+
+// Only a 404 means the playlist is gone. Quota, auth and server errors must fail the sync so
+// that the last good data keeps serving.
+function isMissingPlaylist(err: unknown): boolean {
+  return (err as { status?: number } | null)?.status === 404
 }
 
 function toSermonData(
@@ -106,7 +121,8 @@ export async function syncSermons(playlists: PlaylistConfig[]): Promise<SyncSerm
     }
   }
 
-  if (!masterPlaylist) return { sermons: [], series: [], categories: {} }
+  const missingPlaylists: string[] = []
+  if (!masterPlaylist) return { sermons: [], series: [], categories: {}, missingPlaylists }
 
   // 1. Build the union of master + all series playlist items, deduped by videoId.
   //    Master items take precedence; series mapping uses first-encountered series.
@@ -118,8 +134,24 @@ export async function syncSermons(playlists: PlaylistConfig[]): Promise<SyncSerm
     allItemsMap.set(item.videoId, item)
   }
 
+  // Retired series go first so sermons already in the archive keep their series.
   for (const sp of seriesPlaylists) {
-    const items = await fetchPlaylistItems(sp.id)
+    for (const videoId of sp.videoIds ?? []) {
+      if (!videoToSeries.has(videoId)) videoToSeries.set(videoId, { id: sp.id, name: sp.name })
+    }
+  }
+
+  for (const sp of seriesPlaylists) {
+    if (sp.videoIds) continue
+    let items: PlaylistItem[]
+    try {
+      items = await fetchPlaylistItems(sp.id)
+    } catch (err) {
+      if (!isMissingPlaylist(err)) throw err
+      console.error(`syncSermons: series playlist ${sp.id} returned 404, skipped`)
+      missingPlaylists.push(sp.id)
+      continue
+    }
     for (const item of items) {
       if (!videoToSeries.has(item.videoId)) {
         videoToSeries.set(item.videoId, { id: sp.id, name: sp.name })
@@ -133,8 +165,23 @@ export async function syncSermons(playlists: PlaylistConfig[]): Promise<SyncSerm
   // 2. Drop anything that appears in an excluded playlist (clips, highlights, testimonies).
   const excludedIds = new Set<string>()
   for (const ep of excludedPlaylists) {
-    const items = await fetchPlaylistItems(ep.id)
-    for (const item of items) excludedIds.add(item.videoId)
+    if (ep.videoIds) {
+      for (const id of ep.videoIds) excludedIds.add(id)
+      continue
+    }
+    let items: PlaylistItem[]
+    try {
+      items = await fetchPlaylistItems(ep.id)
+    } catch (err) {
+      if (!isMissingPlaylist(err)) throw err
+      // Carrying on would publish everything this playlist was hiding.
+      throw new Error(
+        `Excluded playlist ${ep.id} returned 404. Update lib/sync/config.ts before syncing.`
+      )
+    }
+    for (const item of items) {
+      if (!ep.keep?.includes(item.videoId)) excludedIds.add(item.videoId)
+    }
   }
   let droppedExcluded = 0
   for (const id of excludedIds) {
@@ -164,18 +211,17 @@ export async function syncSermons(playlists: PlaylistConfig[]): Promise<SyncSerm
         videoToSeries.delete(item.videoId)
       }
     } catch (err) {
+      if (!isMissingPlaylist(err)) throw err
       // A deleted or privated playlist 404s. Letting that throw would take the
       // whole sermon sync down — which is precisely how the archive silently
       // stopped updating for months. Skip the slug instead: the cron then
       // writes no key for it, so the last good collection keeps serving.
-      console.error(
-        `syncSermons: category "${cp.name}" (${cp.slug}) failed to load:`,
-        err instanceof Error ? err.message : err
-      )
+      console.error(`syncSermons: category playlist ${cp.id} (${cp.slug}) returned 404, skipped`)
+      missingPlaylists.push(cp.id)
     }
   }
 
-  if (allItemsMap.size === 0) return { sermons: [], series: [], categories: {} }
+  if (allItemsMap.size === 0) return { sermons: [], series: [], categories: {}, missingPlaylists }
 
   // 3. Fetch full video details for the union.
   const allItems = Array.from(allItemsMap.values())
@@ -238,7 +284,7 @@ export async function syncSermons(playlists: PlaylistConfig[]): Promise<SyncSerm
       .sort((a, b) => b.date.localeCompare(a.date))
   }
 
-  return { sermons, series, categories }
+  return { sermons, series, categories, missingPlaylists }
 }
 
 function titleOverlap(a: string, b: string): number {

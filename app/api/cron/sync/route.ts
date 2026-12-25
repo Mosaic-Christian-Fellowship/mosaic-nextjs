@@ -15,7 +15,10 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
-  const results: Record<string, { success: boolean; count?: number; error?: string }> = {}
+  const results: Record<
+    string,
+    { success: boolean; count?: number; error?: string; missingPlaylists?: string[] }
+  > = {}
 
   // Always: Event sync
   try {
@@ -49,7 +52,7 @@ export async function GET(req: NextRequest) {
   // 04:00 ET in winter, so the window never opened and sermons silently stopped syncing.
   // The cron is the throttle now; don't reintroduce a time gate here.
   try {
-    const { sermons, series, categories } = await syncSermons(PLAYLISTS)
+    const { sermons, series, categories, missingPlaylists } = await syncSermons(PLAYLISTS)
 
     // Spotify enrichment — runs in its own try/catch so failure doesn't break sermon sync
     let enrichedSermons = sermons
@@ -81,7 +84,7 @@ export async function GET(req: NextRequest) {
     }
 
     await kvSetSyncStatus('sermons', true, { itemCount: enrichedSermons.length })
-    results.sermons = { success: true, count: enrichedSermons.length }
+    results.sermons = { success: true, count: enrichedSermons.length, missingPlaylists }
   } catch (err) {
     const msg = err instanceof Error ? err.message : 'Unknown error'
     console.error('Sermon sync failed:', msg)
@@ -108,8 +111,11 @@ export async function GET(req: NextRequest) {
     results.podcast = { success: false, error: msg }
   }
 
-  return NextResponse.json({
-    results,
-    syncedAt: new Date().toISOString(),
-  })
+  // A failed source answers 500 so the run shows as failed in Vercel's cron logs. The
+  // other sources have still been written.
+  const failed = Object.values(results).some((r) => !r.success)
+  return NextResponse.json(
+    { results, syncedAt: new Date().toISOString() },
+    { status: failed ? 500 : 200 }
+  )
 }

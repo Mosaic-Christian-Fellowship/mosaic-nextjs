@@ -6,6 +6,21 @@ function getApiKey(): string {
   return key
 }
 
+// The API key is in the URL, so no error thrown from here may carry the URL or the
+// underlying fetch error.
+async function ytFetch(path: string): Promise<Response> {
+  let res: Response
+  try {
+    res = await fetch(`${YT_BASE}/${path}`)
+  } catch {
+    throw new Error('YouTube API request failed (network)')
+  }
+  if (!res.ok) {
+    throw Object.assign(new Error(`YouTube API error: ${res.status}`), { status: res.status })
+  }
+  return res
+}
+
 export interface PlaylistItem {
   videoId: string
   title: string
@@ -35,8 +50,7 @@ export async function fetchPlaylistItems(playlistId: string): Promise<PlaylistIt
     })
     if (pageToken) params.set('pageToken', pageToken)
 
-    const res = await fetch(`${YT_BASE}/playlistItems?${params}`)
-    if (!res.ok) throw new Error(`YouTube API error: ${res.status}`)
+    const res = await ytFetch(`playlistItems?${params}`)
     const json = await res.json()
 
     for (const item of json.items ?? []) {
@@ -90,8 +104,7 @@ export async function fetchVideoDetails(videoIds: string[]): Promise<VideoDetail
       key: getApiKey(),
     })
 
-    const res = await fetch(`${YT_BASE}/videos?${params}`)
-    if (!res.ok) throw new Error(`YouTube API error: ${res.status}`)
+    const res = await ytFetch(`videos?${params}`)
     const json = await res.json()
 
     for (const item of json.items ?? []) {
@@ -128,8 +141,7 @@ export async function checkLiveStream(channelId: string): Promise<LiveStreamStat
     key: getApiKey(),
   })
 
-  const res = await fetch(`${YT_BASE}/search?${params}`)
-  if (!res.ok) throw new Error(`YouTube API error: ${res.status}`)
+  const res = await ytFetch(`search?${params}`)
   const json = await res.json()
 
   if (json.items && json.items.length > 0) {
