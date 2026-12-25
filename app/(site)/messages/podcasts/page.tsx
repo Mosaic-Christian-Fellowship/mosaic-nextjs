@@ -81,7 +81,7 @@ export default async function Podcasts({
         </div>
       </PageHero>
 
-      <section id={LIST_ANCHOR} className="py-20 px-6 bg-white scroll-mt-24">
+      <section id={LIST_ANCHOR} className="py-16 md:py-20 px-6 bg-white scroll-mt-24">
         <div className="max-w-6xl mx-auto flex flex-col gap-12">
           <SectionHeader
             overline="Podcast"

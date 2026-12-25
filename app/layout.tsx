@@ -17,7 +17,7 @@ const inter = Inter({
   variable: '--next-inter',
 })
 
-const SITE_URL = 'https://mosaic-nextjs.vercel.app'
+const SITE_URL = 'https://mosaic-nextjs-zeta.vercel.app'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -51,13 +51,9 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 }
 
-// Local dev, or a preview built from the `review` branch. Never production.
-const reviewToolbarMode =
-  process.env.NODE_ENV !== 'production'
-    ? 'local'
-    : process.env.VERCEL_GIT_COMMIT_REF === 'review'
-      ? 'review'
-      : null
+// Set by next.config.ts: 'local', 'review', or empty for no toolbar.
+const toolbarFlag = process.env.NEXT_PUBLIC_REVIEW_TOOLBAR
+const reviewToolbarMode = toolbarFlag === 'local' || toolbarFlag === 'review' ? toolbarFlag : null
 
 const churchJsonLd = {
   '@context': 'https://schema.org',

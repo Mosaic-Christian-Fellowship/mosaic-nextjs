@@ -63,7 +63,7 @@ export default function Internships() {
       />
 
       {/* Goal */}
-      <section className="py-20 px-6 bg-[#FFFFFF]">
+      <section className="py-16 md:py-20 px-6 bg-[#FFFFFF]">
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
           <div className="flex flex-col gap-6">
             <SectionHeader overline="Goal" heading="To raise up and develop future men and women for church planting and ministry" />
@@ -91,7 +91,7 @@ export default function Internships() {
       </section>
 
       {/* Pillars */}
-      <section className="py-20 px-6">
+      <section className="py-16 md:py-20 px-6">
         <div className="max-w-6xl mx-auto flex flex-col gap-12">
           <SectionHeader overline="3 Pillars of Internship" heading="Learn, watch, and do" centered />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -115,7 +115,7 @@ export default function Internships() {
       </section>
 
       {/* To fill in */}
-      <section className="py-20 px-6 bg-[#FFFFFF]">
+      <section className="py-16 md:py-20 px-6 bg-[#FFFFFF]">
         <div className="max-w-3xl mx-auto flex flex-col gap-6">
           <SectionHeader overline="Interested?" heading="What you'd want to know before applying" />
           <ToFillIn

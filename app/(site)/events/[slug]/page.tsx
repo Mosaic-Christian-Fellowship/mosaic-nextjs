@@ -75,19 +75,19 @@ function SanityLandingView({ page }: { page: LandingPage }) {
   return (
     <div>
       <PageHero title={page.heroHeading || page.title} subtitle={page.heroSubtext} align="center" />
-      <section className="py-20 px-6">
+      <section className="py-16 md:py-20 px-6">
         <div className="max-w-3xl mx-auto prose prose-lg">
           {page.body && <PortableText value={page.body} />}
         </div>
       </section>
       {page.ctaType && page.ctaType !== 'none' && page.ctaType === 'external-link' && page.ctaUrl && (
-        <section className="py-20 px-6 bg-[#F5F5F7]">
+        <section className="py-16 md:py-20 px-6 bg-[#F5F5F7]">
           <div className="max-w-lg mx-auto text-center">
             <a
               href={page.ctaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-[#0066FF] text-white font-semibold px-10 py-4 rounded-[10px] text-lg hover:bg-[#0041A2] transition-colors inline-block"
+              className="bg-[#0066FF] text-white font-semibold px-10 py-4 rounded-[10px] text-base md:text-lg hover:bg-[#0041A2] transition-colors inline-block"
             >
               {page.ctaText || 'Learn More'}
             </a>
@@ -125,7 +125,7 @@ function PcoEventView({ event }: { event: EventData }) {
                   {event.recurrenceDescription}
                 </span>
               )}
-              <h1 className="text-[32px] md:text-[44px] font-semibold leading-[1.15] tracking-[-0.02em] text-[#1E2024]">
+              <h1 className="text-[28px] md:text-[44px] font-semibold leading-[1.15] tracking-[-0.02em] text-[#1E2024]">
                 {event.name}
               </h1>
               {summary && (

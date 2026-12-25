@@ -54,7 +54,7 @@ function CommunityCard({ card }: { card: Card }) {
 
       <div className="relative z-20 flex h-full flex-col justify-end p-6">
         <h3
-          className="font-sans text-[22px] font-semibold tracking-[-0.04em] text-[#F3F4F5] leading-[1.15]"
+          className="font-sans text-xl md:text-[22px] font-semibold tracking-[-0.04em] text-[#F3F4F5] leading-[1.15]"
         >
           {card.title}
         </h3>
@@ -176,9 +176,9 @@ export default function StageOfLife() {
   const dotCount = maxIndex + 1
 
   return (
-    <section className="py-20 md:py-24 overflow-hidden bg-white">
+    <section className="py-16 md:py-24 overflow-hidden bg-white">
       <div className="mx-auto max-w-[1200px] px-4 md:px-8 mb-8 flex items-end justify-between gap-4">
-        <h2 className="text-[30px] md:text-[40px] font-semibold tracking-[-0.02em] text-[#1E2024] leading-[1.15]">
+        <h2 className="text-2xl md:text-[40px] font-semibold tracking-[-0.02em] text-[#1E2024] leading-[1.15]">
           Meet Our Community
         </h2>
         <div className="flex items-center gap-2 shrink-0">

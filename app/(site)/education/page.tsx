@@ -198,7 +198,7 @@ export default function Education() {
       </section>
 
       {/* Ministries */}
-      <section className="py-20 px-6 bg-[#FFFFFF]">
+      <section className="py-16 md:py-20 px-6 bg-[#FFFFFF]">
         <div className="max-w-6xl mx-auto flex flex-col gap-16">
           <SectionHeader overline="Children and Youth" heading="Our ministries by age" centered />
           {MINISTRIES.map((m, i) => (
@@ -222,7 +222,7 @@ export default function Education() {
                 <span className="w-fit text-sm font-semibold px-3 py-1 rounded-full bg-[#0066FF]/10 text-[#0041A2]">
                   {m.ages}
                 </span>
-                <h3 className="text-2xl md:text-3xl font-bold text-[#1E2024] [text-wrap:balance]">{m.name}</h3>
+                <h3 className="text-xl md:text-3xl font-bold text-[#1E2024] [text-wrap:balance]">{m.name}</h3>
                 <p className="text-[#6B7280] leading-relaxed [text-wrap:pretty]">{m.about}</p>
                 <ul className="flex flex-col gap-1 text-[#1E2024] font-medium">
                   {m.times.map((t) => (
@@ -274,13 +274,13 @@ export default function Education() {
       </section>
 
       {/* SODA */}
-      <section id="soda" className="py-20 px-6 scroll-mt-24">
+      <section id="soda" className="py-16 md:py-20 px-6 scroll-mt-24">
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center">
           <div className="flex flex-col gap-4">
             <span className="w-fit text-sm font-semibold px-3 py-1 rounded-full bg-[#0066FF]/10 text-[#0041A2]">
               College
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#1E2024] [text-wrap:balance]">
+            <h2 className="text-2xl md:text-4xl font-bold text-[#1E2024] [text-wrap:balance]">
               SODA (Sons and Daughters)
             </h2>
             <p className="text-[#6B7280] leading-relaxed [text-wrap:pretty]">
@@ -316,7 +316,7 @@ export default function Education() {
       </section>
 
       {/* FAQ */}
-      <section className="py-20 px-6 bg-[#FFFFFF]">
+      <section className="py-16 md:py-20 px-6 bg-[#FFFFFF]">
         <div className="max-w-3xl mx-auto flex flex-col gap-8">
           <SectionHeader overline="FAQs" heading="Questions parents ask" centered />
           <FaqAccordion items={FAQS} />

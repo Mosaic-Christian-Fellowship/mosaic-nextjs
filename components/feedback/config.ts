@@ -25,10 +25,15 @@ export const WIDGET_ATTR = 'data-feedback-widget'
 export const REVIEW_BRANCH = 'review'
 
 /**
- * The widget and its API exist on the review branch's preview deploy only.
- * `FEEDBACK_DEV=1` turns them on for local development.
+ * Off by default: Agentation (components/dev/ReviewToolbar.tsx) replaced this widget
+ * on 2026-12-14. `FEEDBACK_WIDGET=1` turns it back on, on the review branch's preview
+ * deploy only. `FEEDBACK_DEV=1` turns it on for local development.
  */
 export function feedbackEnabled(env: Record<string, string | undefined> = process.env): boolean {
   if (env.FEEDBACK_DEV === '1') return true
-  return env.VERCEL_ENV === 'preview' && env.VERCEL_GIT_COMMIT_REF === REVIEW_BRANCH
+  return (
+    env.FEEDBACK_WIDGET === '1' &&
+    env.VERCEL_ENV === 'preview' &&
+    env.VERCEL_GIT_COMMIT_REF === REVIEW_BRANCH
+  )
 }

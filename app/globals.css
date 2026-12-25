@@ -17,6 +17,9 @@
   --color-framer-lime: #D2F944;
   /* Muted grey darkened from #7F838A (3.81:1) to #6B7280 (4.83:1) for WCAG AA body text */
   --color-framer-grey: #6B7280;
+
+  /* Fast start, long soft landing. Used for menus and panels opening and closing. */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /*

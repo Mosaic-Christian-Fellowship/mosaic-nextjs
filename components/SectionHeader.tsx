@@ -14,7 +14,7 @@ export default function SectionHeader({ overline, heading, subtext, centered = f
           {overline}
         </span>
       )}
-      <h2 className="text-[28px] md:text-[34px] font-semibold text-[#1E2024] leading-[1.2]">
+      <h2 className="text-2xl md:text-[34px] font-semibold text-[#1E2024] leading-[1.2]">
         {heading}
       </h2>
       {subtext && (

@@ -28,7 +28,7 @@ const OTHER_WAYS = [
 /*
   The "Generosity at Mosaic" copy lives in the hero rather than in a section
   below it. Previously the hero carried a one-line framing statement and the
-  real message sat in the first section — which meant two stacked `py-20`
+  real message sat in the first section — which meant two stacked `py-16 md:py-20`
   sections and a 160px gap before "Other Ways to Give". One hero plus one
   section removes the gap without needing a special-case margin.
 */
@@ -41,7 +41,7 @@ export default function Give() {
         subtitle="Your giving funds the ministries, outreach, and community programs that make Mosaic possible. It supports our staff, our building, our children's programming, and the missions work we do locally and globally."
       >
         <div className="flex flex-col items-start gap-6 max-w-2xl">
-          <p className="text-white/80 text-lg leading-relaxed">
+          <p className="text-white/80 text-base md:text-lg leading-relaxed">
             We believe generosity is less about an amount and more about a posture — a
             willingness to hold our resources with open hands.
           </p>
@@ -51,7 +51,7 @@ export default function Give() {
               type="button"
               disabled
               aria-disabled="true"
-              className="bg-[#0066FF] text-white font-semibold px-10 py-4 min-h-11 rounded-full text-lg transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+              className="bg-[#0066FF] text-white font-semibold px-10 py-4 min-h-11 rounded-full text-base md:text-lg transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
             >
               Give Now
             </button>
@@ -67,7 +67,7 @@ export default function Give() {
         </div>
       </PageHero>
 
-      <section className="py-20 px-6 bg-white">
+      <section className="py-16 md:py-20 px-6 bg-white">
         <div className="max-w-6xl mx-auto flex flex-col gap-8">
           <SectionHeader heading="Other Ways to Give" />
           <div className="@container">

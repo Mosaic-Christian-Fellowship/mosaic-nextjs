@@ -40,6 +40,8 @@ export const HERO_FALLBACK = {
   cta1: { text: 'Plan your visit', href: '/im-new' },
   cta2: { text: 'Watch past sermons', href: '/messages/sermons' },
   videoUrl: '/hero-video.mp4',
+  // Square cut of the same footage for phones. Built by scripts/hero-mobile-video.sh.
+  mobileVideoUrl: '/hero-video-mobile.mp4',
 } as const
 
 const clean = (v: unknown): string | null =>

@@ -29,7 +29,7 @@ export default function Counseling() {
         subtitle="If you or someone you know is looking for counseling, reach out. We'll help you get connected."
       />
 
-      <section className="py-20 px-6 bg-[#FFFFFF]">
+      <section className="py-16 md:py-20 px-6 bg-[#FFFFFF]">
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
           <div className="flex flex-col gap-6">
             <SectionHeader overline="Our Partnership" heading="Lighthouse Counseling Network" />
@@ -70,7 +70,7 @@ export default function Counseling() {
         </div>
       </section>
 
-      <section className="py-20 px-6">
+      <section className="py-16 md:py-20 px-6">
         <div className="max-w-3xl mx-auto flex flex-col gap-6">
           <SectionHeader overline="Getting Started" heading="What to expect when you reach out" />
           <ToFillIn

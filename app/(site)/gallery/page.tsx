@@ -72,7 +72,7 @@ export default function Gallery() {
               <p className="text-sm font-semibold uppercase tracking-wide text-[#0066FF]">{a.year}</p>
               <h2
                 id={`${a.slug}-heading`}
-                className="text-2xl md:text-3xl font-bold text-[#1E2024] [text-wrap:balance]"
+                className="text-xl md:text-3xl font-bold text-[#1E2024] [text-wrap:balance]"
               >
                 {a.title}
               </h2>
