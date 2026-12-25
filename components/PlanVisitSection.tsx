@@ -5,59 +5,58 @@ import PlaceholderImage from './PlaceholderImage'
 const services = [
   {
     time: '9:30 AM',
-    badge: 'Full service',
+    label: 'Full Service',
     tags: ["Children's Ministry", 'All Education Ministries'],
   },
   {
     time: '11:30 AM',
-    badge: 'Full service',
+    label: 'Full Service + Livestream',
     tags: ["Children's Ministry", 'All Education Ministries', 'YouTube Livestream'],
   },
   {
     time: '1:30 PM',
-    badge: 'General audience',
+    label: 'General Audience',
     note: "No children's or education programming at this service.",
   },
 ]
 
 export default function PlanVisitSection() {
   return (
-    <section className="py-16 md:py-24 px-6 bg-white">
+    <section className="py-16 md:py-24 px-6">
       <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-start">
         <div className="flex flex-col gap-8">
           <SectionHeader
-            overline="Plan Your Visit"
             heading="What to Expect on a Sunday"
             subtext="Sundays at Mosaic are relaxed, welcoming, and centered on what matters. Here's what's available at each service."
           />
-          <div className="flex flex-col gap-4">
+          {/* One joined block: each row overlaps the one above by its 1px border. */}
+          <ul className="flex flex-col">
             {services.map((s) => (
-              <div
+              <li
                 key={s.time}
-                className="p-5 rounded-[12px] border border-[#E5E7EB] bg-white flex flex-col gap-3"
+                className="flex flex-col gap-3 p-5 border border-warm-200 bg-white/80 not-first:-mt-px first:rounded-t-[12px] last:rounded-b-[12px]"
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-lg font-semibold text-[#1E2024]">{s.time}</span>
-                  <span className="text-xs font-medium text-[#6B7280] bg-[#F5F5F7] px-3 py-1 rounded-full">
-                    {s.badge}
-                  </span>
-                </div>
+                <p className="text-lg leading-7 text-[#1E2024]">
+                  <span className="font-semibold">{s.time}</span> —{' '}
+                  {/* inline-block: on a narrow phone the label moves down whole */}
+                  <span className="inline-block">{s.label}</span>
+                </p>
                 {s.tags && (
-                  <div className="flex flex-wrap gap-2">
+                  <ul className="flex flex-wrap gap-2">
                     {s.tags.map((t) => (
-                      <span
+                      <li
                         key={t}
-                        className="text-xs font-semibold text-[#0041A2] bg-[#0066FF]/10 px-3 py-1 rounded-full"
+                        className="px-3 py-2 rounded-full border border-warm-300 text-xs font-semibold text-warm-900"
                       >
                         {t}
-                      </span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 )}
                 {s.note && <p className="text-sm text-[#6B7280] leading-[1.6]">{s.note}</p>}
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
           <Link
             href="/im-new"
             className="text-[#0066FF] font-semibold text-[15px] hover:opacity-70 transition-opacity"
@@ -65,7 +64,8 @@ export default function PlanVisitSection() {
             More info for first-time visitors →
           </Link>
         </div>
-        <PlaceholderImage label="Sunday Service" aspectRatio="aspect-[4/3]" />
+        {/* Waiting on a church photo: pass its path as `src` and describe it in `label`. */}
+        <PlaceholderImage label="Sunday Service" aspectRatio="aspect-[4/3] md:aspect-[544/567]" />
       </div>
     </section>
   )

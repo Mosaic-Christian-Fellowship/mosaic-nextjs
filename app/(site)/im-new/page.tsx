@@ -102,7 +102,7 @@ export default function ImNew() {
       <JumpLinks links={JUMP_LINKS} label="Sections of this page" />
 
       {/* What a Typical Sunday Looks Like */}
-      <section id="what-to-expect" className={`py-16 md:py-20 px-6 bg-[#FFFFFF] ${SECTION_OFFSET}`}>
+      <section id="what-to-expect" className={`py-16 md:py-20 px-6 ${SECTION_OFFSET}`}>
         <div className="max-w-6xl mx-auto flex flex-col gap-10">
           <SectionHeader overline="What to Expect" heading="What a typical Sunday looks like" centered />
 
@@ -111,7 +111,7 @@ export default function ImNew() {
       </section>
 
       {/* Kids & Family */}
-      <section id="for-families" className={`py-16 md:py-20 px-6 bg-[#FFFFFF] ${SECTION_OFFSET}`}>
+      <section id="for-families" className={`py-16 md:py-20 px-6 ${SECTION_OFFSET}`}>
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
           <PlaceholderImage label="Kids Ministry Photo" aspectRatio="aspect-[4/3]" />
           <div className="flex flex-col gap-6">
@@ -154,7 +154,7 @@ export default function ImNew() {
       </section>
 
       {/* Ways to get to know Mosaic */}
-      <section id="your-journey" className={`py-16 md:py-20 px-6 bg-[#FFFFFF] ${SECTION_OFFSET}`}>
+      <section id="your-journey" className={`py-16 md:py-20 px-6 ${SECTION_OFFSET}`}>
         <div className="max-w-5xl mx-auto flex flex-col gap-8">
           <SectionHeader overline="Your Journey" heading="Ways to get to know Mosaic" centered />
           <p className="text-[#6B7280] text-center">
@@ -220,7 +220,7 @@ export default function ImNew() {
       </section>
 
       {/* Connect with Us */}
-      <section id="connect" className={`py-16 md:py-20 px-6 bg-[#F5F5F7] ${SECTION_OFFSET}`}>
+      <section id="connect" className={`py-16 md:py-20 px-6 bg-warm-100 ${SECTION_OFFSET}`}>
         <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           <div className="flex flex-col gap-6">
             <SectionHeader overline="We'd Love to Hear From You" heading="Connect with Us" />

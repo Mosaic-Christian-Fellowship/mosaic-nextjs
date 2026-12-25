@@ -81,7 +81,7 @@ function SanityLandingView({ page }: { page: LandingPage }) {
         </div>
       </section>
       {page.ctaType && page.ctaType !== 'none' && page.ctaType === 'external-link' && page.ctaUrl && (
-        <section className="py-16 md:py-20 px-6 bg-[#F5F5F7]">
+        <section className="py-16 md:py-20 px-6 bg-warm-100">
           <div className="max-w-lg mx-auto text-center">
             <a
               href={page.ctaUrl}
@@ -104,7 +104,7 @@ function PcoEventView({ event }: { event: EventData }) {
   const showDescription = descriptionPlain && descriptionPlain !== summary
 
   return (
-    <div className="bg-white">
+    <div>
       <section className="px-6 md:px-8 pt-12 md:pt-16 pb-8">
         <div className="mx-auto max-w-[1000px]">
           <Link

@@ -76,7 +76,7 @@ export default function PlanVisitForm() {
   }
 
   /*
-    White fill against the section's #F5F5F7 ground, so a field reads as
+    White fill against the section's warm-100 ground, so a field reads as
     somewhere to type rather than as another panel. #D1D5DB borders instead of
     #E5E7EB: the lighter grey disappeared against the tint. Corners are 8px —
     enough to match the site, not so much that a one-line input reads as a pill.

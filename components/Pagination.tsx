@@ -23,9 +23,9 @@ export default function Pagination({ page, totalPages, basePath, anchor, label }
   const hrefFor = (n: number) => (n === 1 ? `${basePath}${suffix}` : `${basePath}?page=${n}${suffix}`)
 
   const linkClass =
-    'px-5 py-2.5 min-h-11 inline-flex items-center rounded-full border border-[#E5E7EB] text-sm font-semibold text-[#1E2024] hover:border-[#0066FF] hover:text-[#0066FF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] focus-visible:ring-offset-2'
+    'px-5 py-2.5 min-h-11 inline-flex items-center rounded-full border border-[#E5E7EB] bg-white text-sm font-semibold text-[#1E2024] hover:border-[#0066FF] hover:text-[#0066FF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] focus-visible:ring-offset-2'
   const disabledClass =
-    'px-5 py-2.5 min-h-11 inline-flex items-center rounded-full border border-[#E5E7EB] text-sm font-semibold text-[#6B7280] opacity-50 cursor-not-allowed'
+    'px-5 py-2.5 min-h-11 inline-flex items-center rounded-full border border-[#E5E7EB] bg-white text-sm font-semibold text-[#6B7280] opacity-50 cursor-not-allowed'
 
   return (
     <nav className="flex items-center justify-between gap-4" aria-label={`${label} pagination`}>
