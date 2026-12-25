@@ -15,13 +15,13 @@ type Card = {
 }
 
 const cards: Card[] = [
-  { image: '/framer/stage-of-life/SxhzxV8ao1HtFEGdS1v6nT8KFw.jpg', title: 'Formation Groups', href: '/connect' },
+  { image: '/community/formation-groups.webp', title: 'Formation Groups', href: '/connect' },
   { image: '/community/education.webp', title: 'Education Department', href: '#' },
   { image: '/community/ministries.webp', title: 'Ministries Directory', href: '/connect' },
   { image: '/community/team.webp', title: 'Mosaic Team', href: '/about' },
   { image: '/community/gallery.webp', title: 'Community Gallery', href: '#' },
   { image: '/community/testimonies.webp', title: 'Testimonies', href: '/messages/testimonies' },
-  { image: '/framer/stage-of-life/psZwfs8AeLrbTtHECDGwhd6rx0.jpg', title: 'Resources', href: '#' },
+  { image: '/community/resources.webp', title: 'Resources', href: '#' },
   { image: '/community/academy.webp', title: 'Discipleship Academy', href: '#' },
   { image: '/community/sermons.webp', title: 'Sermons', href: '/messages/sermons' },
 ]
