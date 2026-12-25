@@ -312,7 +312,7 @@ describe('syncSermons', () => {
             { videoId: 'sermon', title: '"Calling" by Pastor Dave Park', publishedAt: '2026-06-07T00:00:00Z', position: 0 },
           ]
         }
-        if (plId === 'PLtestimony') throw new Error('YouTube API error: 404')
+        if (plId === 'PLtestimony') throw Object.assign(new Error('YouTube API error: 404'), { status: 404 })
         return []
       })
       mockedYt.fetchVideoDetails.mockResolvedValue([
@@ -429,5 +429,45 @@ describe('syncSermons', () => {
       expect(result.sermons.map((s) => s.id)).toEqual(['sermon'])
       expect(result.categories.testimonies.map((v) => v.id)).toEqual(['t1'])
     })
+  })
+})
+
+describe('syncSermons when a playlist cannot be loaded', () => {
+  const failing = (badId: string, status: number) => {
+    mockedYt.fetchPlaylistItems.mockImplementation(async (plId) => {
+      if (plId === badId) throw Object.assign(new Error(`YouTube API error: ${status}`), { status })
+      if (plId === 'PLmaster') {
+        return [{ videoId: 'v1', title: 'Sermon', publishedAt: '2026-01-04T00:00:00Z', position: 0 }]
+      }
+      return []
+    })
+    mockedYt.fetchVideoDetails.mockResolvedValue([
+      { id: 'v1', title: 'Sermon', description: '', thumbnail: 't', durationSeconds: 1800 },
+    ])
+  }
+  const playlists: PlaylistConfig[] = [
+    ...PLAYLISTS,
+    { id: 'PLhidden', name: 'Clips', kind: 'excluded' },
+  ]
+
+  it('skips a series playlist that is gone and still returns the sermons', async () => {
+    failing('PLseries1', 404)
+
+    const result = await syncSermons(playlists)
+
+    expect(result.sermons.map((s) => s.id)).toEqual(['v1'])
+    expect(result.missingPlaylists).toEqual(['PLseries1'])
+  })
+
+  it('fails when an excluded playlist is gone, so its videos are not published', async () => {
+    failing('PLhidden', 404)
+
+    await expect(syncSermons(playlists)).rejects.toThrow(/PLhidden/)
+  })
+
+  it('does not treat a server error on a series playlist as a missing playlist', async () => {
+    failing('PLseries1', 503)
+
+    await expect(syncSermons(playlists)).rejects.toThrow(/503/)
   })
 })

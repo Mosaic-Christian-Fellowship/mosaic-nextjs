@@ -4,16 +4,19 @@ import { GET } from '@/app/api/cron/sync/route'
 import * as sermonSync from '@/lib/sync/sermons'
 import * as eventSync from '@/lib/sync/events'
 import * as groupSync from '@/lib/sync/groups'
+import * as podcastSync from '@/lib/sync/podcast'
 import * as kv from '@/lib/kv'
 
 vi.mock('@/lib/sync/sermons')
 vi.mock('@/lib/sync/events')
 vi.mock('@/lib/sync/groups')
+vi.mock('@/lib/sync/podcast')
 vi.mock('@/lib/kv')
 
 const mockedSermons = vi.mocked(sermonSync)
 const mockedEvents = vi.mocked(eventSync)
 const mockedGroups = vi.mocked(groupSync)
+const mockedPodcast = vi.mocked(podcastSync)
 const mockedKv = vi.mocked(kv)
 
 const SECRET = 'test-cron-secret'
@@ -27,10 +30,16 @@ beforeEach(() => {
   vi.clearAllMocks()
   vi.stubEnv('CRON_SECRET', SECRET)
 
-  mockedSermons.syncSermons.mockResolvedValue({ sermons: [], series: [], categories: {} })
+  mockedSermons.syncSermons.mockResolvedValue({
+      sermons: [],
+      series: [],
+      categories: {},
+      missingPlaylists: [],
+    })
   mockedSermons.enrichWithSpotify.mockImplementation(async (s) => s)
   mockedEvents.syncEvents.mockResolvedValue([])
   mockedGroups.syncGroups.mockResolvedValue([])
+  mockedPodcast.syncPodcastEpisodes.mockResolvedValue([])
   mockedKv.kvSet.mockResolvedValue(undefined)
   mockedKv.kvSetSyncStatus.mockResolvedValue(undefined)
 })
@@ -60,7 +69,7 @@ describe('GET /api/cron/sync', () => {
 
       expect(res.status).toBe(200)
       expect(mockedSermons.syncSermons).toHaveBeenCalledTimes(1)
-      expect(body.results.sermons).toEqual({ success: true, count: 0 })
+      expect(body.results.sermons).toMatchObject({ success: true, count: 0 })
     }
 
     vi.useRealTimers()
@@ -71,6 +80,7 @@ describe('GET /api/cron/sync', () => {
       sermons: [{ id: 'v1' }] as never,
       series: [{ id: 's1' }] as never,
       categories: {},
+      missingPlaylists: [],
     })
     mockedSermons.enrichWithSpotify.mockImplementation(async (s) => s)
 
@@ -86,7 +96,7 @@ describe('GET /api/cron/sync', () => {
     const res = await GET(request())
     const body = await res.json()
 
-    expect(res.status).toBe(200)
+    expect(res.status).toBe(500)
     expect(body.results.events.success).toBe(true)
     expect(body.results.groups.success).toBe(true)
     expect(body.results.sermons).toEqual({ success: false, error: 'YouTube down' })
@@ -97,6 +107,7 @@ describe('GET /api/cron/sync', () => {
       sermons: [{ id: 'v1' }] as never,
       series: [],
       categories: {},
+      missingPlaylists: [],
     })
     mockedSermons.enrichWithSpotify.mockRejectedValue(new Error('Spotify down'))
 
@@ -112,6 +123,7 @@ describe('GET /api/cron/sync', () => {
       sermons: [],
       series: [],
       categories: { testimonies: [{ id: 't1' }] as never },
+      missingPlaylists: [],
     })
 
     const res = await GET(request())
@@ -122,7 +134,12 @@ describe('GET /api/cron/sync', () => {
   })
 
   it('does not fail the run when there are no categories', async () => {
-    mockedSermons.syncSermons.mockResolvedValue({ sermons: [], series: [], categories: {} })
+    mockedSermons.syncSermons.mockResolvedValue({
+      sermons: [],
+      series: [],
+      categories: {},
+      missingPlaylists: [],
+    })
 
     const res = await GET(request())
 
@@ -137,6 +154,7 @@ describe('GET /api/cron/sync', () => {
         bad: [{ id: 'b1' }] as never,
         good: [{ id: 'g1' }] as never,
       },
+      missingPlaylists: [],
     })
     mockedKv.kvSet.mockImplementation(async (key: string) => {
       if (key === 'videos:bad') throw new Error('Redis down')
@@ -145,9 +163,18 @@ describe('GET /api/cron/sync', () => {
     const res = await GET(request())
     const body = await res.json()
 
-    expect(body.results.sermons).toEqual({ success: true, count: 0 })
+    expect(body.results.sermons).toMatchObject({ success: true, count: 0 })
     expect(body.results['videos:bad']).toEqual({ success: false, error: 'Redis down' })
     expect(mockedKv.kvSet).toHaveBeenCalledWith('videos:good', [{ id: 'g1' }])
     expect(body.results['videos:good']).toEqual({ success: true, count: 1 })
+  })
+
+  it('answers 500 when a source fails, so the failed run is visible', async () => {
+    mockedSermons.syncSermons.mockRejectedValue(new Error('YouTube API error: 403'))
+
+    const res = await GET(request())
+
+    expect(res.status).toBe(500)
+    expect((await res.json()).results.sermons.success).toBe(false)
   })
 })
