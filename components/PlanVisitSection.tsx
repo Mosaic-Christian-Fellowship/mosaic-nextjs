@@ -35,8 +35,8 @@ export default function PlanVisitSection() {
           src="/what-to-expect-sunday.webp"
           label="Two people laughing together in their seats on a Sunday at Mosaic"
           position="70% 35%"
-          aspectRatio="aspect-[544/257] md:aspect-[544/567]"
-          className="rounded-t-[12px] rounded-b-none md:rounded-2xl md:col-start-2 md:row-start-1 md:row-span-3"
+          aspectRatio="aspect-[544/257] md:aspect-auto"
+          className="rounded-t-[12px] rounded-b-none md:rounded-2xl md:col-start-2 md:row-start-1 md:row-span-3 md:self-stretch"
         />
         {/* One joined block: each row overlaps the one above by its 1px border. */}
         <ul className="flex flex-col">
