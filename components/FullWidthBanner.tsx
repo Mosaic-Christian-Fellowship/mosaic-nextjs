@@ -21,7 +21,7 @@ export default function FullWidthBanner() {
         </h2>
         <Link
           href="/about"
-          className="inline-flex items-center h-[50px] px-8 bg-[#0066FF] text-white text-[15px] font-semibold rounded-[10px] hover:brightness-110 transition-[filter]"
+          className="inline-flex items-center h-[50px] px-8 bg-warm-300 btn-sheen text-warm-900 text-[15px] font-semibold rounded-[10px] hover:brightness-110 transition-[filter]"
         >
           Get to know us
         </Link>

@@ -110,7 +110,7 @@ export default function Hero({
           <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap gap-3 pt-2">
             <Link
               href={cta1.href}
-              className="inline-flex items-center justify-center h-[46px] sm:h-[50px] px-8 bg-[#0066FF] text-white text-sm sm:text-[15px] font-semibold rounded-[10px] hover:brightness-110 transition-[filter]"
+              className="inline-flex items-center justify-center h-[46px] sm:h-[50px] px-8 bg-[#0066FF] btn-sheen [--sheen-size:75%_28px] [--sheen-at:50%_-14px] text-white text-sm sm:text-[15px] font-semibold rounded-[10px] hover:brightness-110 transition-[filter]"
             >
               {cta1.text}
             </Link>

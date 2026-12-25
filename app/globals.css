@@ -91,6 +91,20 @@ h3 {
   }
 }
 
+/*
+  Light falling on the top edge of a button. Set the button's own color with a
+  bg-* class. --sheen-size and --sheen-at move the light: a button with white
+  text needs a shallower one, so the label keeps 4.5:1 contrast.
+*/
+.btn-sheen {
+  background-image: radial-gradient(
+    var(--sheen-size, 86% 302%) at var(--sheen-at, 50% -76%),
+    rgb(255 255 255 / 0.9),
+    rgb(255 255 255 / 0)
+  );
+  background-blend-mode: overlay;
+}
+
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
