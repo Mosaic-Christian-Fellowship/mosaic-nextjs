@@ -1,5 +1,6 @@
 import SectionHeader from './SectionHeader'
 import MoreLink from './MoreLink'
+import { SpotifyIcon, YouTubeIcon } from './BrandIcons'
 import { kvGet } from '@/lib/kv'
 import { formatDate, formatDuration, type SermonData } from '@/lib/api'
 import { speakerLabel } from '@/lib/parsers'
@@ -55,8 +56,10 @@ function LargeSermonCard({ sermon }: { sermon: SermonData }) {
             href={`https://youtube.com/watch?v=${sermon.youtubeId}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center h-10 px-5 bg-[#0066FF] text-white text-sm font-semibold rounded-[10px] hover:brightness-110 transition-[filter]"
+            aria-label={`Watch ${sermon.title} on YouTube`}
+            className="inline-flex items-center gap-2 h-11 px-5 bg-[#0066FF] text-white text-sm font-semibold rounded-[10px] hover:brightness-110 transition-[filter]"
           >
+            <YouTubeIcon className="size-4" />
             Watch
           </a>
           {sermon.spotifyUrl && (
@@ -64,9 +67,11 @@ function LargeSermonCard({ sermon }: { sermon: SermonData }) {
               href={sermon.spotifyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center h-10 px-5 border border-[#E5E7EB] text-[#1E2024] text-sm font-semibold rounded-[10px] hover:bg-[#F5F5F7] transition-colors"
+              aria-label={`Listen to ${sermon.title} on Spotify`}
+              className="inline-flex items-center gap-2 h-11 px-5 border border-[#E5E7EB] text-[#1E2024] text-sm font-semibold rounded-[10px] hover:bg-[#F5F5F7] transition-colors"
             >
-              Listen on Spotify
+              <SpotifyIcon className="size-4" />
+              Listen
             </a>
           )}
         </div>
