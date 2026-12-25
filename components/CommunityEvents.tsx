@@ -4,7 +4,7 @@ import MoreLink from '@/components/MoreLink'
 import EventCover from '@/components/EventCover'
 import EventDateBadge from '@/components/EventDateBadge'
 import { getUpcomingEvents } from '@/lib/events-store'
-import { displayableLocation, eventBadge, formatEventWhen, plainText } from '@/lib/events'
+import { displayableLocation, eventBadge, formatEventDates, formatEventTimes, plainText } from '@/lib/events'
 
 type Event = {
   id: string
@@ -13,6 +13,7 @@ type Event = {
   image: string | null
   href: string
   date?: string
+  time?: string | null
   badge?: ReturnType<typeof eventBadge>
   location?: string
 }
@@ -53,7 +54,8 @@ async function getHomepageEvents(): Promise<Event[]> {
       description: e.summary || plainText(e.description),
       image: e.imageUrl,
       href: `/events/${e.id}`,
-      date: formatEventWhen(e),
+      date: formatEventDates(e),
+      time: formatEventTimes(e),
       badge: eventBadge(e),
       location: displayableLocation(e.location) ?? undefined,
     }))
@@ -109,8 +111,9 @@ function BentoCard({ event, size }: { event: Event; size: 'large' | 'small' }) {
           className={`absolute inset-0 hidden flex-col justify-end gap-2 bg-gradient-to-t from-black/85 via-black/60 to-black/35 p-4 md:flex lg:p-6 ${reveal}`}
         >
           {(event.date || event.location) && (
-            <p className="text-[14px] font-medium leading-snug text-white/85">
-              {[event.date, event.location].filter(Boolean).join(' · ')}
+            <p className="text-[14px] leading-snug text-white/85">
+              <span className="font-medium">{event.date}</span>
+              {[event.time, event.location].filter(Boolean).map((part) => ` · ${part}`)}
             </p>
           )}
           <div className="flex items-center justify-between gap-4">
@@ -148,7 +151,11 @@ function BentoCard({ event, size }: { event: Event; size: 'large' | 'small' }) {
       {/* Phones have no hover, so the title sits under the cover. */}
       <div className="md:hidden">
         <h3 className="text-[17px] font-semibold leading-[1.3] text-[#1E2024]">{event.title}</h3>
-        {event.date && <p className="mt-0.5 text-[14px] text-[#6B7280]">{event.date}</p>}
+        {event.date && (
+          <p className="mt-0.5 text-[14px] text-[#6B7280]">
+            {[event.date, event.time].filter(Boolean).join(' · ')}
+          </p>
+        )}
       </div>
     </Link>
   )
