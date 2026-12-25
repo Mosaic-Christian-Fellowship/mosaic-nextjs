@@ -1,5 +1,6 @@
 import SectionHeader from './SectionHeader'
 import MoreLink from './MoreLink'
+import BentoTile from './BentoTile'
 import { SpotifyIcon, YouTubeIcon } from './BrandIcons'
 import { kvGet } from '@/lib/kv'
 import { formatDate, formatDuration, type SermonData } from '@/lib/api'
@@ -18,100 +19,100 @@ async function getLatestSermons(): Promise<SermonData[]> {
   }
 }
 
-function LargeSermonCard({ sermon }: { sermon: SermonData }) {
+function SermonActions({ sermon, className = '' }: { sermon: SermonData; className?: string }) {
+  const button = `inline-flex items-center gap-2 h-11 px-5 text-sm font-semibold rounded-[10px] ${className}`
+
   return (
-    <article className="rounded-[12px] border border-[#E5E7EB] overflow-hidden bg-white flex flex-col h-full">
+    <>
       <a
         href={`https://youtube.com/watch?v=${sermon.youtubeId}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="block group"
+        aria-label={`Watch ${sermon.title} on YouTube`}
+        className={`${button} bg-[#0066FF] text-white hover:brightness-110 transition-[filter]`}
       >
+        <YouTubeIcon className="size-4" />
+        Watch
+      </a>
+      {sermon.spotifyUrl && (
+        <a
+          href={sermon.spotifyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Listen to ${sermon.title} on Spotify`}
+          className={`${button} border border-[#E5E7EB] bg-white text-[#1E2024] hover:bg-[#F5F5F7] transition-colors`}
+        >
+          <SpotifyIcon className="size-4" />
+          Listen
+        </a>
+      )}
+    </>
+  )
+}
+
+function SermonTile({
+  sermon,
+  size,
+  stretch = false,
+}: {
+  sermon: SermonData
+  size: 'large' | 'small'
+  stretch?: boolean
+}) {
+  const isLarge = size === 'large'
+  const speaker = speakerLabel(sermon.speaker)
+  const meta = [
+    speaker,
+    formatDate(sermon.date),
+    isLarge ? formatDuration(sermon.duration) : null,
+  ]
+    .filter(Boolean)
+    .join(' · ')
+
+  return (
+    <BentoTile
+      size={size}
+      href={`https://youtube.com/watch?v=${sermon.youtubeId}`}
+      external
+      cover={
         <img
           src={sermon.thumbnail}
-          alt={sermon.title}
+          alt=""
           width={640}
           height={360}
           loading="lazy"
           decoding="async"
-          className="w-full aspect-video object-cover group-hover:opacity-95 transition-opacity"
+          className="absolute inset-0 h-full w-full object-cover"
         />
-      </a>
-      <div className="p-6 flex flex-col gap-2 flex-1">
-        {sermon.seriesName && (
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#0066FF]">
-            {sermon.seriesName}
-          </p>
-        )}
-        <p className="text-sm text-[#6B7280] leading-[1.6]">
-          {speakerLabel(sermon.speaker) && `${speakerLabel(sermon.speaker)} · `}
-          {formatDate(sermon.date)} · {formatDuration(sermon.duration)}
-        </p>
-        <h3 className="text-xl md:text-[22px] font-semibold text-[#1E2024] leading-[1.25]">{sermon.title}</h3>
-        {sermon.description && (
-          <p className="text-sm text-[#6B7280] leading-[1.6] line-clamp-2 mt-1">{sermon.description}</p>
-        )}
-        <div className="flex gap-3 mt-auto pt-4">
-          <a
-            href={`https://youtube.com/watch?v=${sermon.youtubeId}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Watch ${sermon.title} on YouTube`}
-            className="inline-flex items-center gap-2 h-11 px-5 bg-[#0066FF] text-white text-sm font-semibold rounded-[10px] hover:brightness-110 transition-[filter]"
-          >
-            <YouTubeIcon className="size-4" />
-            Watch
-          </a>
-          {sermon.spotifyUrl && (
-            <a
-              href={sermon.spotifyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Listen to ${sermon.title} on Spotify`}
-              className="inline-flex items-center gap-2 h-11 px-5 border border-[#E5E7EB] text-[#1E2024] text-sm font-semibold rounded-[10px] hover:bg-[#F5F5F7] transition-colors"
-            >
-              <SpotifyIcon className="size-4" />
-              Listen
-            </a>
+      }
+      revealOnHover
+      detailsOnTouch
+      stretch={stretch}
+      eyebrow={sermon.seriesName}
+      meta={meta}
+      title={sermon.title}
+      clampTitle
+      description={isLarge ? sermon.description : undefined}
+      actions={
+        isLarge ? <SermonActions sermon={sermon} className="focus-visible:outline-white" /> : undefined
+      }
+      caption={
+        <div className="flex flex-col gap-1">
+          {sermon.seriesName && (
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#0066FF]">
+              {sermon.seriesName}
+            </p>
+          )}
+          <p className="text-[14px] text-[#6B7280]">{meta}</p>
+          <h3 className="text-[17px] font-semibold leading-[1.3] text-[#1E2024]">{sermon.title}</h3>
+          {isLarge && (
+            <div className="mt-2 flex flex-wrap gap-3">
+              <SermonActions sermon={sermon} />
+            </div>
           )}
         </div>
-      </div>
-    </article>
-  )
-}
-
-function SmallSermonCard({ sermon }: { sermon: SermonData }) {
-  return (
-    <a
-      href={`https://youtube.com/watch?v=${sermon.youtubeId}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group h-full rounded-[12px] border border-[#E5E7EB] overflow-hidden bg-white flex flex-col"
-    >
-      <img
-        src={sermon.thumbnail}
-        alt={sermon.title}
-        width={320}
-        height={180}
-        loading="lazy"
-        decoding="async"
-        className="w-full aspect-video object-cover group-hover:opacity-95 transition-opacity"
-      />
-      <div className="p-4 flex flex-col gap-1.5 flex-1">
-        {sermon.seriesName && (
-          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#0066FF]">
-            {sermon.seriesName}
-          </p>
-        )}
-        <p className="text-xs text-[#6B7280] leading-[1.5]">
-          {speakerLabel(sermon.speaker) && `${speakerLabel(sermon.speaker)} · `}
-          {formatDate(sermon.date)}
-        </p>
-        <h4 className="text-[15px] font-semibold text-[#1E2024] leading-[1.3] line-clamp-2">
-          {sermon.title}
-        </h4>
-      </div>
-    </a>
+      }
+    />
   )
 }
 
@@ -159,16 +160,22 @@ export default async function FeaturedSermonSection() {
           </div>
         </div>
 
+        {/* Two smaller messages: the latest stretches beside them. Fewer: equal tiles. */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-[10px]">
-          <div className={rest.length > 0 ? 'md:col-span-8 md:row-span-2' : 'md:col-span-12'}>
-            <LargeSermonCard sermon={latest} />
+          <div
+            className={
+              rest.length === 2
+                ? 'md:col-span-8 md:row-span-2'
+                : rest.length === 1
+                  ? 'md:col-span-6'
+                  : 'md:col-span-12'
+            }
+          >
+            <SermonTile sermon={latest} size="large" stretch={rest.length === 2} />
           </div>
           {rest.map((sermon) => (
-            <div
-              key={sermon.id}
-              className={`md:col-span-4 ${rest.length === 1 ? 'md:row-span-2' : ''}`}
-            >
-              <SmallSermonCard sermon={sermon} />
+            <div key={sermon.id} className={rest.length === 2 ? 'md:col-span-4' : 'md:col-span-6'}>
+              <SermonTile sermon={sermon} size="small" />
             </div>
           ))}
         </div>

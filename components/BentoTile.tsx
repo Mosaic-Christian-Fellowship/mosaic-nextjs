@@ -6,6 +6,8 @@ import type { eventBadge } from '@/lib/events'
 interface Props {
   size: 'large' | 'small'
   href: string
+  /** Opens `href` in a new tab. */
+  external?: boolean
   /** Fills its positioned parent. */
   cover: React.ReactNode
   /**
@@ -13,10 +15,21 @@ interface Props {
    * keyboard focus. Without it the details stay on.
    */
   revealOnHover: boolean
+  /** Shows the details at rest on touch screens, which have no hover. */
+  detailsOnTouch?: boolean
+  /** Makes a large tile stretch to the height of the tiles beside it. */
+  stretch?: boolean
   badge?: ReturnType<typeof eventBadge>
+  eyebrow?: string | null
   meta?: React.ReactNode
   title: string
+  clampTitle?: boolean
   description?: string
+  /**
+   * Buttons over the cover. A tile with buttons isn't one big link: the cover
+   * is clickable for a pointer, and the keyboard goes to the buttons.
+   */
+  actions?: React.ReactNode
   /** Sits under the cover on phones, which have no hover. */
   caption: React.ReactNode
 }
@@ -25,57 +38,82 @@ interface Props {
 export default function BentoTile({
   size,
   href,
+  external = false,
   cover,
   revealOnHover,
+  detailsOnTouch = false,
+  stretch = true,
   badge,
+  eyebrow,
   meta,
   title,
+  clampTitle = false,
   description,
+  actions,
   caption,
 }: Props) {
   const isLarge = size === 'large'
   const fade = 'transition-opacity duration-500 ease-smooth'
   const reveal = revealOnHover
-    ? `opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 ${fade}`
+    ? `opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-has-focus-visible:opacity-100 ${fade} ${
+        detailsOnTouch ? '[@media(hover:none)]:opacity-100' : ''
+      }`
     : ''
+  const newTab = external ? { target: '_blank', rel: 'noopener noreferrer' } : {}
+  const frame = 'group flex h-full flex-col gap-3 rounded-[12px]'
 
-  return (
-    <Link href={href} className="group flex h-full flex-col gap-3 rounded-[12px]">
+  const content = (
+    <>
       <div
         className={`relative aspect-video w-full overflow-hidden rounded-[12px] bg-[#1E2024] ${
-          isLarge ? 'md:aspect-auto md:flex-1' : ''
+          isLarge && stretch ? 'md:aspect-auto md:flex-1' : ''
         }`}
       >
         <div
           className={`absolute inset-0 ${
             revealOnHover
-              ? 'transition-[filter,scale] duration-500 ease-smooth md:group-hover:scale-105 md:group-hover:blur-[14px] md:group-focus-visible:scale-105 md:group-focus-visible:blur-[14px]'
+              ? 'transition-[filter,scale] duration-500 ease-smooth md:group-hover:scale-105 md:group-hover:blur-[14px] md:group-focus-visible:scale-105 md:group-focus-visible:blur-[14px] md:group-has-focus-visible:scale-105 md:group-has-focus-visible:blur-[14px]'
               : ''
-          }`}
+          } ${revealOnHover && detailsOnTouch ? 'md:[@media(hover:none)]:blur-[14px]' : ''}`}
         >
           {cover}
         </div>
+
+        {actions && (
+          <a href={href} {...newTab} tabIndex={-1} aria-hidden className="absolute inset-0" />
+        )}
 
         {badge && (
           <EventDateBadge
             badge={badge}
             className={`bottom-3 left-3 ${
               revealOnHover
-                ? `md:group-hover:opacity-0 md:group-focus-visible:opacity-0 ${fade}`
+                ? `md:group-hover:opacity-0 md:group-focus-visible:opacity-0 md:group-has-focus-visible:opacity-0 ${fade}`
                 : 'md:hidden'
             }`}
           />
         )}
 
         <div
-          className={`absolute inset-0 hidden flex-col justify-end gap-2 bg-gradient-to-t from-black/85 via-black/60 to-black/35 p-4 md:flex lg:p-6 ${reveal}`}
+          className={`absolute inset-0 hidden flex-col justify-end gap-2 bg-gradient-to-t from-black/85 via-black/60 to-black/35 p-4 md:flex lg:p-6 ${reveal} ${
+            actions ? 'pointer-events-none' : ''
+          }`}
         >
+          {eyebrow && (
+            <p
+              className={`text-[11px] font-semibold uppercase tracking-[0.12em] text-white/85 ${
+                isLarge ? '' : 'hidden lg:block'
+              }`}
+            >
+              {eyebrow}
+            </p>
+          )}
           {meta && <p className="text-[14px] leading-snug text-white/85">{meta}</p>}
           <div className="flex items-center justify-between gap-4">
             <h3
               className={`font-semibold leading-[1.15] tracking-[-0.02em] text-white ${
                 isLarge ? 'text-[24px] lg:text-[32px]' : 'text-[17px] lg:text-[22px]'
-              }`}
+              } ${clampTitle ? 'line-clamp-2' : ''}`}
             >
               {title}
             </h3>
@@ -86,9 +124,9 @@ export default function BentoTile({
               width={30}
               height={22}
               unoptimized
-              className={`h-auto shrink-0 -translate-x-6 opacity-0 transition-[translate,opacity] duration-500 ease-smooth group-hover:translate-x-0 group-hover:opacity-100 group-hover:delay-200 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:delay-200 motion-reduce:delay-0! lg:mr-1 ${
+              className={`h-auto shrink-0 -translate-x-6 opacity-0 transition-[translate,opacity] duration-500 ease-smooth group-hover:translate-x-0 group-hover:opacity-100 group-hover:delay-200 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:delay-200 group-has-focus-visible:translate-x-0 group-has-focus-visible:opacity-100 group-has-focus-visible:delay-200 motion-reduce:delay-0! lg:mr-1 ${
                 isLarge ? 'w-[29.33px]' : 'w-[22px]'
-              }`}
+              } ${detailsOnTouch ? '[@media(hover:none)]:translate-x-0 [@media(hover:none)]:opacity-100' : ''}`}
             />
           </div>
           {description && (
@@ -100,10 +138,19 @@ export default function BentoTile({
               {description}
             </p>
           )}
+          {actions && <div className="pointer-events-auto mt-1 flex gap-3">{actions}</div>}
         </div>
       </div>
 
       <div className="md:hidden">{caption}</div>
+    </>
+  )
+
+  return actions ? (
+    <article className={frame}>{content}</article>
+  ) : (
+    <Link href={href} {...newTab} className={frame}>
+      {content}
     </Link>
   )
 }
