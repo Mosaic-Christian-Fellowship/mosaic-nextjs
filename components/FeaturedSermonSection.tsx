@@ -86,7 +86,7 @@ function SmallSermonCard({ sermon }: { sermon: SermonData }) {
       href={`https://youtube.com/watch?v=${sermon.youtubeId}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="group rounded-[12px] border border-[#E5E7EB] overflow-hidden bg-white flex flex-col"
+      className="group h-full rounded-[12px] border border-[#E5E7EB] overflow-hidden bg-white flex flex-col"
     >
       <img
         src={sermon.thumbnail}
@@ -159,17 +159,18 @@ export default async function FeaturedSermonSection() {
           </div>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
-          <div className="md:col-span-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-[10px]">
+          <div className={rest.length > 0 ? 'md:col-span-8 md:row-span-2' : 'md:col-span-12'}>
             <LargeSermonCard sermon={latest} />
           </div>
-          {rest.length > 0 && (
-            <div className="flex flex-col gap-6">
-              {rest.map((sermon) => (
-                <SmallSermonCard key={sermon.id} sermon={sermon} />
-              ))}
+          {rest.map((sermon) => (
+            <div
+              key={sermon.id}
+              className={`md:col-span-4 ${rest.length === 1 ? 'md:row-span-2' : ''}`}
+            >
+              <SmallSermonCard sermon={sermon} />
             </div>
-          )}
+          ))}
         </div>
 
         <div className="md:hidden">
