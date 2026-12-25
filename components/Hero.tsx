@@ -2,13 +2,22 @@
 
 import { useEffect, useState, type ReactNode } from 'react'
 import Link from 'next/link'
-import type { HeroProps } from '@/lib/hero'
+import { HERO_FALLBACK, type HeroProps } from '@/lib/hero'
 
-/** Render a heading string, converting "\n" into <br /> for forced line breaks. */
+const SERVICE_TIMES = ['9:30am', '11:30am', '1:30pm']
+
+/**
+ * Render a heading string, one block per "\n" line. Hyphenated words ("in-person")
+ * and the last two words of each line stay together, so no word is left on its own.
+ */
 function renderHeading(heading: string): ReactNode {
-  return heading.split('\n').flatMap((line, i) =>
-    i === 0 ? [line] : [<br key={i} />, line]
-  )
+  return heading.split('\n').map((line, i) => (
+    <span key={i} className="block text-wrap">
+      {line.split(/(\S+-\S+|\S+\s+\S+$)/).map((part, j) =>
+        j % 2 ? <span key={j} className="whitespace-nowrap">{part}</span> : part
+      )}{' '}
+    </span>
+  ))
 }
 
 export default function Hero({
@@ -32,7 +41,8 @@ export default function Hero({
   return (
     <section
       data-hero
-      className="relative min-h-[600px] md:min-h-[720px] flex items-center overflow-hidden"
+      // Phones: fill the screen but leave 88px so the next section's label peeks in.
+      className="relative min-h-[calc(100svh-88px)] sm:min-h-[600px] md:min-h-[720px] flex items-end sm:items-center overflow-hidden bg-black"
     >
       {/* objectPosition is centred for /hero-video.mp4 (1920x1080, centre-weighted
           montage). Retune it if that asset is swapped for differently-framed footage. */}
@@ -42,50 +52,71 @@ export default function Hero({
         loop={!reduceMotion}
         playsInline
         poster={imageUrl ?? undefined}
-        className="absolute inset-0 w-full h-full object-cover"
+        className="absolute inset-x-0 top-0 w-full h-[calc(100%-180px)] sm:h-full object-cover"
         style={{ objectPosition: '50% 50%' }}
       >
+        {/* The square cut only matches the built-in video, not one uploaded in Sanity. */}
+        {videoUrl === HERO_FALLBACK.videoUrl && (
+          <source src={HERO_FALLBACK.mobileVideoUrl} type="video/mp4" media="(max-width: 639px)" />
+        )}
         <source src={videoUrl} type="video/mp4" />
       </video>
 
-      <div className="absolute inset-0 bg-black/40" />
+      {/* Phones: the video sits in the upper part so faces clear the text, and fades to
+          black behind it. Stops are in px from the bottom, where the text is anchored;
+          181px covers the video's lower edge. */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,1)_181px,rgba(0,0,0,0.7)_300px,rgba(0,0,0,0.4)_400px,rgba(0,0,0,0)_480px)] sm:bg-none sm:bg-black/40" />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 py-24 w-full">
-        <div className="max-w-2xl flex flex-col gap-6">
-          <h1 className="text-[40px] md:text-[56px] font-semibold leading-[1.1] text-white text-balance">
+      <div className="relative z-10 max-w-6xl mx-auto px-6 pt-[104px] pb-6 sm:py-24 w-full">
+        <div className="max-w-[300px] sm:max-w-2xl mx-auto sm:mx-0 text-center sm:text-left flex flex-col gap-4 sm:gap-6">
+          <h1 className="text-[clamp(1.5rem,7.2vw,1.75rem)] sm:text-[40px] md:text-[56px] font-semibold leading-[1.2] sm:leading-[1.1] text-white text-balance">
             {renderHeading(heading)}
           </h1>
 
           {subtext ? (
-            <p className="text-[15px] md:text-base font-normal leading-[1.6] text-white/85 max-w-xl whitespace-pre-line">
+            <p className="text-sm sm:text-[15px] md:text-base font-normal leading-[1.6] text-white/85 max-w-xl whitespace-pre-line">
               {subtext}
             </p>
           ) : (
-            <p className="text-[15px] md:text-base font-normal leading-[1.6] text-white/85 max-w-xl">
-              Visit Mosaic Christian Fellowship for service, every Sunday (9:30am, 11:30am, and 1:30pm).
-              Join our livestream and view past recordings on{' '}
-              <a
-                href="https://www.youtube.com/channel/UCgI1-OGVDlM5cXy0xhllT_w"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors"
-              >
-                YouTube
-              </a>
-              .
-            </p>
+            <div className="flex flex-col gap-4 max-w-xl text-sm sm:text-[15px] md:text-base font-normal leading-[1.6] text-white/85">
+              <div className="flex flex-col gap-2">
+                <p>Visit Mosaic Christian Fellowship for service, every Sunday at</p>
+                <ul className="flex flex-wrap justify-center sm:justify-start gap-2">
+                  {SERVICE_TIMES.map((time) => (
+                    <li
+                      key={time}
+                      className="px-3 py-1 rounded-[8px] border border-white/30 font-bold whitespace-nowrap"
+                    >
+                      {time}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <p>
+                Join our livestream and view past recordings on{' '}
+                <a
+                  href="https://www.youtube.com/channel/UCgI1-OGVDlM5cXy0xhllT_w"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors"
+                >
+                  YouTube
+                </a>
+                .
+              </p>
+            </div>
           )}
 
-          <div className="flex flex-wrap gap-3 pt-2">
+          <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap gap-3 pt-2">
             <Link
               href={cta1.href}
-              className="inline-flex items-center h-[50px] px-8 bg-[#0066FF] text-white text-[15px] font-semibold rounded-[10px] hover:brightness-110 transition-[filter]"
+              className="inline-flex items-center justify-center h-[46px] sm:h-[50px] px-8 bg-[#0066FF] text-white text-sm sm:text-[15px] font-semibold rounded-[10px] hover:brightness-110 transition-[filter]"
             >
               {cta1.text}
             </Link>
             <Link
               href={cta2.href}
-              className="inline-flex items-center h-[50px] px-8 bg-white/10 backdrop-blur-sm text-white text-[15px] font-semibold rounded-[10px] border border-white/20 hover:bg-white/20 transition-colors"
+              className="inline-flex items-center justify-center h-[46px] sm:h-[50px] px-8 bg-white/10 backdrop-blur-sm text-white text-sm sm:text-[15px] font-semibold rounded-[10px] border border-white/20 hover:bg-white/20 transition-colors"
             >
               {cta2.text}
             </Link>
