@@ -53,7 +53,7 @@ export default function Missions() {
       />
 
       {/* Current trips */}
-      <section className="py-20 px-6 bg-[#FFFFFF]">
+      <section className="py-16 md:py-20 px-6 bg-[#FFFFFF]">
         <div className="max-w-6xl mx-auto flex flex-col gap-12">
           <SectionHeader overline="Short-Term Trips" heading="Where we serve" centered />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -103,7 +103,7 @@ export default function Missions() {
       </section>
 
       {/* Places served */}
-      <section className="py-20 px-6">
+      <section className="py-16 md:py-20 px-6">
         <div className="max-w-4xl mx-auto flex flex-col gap-8 items-center text-center">
           <SectionHeader overline="Where God Has Taken Mosaic" heading="Where our teams have served" centered />
           <p className="text-[#6B7280]">Short-term teams from Mosaic have served in:</p>
@@ -121,7 +121,7 @@ export default function Missions() {
       </section>
 
       {/* Barnabas Vision Trips + local outreach */}
-      <section className="py-20 px-6 bg-[#FFFFFF]">
+      <section className="py-16 md:py-20 px-6 bg-[#FFFFFF]">
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-start">
           <div className="flex flex-col gap-6">
             <SectionHeader overline="Encouraging Our Missionaries" heading="Barnabas Vision Trips" />
@@ -160,7 +160,7 @@ export default function Missions() {
       </section>
 
       {/* Giving, sermons, and who leads */}
-      <section className="py-20 px-6">
+      <section className="py-16 md:py-20 px-6">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="flex flex-col gap-3 p-6 rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF]">
             <h3 className="font-bold text-lg text-[#1E2024]">Where giving goes</h3>

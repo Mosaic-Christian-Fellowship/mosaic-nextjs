@@ -45,7 +45,7 @@ export default function About() {
       />
 
       {/* Our Story */}
-      <section className="py-20 px-6">
+      <section className="py-16 md:py-20 px-6">
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
           <div className="flex flex-col gap-6">
             <SectionHeader overline="Our Story" heading="Who We Are" />
@@ -66,7 +66,7 @@ export default function About() {
       </section>
 
       {/* Mission & Values */}
-      <section className="py-20 px-6 bg-[#FFFFFF]">
+      <section className="py-16 md:py-20 px-6 bg-[#FFFFFF]">
         <div className="max-w-6xl mx-auto flex flex-col gap-12">
           <SectionHeader overline="Our Mission" heading="Reach. Embrace. Disciple." centered />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -77,7 +77,7 @@ export default function About() {
             ].map(({ word, description }) => (
               <div key={word} className="flex flex-col gap-4 p-6 rounded-2xl border border-[#E5E7EB]">
                 <PlaceholderImage label={`${word} photo`} aspectRatio="aspect-[4/3]" />
-                <span className="text-2xl font-bold text-[#0066FF]">{word}</span>
+                <span className="text-xl md:text-2xl font-bold text-[#0066FF]">{word}</span>
                 <p className="text-[#6B7280]">{description}</p>
               </div>
             ))}
@@ -89,7 +89,7 @@ export default function About() {
       <TeamGridCrossfade />
 
       {/* What We Believe */}
-      <section className="py-20 px-6">
+      <section className="py-16 md:py-20 px-6">
         <div className="max-w-6xl mx-auto flex flex-col gap-12">
           <SectionHeader overline="Our Beliefs" heading="What We Believe" centered />
 
@@ -128,7 +128,7 @@ export default function About() {
           </div>
 
           <div className="flex flex-col gap-8">
-            <h3 className="font-bold text-2xl text-[#1E2024] text-center [text-wrap:balance]">
+            <h3 className="font-bold text-xl md:text-2xl text-[#1E2024] text-center [text-wrap:balance]">
               Our Statement of Faith
             </h3>
             <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
@@ -144,16 +144,16 @@ export default function About() {
       </section>
 
       {/* Mosaic Name — What It Means */}
-      <section className="py-20 px-6 bg-[#FFFFFF]">
+      <section className="py-16 md:py-20 px-6 bg-[#FFFFFF]">
         <div className="max-w-3xl mx-auto text-center flex flex-col gap-6">
           <SectionHeader overline="Why Mosaic?" heading="Broken Pieces, Beautiful Together" centered />
-          <p className="text-[#6B7280] text-lg leading-relaxed">
+          <p className="text-[#6B7280] text-base md:text-lg leading-relaxed">
             A mosaic is made from broken fragments — different colors, shapes, and textures — pieced
             together to form something beautiful. That&apos;s who we are. We&apos;re not a church for people
             who have it all together. We&apos;re a community of ordinary, imperfect people who believe
             that God takes the broken pieces of our lives and makes something meaningful.
           </p>
-          <p className="text-[#6B7280] text-lg leading-relaxed">
+          <p className="text-[#6B7280] text-base md:text-lg leading-relaxed">
             No matter where you&apos;ve been or what you carry, there&apos;s a place for you in this picture.
           </p>
         </div>

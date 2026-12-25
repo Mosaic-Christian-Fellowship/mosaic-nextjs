@@ -21,13 +21,13 @@ export default function ExtendedCut() {
   }, [])
 
   return (
-    <section className="py-20 md:py-24 px-6 bg-[#0041A2]">
+    <section className="py-16 md:py-24 px-6 bg-[#0041A2]">
       <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center">
         <div className="flex flex-col gap-6">
           <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#D2F944]">
             Podcast
           </span>
-          <h2 className="text-[28px] md:text-[40px] font-semibold text-white leading-[1.15]">
+          <h2 className="text-2xl md:text-[40px] font-semibold text-white leading-[1.15]">
             Extended Cut
           </h2>
           <p className="text-white/80 text-[15px] md:text-base leading-[1.6]">

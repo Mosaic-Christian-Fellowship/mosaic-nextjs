@@ -3,7 +3,7 @@ import Link from 'next/link'
 
 export default function FullWidthBanner() {
   return (
-    <section className="relative py-24 md:py-32 px-6 overflow-hidden">
+    <section className="relative py-20 md:py-32 px-6 overflow-hidden">
       <Image
         src="/framer/banner/banner.jpg"
         alt=""
@@ -15,7 +15,7 @@ export default function FullWidthBanner() {
       <div className="absolute inset-0 bg-black/55" />
 
       <div className="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center gap-8">
-        <h2 className="text-[28px] md:text-[40px] font-semibold text-white leading-[1.2]">
+        <h2 className="text-2xl md:text-[40px] font-semibold text-white leading-[1.2]">
           We reach the lost for Christ, embrace them in the Gospel,
           and disciple them to Christ.
         </h2>

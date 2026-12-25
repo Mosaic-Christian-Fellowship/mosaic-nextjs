@@ -135,7 +135,7 @@ export default function Staff() {
       />
 
       {/* Staff Grid */}
-      <section className="py-20 px-6">
+      <section className="py-16 md:py-20 px-6">
         <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
           {staff.map((person) => (
             <div key={person.name} className="flex flex-col gap-4">

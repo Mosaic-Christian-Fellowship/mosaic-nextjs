@@ -40,7 +40,7 @@ export default function Messages() {
         title="Messages"
         subtitle="Sermons, testimonies and podcasts — everything Mosaic teaches, in one place."
       />
-      <section className="py-20 px-6 bg-white">
+      <section className="py-16 md:py-20 px-6 bg-white">
         <div className="max-w-6xl mx-auto @container">
           <ul className="grid grid-cols-1 @2xl:grid-cols-3 gap-6 list-none p-0 m-0">
             {SECTIONS.map((s) => (
@@ -49,7 +49,7 @@ export default function Messages() {
                   href={s.href}
                   className="group flex flex-col gap-3 h-full rounded-2xl border border-[#DBDDE0] bg-white p-8 min-h-11 hover:border-[#0066FF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF]"
                 >
-                  <h2 className="text-[22px] font-semibold text-[#1E2024] leading-[1.25] text-balance group-hover:text-[#0066FF] transition-colors">
+                  <h2 className="text-xl md:text-[22px] font-semibold text-[#1E2024] leading-[1.25] text-balance group-hover:text-[#0066FF] transition-colors">
                     {s.title}
                   </h2>
                   <p className="text-[15px] text-[#6B7280] leading-[1.6]">{s.blurb}</p>
