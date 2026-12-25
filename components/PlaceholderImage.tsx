@@ -1,7 +1,13 @@
+import Image from 'next/image'
+
 interface Props {
   label?: string
   aspectRatio?: string
   className?: string
+  /** Path of the real photo once there is one. `label` becomes its alt text. */
+  src?: string
+  /** CSS object-position for `src`, when a centered crop cuts someone off. */
+  position?: string
 }
 
 /*
@@ -13,7 +19,24 @@ export default function PlaceholderImage({
   label = 'Image',
   aspectRatio = 'aspect-video',
   className = '',
+  src,
+  position,
 }: Props) {
+  if (src) {
+    return (
+      <div className={`relative overflow-hidden rounded-2xl ${aspectRatio} ${className}`}>
+        <Image
+          src={src}
+          alt={label}
+          fill
+          sizes="(min-width: 768px) 60vw, 100vw"
+          className="object-cover"
+          style={{ objectPosition: position }}
+        />
+      </div>
+    )
+  }
+
   return (
     <div
       role="img"

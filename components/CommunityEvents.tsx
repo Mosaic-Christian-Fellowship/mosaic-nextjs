@@ -149,7 +149,7 @@ export default async function CommunityEvents() {
   const [hero, ...rest] = events
 
   return (
-    <section className="bg-white py-16 md:py-24 px-6 md:px-8">
+    <section className="py-16 md:py-24 px-6 md:px-8">
       <div className="mx-auto max-w-[1200px]">
         <div className="mb-10 flex items-end justify-between gap-4">
           <h2 className="text-2xl md:text-[40px] font-semibold leading-[1.15] tracking-[-0.02em] text-[#1E2024]">

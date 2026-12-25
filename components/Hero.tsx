@@ -41,8 +41,8 @@ export default function Hero({
   return (
     <section
       data-hero
-      // Phones: fill the screen but leave 88px so the next section's label peeks in.
-      className="relative min-h-[calc(100svh-88px)] sm:min-h-[600px] md:min-h-[720px] flex items-end sm:items-center overflow-hidden bg-black"
+      // Phones: fill the screen but leave 96px so the first line of the next section's heading peeks in whole.
+      className="relative min-h-[calc(100svh-96px)] sm:min-h-[600px] md:min-h-[720px] flex items-end sm:items-center overflow-hidden bg-black"
     >
       {/* objectPosition is centred for /hero-video.mp4 (1920x1080, centre-weighted
           montage). Retune it if that asset is swapped for differently-framed footage. */}
@@ -69,7 +69,8 @@ export default function Hero({
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 pt-[104px] pb-6 sm:py-24 w-full">
         <div className="max-w-[300px] sm:max-w-2xl mx-auto sm:mx-0 text-center sm:text-left flex flex-col gap-4 sm:gap-6">
-          <h1 className="text-[clamp(1.5rem,7.2vw,1.75rem)] sm:text-[40px] md:text-[56px] font-semibold leading-[1.2] sm:leading-[1.1] text-white text-balance">
+          {/* Phones: wider than the column below it, and sized so each line of the built-in heading fits on one row. Its longer line is 13.81 times the font size wide. */}
+          <h1 className="w-[calc(100vw-48px)] self-center sm:w-auto sm:self-auto text-[min(calc((100vw-48px)/14),1.75rem)] sm:text-[40px] md:text-[56px] font-semibold leading-[1.2] sm:leading-[1.1] text-white text-balance">
             {renderHeading(heading)}
           </h1>
 
@@ -110,7 +111,7 @@ export default function Hero({
           <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap gap-3 pt-2">
             <Link
               href={cta1.href}
-              className="inline-flex items-center justify-center h-[46px] sm:h-[50px] px-8 bg-[#0066FF] text-white text-sm sm:text-[15px] font-semibold rounded-[10px] hover:brightness-110 transition-[filter]"
+              className="inline-flex items-center justify-center h-[46px] sm:h-[50px] px-8 bg-[#0066FF] btn-sheen [--sheen-size:75%_28px] [--sheen-at:50%_-14px] text-white text-sm sm:text-[15px] font-semibold rounded-[10px] hover:brightness-110 transition-[filter]"
             >
               {cta1.text}
             </Link>

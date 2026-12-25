@@ -180,7 +180,7 @@ function EventRow({ event }: { event: EventData }) {
     <li>
       <Link
         href={`/events/${event.id}`}
-        className="group flex items-center gap-5 py-5 transition-colors hover:bg-[#F5F5F7]/50 -mx-3 px-3 rounded-[8px]"
+        className="group flex items-center gap-5 py-5 transition-colors hover:bg-warm-100 -mx-3 px-3 rounded-[8px]"
       >
         <div className="relative shrink-0 w-[96px] aspect-[5/3] rounded-[10px] overflow-hidden bg-[#F5F5F7]">
           {event.imageUrl ? (

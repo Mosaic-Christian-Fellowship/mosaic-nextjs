@@ -71,17 +71,17 @@ export default function DiscipleshipAcademy() {
       </section>
 
       {/* Dates and registration */}
-      <section className="py-16 md:py-20 px-6 bg-[#FFFFFF]">
+      <section className="py-16 md:py-20 px-6">
         <div className="max-w-3xl mx-auto flex flex-col gap-8">
           <SectionHeader overline="2027 Class" heading="Dates and registration" />
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div className="flex flex-col gap-1 p-6 rounded-2xl border border-[#E5E7EB]">
+            <div className="flex flex-col gap-1 p-6 rounded-2xl border border-[#E5E7EB] bg-white">
               <dt className="text-sm font-semibold uppercase tracking-widest text-[#6B7280]">Starts</dt>
               <dd className="text-xl font-bold text-[#1E2024] [text-wrap:balance]">
                 The week of January 31, 2027
               </dd>
             </div>
-            <div className="flex flex-col gap-1 p-6 rounded-2xl border border-[#E5E7EB]">
+            <div className="flex flex-col gap-1 p-6 rounded-2xl border border-[#E5E7EB] bg-white">
               <dt className="text-sm font-semibold uppercase tracking-widest text-[#6B7280]">Ends</dt>
               <dd className="text-xl font-bold text-[#1E2024] [text-wrap:balance]">
                 The week of June 13, 2027

@@ -176,7 +176,7 @@ export default function StageOfLife() {
   const dotCount = maxIndex + 1
 
   return (
-    <section className="py-16 md:py-24 overflow-hidden bg-white">
+    <section className="py-16 md:py-24 overflow-hidden">
       <div className="mx-auto max-w-[1200px] px-4 md:px-8 mb-8 flex items-end justify-between gap-4">
         <h2 className="text-2xl md:text-[40px] font-semibold tracking-[-0.02em] text-[#1E2024] leading-[1.15]">
           Meet Our Community

@@ -115,7 +115,7 @@ export default async function FeaturedSermonSection() {
 
   if (sermons.length === 0) {
     return (
-      <section className="py-16 md:py-24 px-6 bg-white">
+      <section className="py-16 md:py-24 px-6">
         <div className="max-w-6xl mx-auto flex flex-col gap-8">
           <div className="flex items-end justify-between gap-4">
             <SectionHeader overline="Latest Message" heading="This Week's Sermon" />
@@ -145,7 +145,7 @@ export default async function FeaturedSermonSection() {
   const [latest, ...rest] = sermons
 
   return (
-    <section className="py-16 md:py-24 px-6 bg-white">
+    <section className="py-16 md:py-24 px-6">
       <div className="max-w-6xl mx-auto flex flex-col gap-8">
         <div className="flex items-end justify-between gap-4">
           <SectionHeader overline="Latest Message" heading="This Week's Sermon" />

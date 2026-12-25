@@ -30,7 +30,7 @@ export default function Gallery() {
         align="center"
       />
 
-      <section className="py-16 px-6 bg-[#FFFFFF]">
+      <section className="py-16 px-6">
         <div className="max-w-6xl mx-auto flex flex-col gap-10">
           <SectionHeader overline="Albums" heading="Browse by event" centered />
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -60,12 +60,12 @@ export default function Gallery() {
         </div>
       </section>
 
-      {ALBUMS.map((a, n) => (
+      {ALBUMS.map((a) => (
         <section
           key={a.slug}
           id={a.slug}
           aria-labelledby={`${a.slug}-heading`}
-          className={`py-16 px-6 scroll-mt-24 ${n % 2 === 0 ? '' : 'bg-[#FFFFFF]'}`}
+          className="py-16 px-6 scroll-mt-24"
         >
           <div className="max-w-6xl mx-auto flex flex-col gap-8">
             <div className="flex flex-col gap-1">

@@ -108,7 +108,7 @@ export default function SermonArchive() {
           placeholder="Search sermons..."
           value={search}
           onChange={(e) => { setSearch(e.target.value); setPage(1) }}
-          className="flex-1 px-4 py-2.5 rounded-full border border-[#E5E7EB] text-sm focus:border-[#0066FF]"
+          className="flex-1 px-4 py-2.5 rounded-full border border-[#E5E7EB] text-sm bg-white focus:border-[#0066FF]"
         />
         <label htmlFor="sermon-series-filter" className="sr-only">Filter by series</label>
         <select
@@ -202,7 +202,7 @@ export default function SermonArchive() {
               <button
                 onClick={() => setPage((p) => p + 1)}
                 disabled={loading}
-                className="px-6 py-3 min-h-11 rounded-full border border-[#E5E7EB] text-sm font-semibold text-[#1E2024] hover:border-[#0066FF] hover:text-[#0066FF] transition-colors disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] focus-visible:ring-offset-2"
+                className="px-6 py-3 min-h-11 rounded-full border border-[#E5E7EB] bg-white text-sm font-semibold text-[#1E2024] hover:border-[#0066FF] hover:text-[#0066FF] transition-colors disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] focus-visible:ring-offset-2"
               >
                 {loading ? 'Loading…' : 'Load more sermons'}
               </button>

@@ -49,7 +49,7 @@ export default function ContactForm() {
   }
 
   const inputClass = (field: string) =>
-    `w-full px-4 py-3 rounded-xl border text-sm ${
+    `w-full px-4 py-3 rounded-xl border bg-white text-sm ${
       errors[field] ? 'border-red-500' : 'border-[#E5E7EB]'
     } focus:border-[#0066FF]`
 

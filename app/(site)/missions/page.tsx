@@ -53,12 +53,12 @@ export default function Missions() {
       />
 
       {/* Current trips */}
-      <section className="py-16 md:py-20 px-6 bg-[#FFFFFF]">
+      <section className="py-16 md:py-20 px-6">
         <div className="max-w-6xl mx-auto flex flex-col gap-12">
           <SectionHeader overline="Short-Term Trips" heading="Where we serve" centered />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {CURRENT_TRIPS.map(({ place, work, photo }) => (
-              <div key={place} className="flex flex-col gap-4 p-6 rounded-2xl border border-[#E5E7EB]">
+              <div key={place} className="flex flex-col gap-4 p-6 rounded-2xl border border-[#E5E7EB] bg-white">
                 {photo ? (
                   <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
                     <Image
@@ -121,7 +121,7 @@ export default function Missions() {
       </section>
 
       {/* Barnabas Vision Trips + local outreach */}
-      <section className="py-16 md:py-20 px-6 bg-[#FFFFFF]">
+      <section className="py-16 md:py-20 px-6">
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-start">
           <div className="flex flex-col gap-6">
             <SectionHeader overline="Encouraging Our Missionaries" heading="Barnabas Vision Trips" />

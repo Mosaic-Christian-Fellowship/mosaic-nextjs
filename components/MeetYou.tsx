@@ -3,7 +3,7 @@ import SectionHeader from './SectionHeader'
 
 export default function MeetYou() {
   return (
-    <section className="py-16 md:py-24 px-6 bg-white">
+    <section className="py-16 md:py-24 px-6">
       <div className="max-w-6xl mx-auto flex flex-col gap-12">
         <SectionHeader
           overline="Find Us"
@@ -46,7 +46,7 @@ export default function MeetYou() {
 
             <div className="flex flex-col gap-3">
               <h3 className="text-[16px] font-semibold text-[#1E2024]">Parking</h3>
-              <div className="p-5 rounded-[12px] bg-[#0066FF]/5 border border-[#0066FF]/15 flex flex-col gap-2">
+              <div className="p-5 rounded-[12px] bg-[#F5F9FF] border border-[#0066FF]/15 flex flex-col gap-2">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0066FF]">
                   New Parking Lot — Now Open
                 </span>

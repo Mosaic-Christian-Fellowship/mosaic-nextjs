@@ -154,7 +154,7 @@ export default function GroupFinder() {
               className={`px-4 py-2.5 rounded-full text-sm transition-colors ${
                 !demographic
                   ? 'bg-[#0066FF] text-white'
-                  : 'border border-[#E5E7EB] text-[#1E2024] hover:bg-slate-50'
+                  : 'border border-[#E5E7EB] bg-white text-[#1E2024] hover:bg-slate-50'
               }`}
             >
               All
@@ -167,7 +167,7 @@ export default function GroupFinder() {
                 className={`px-4 py-2.5 rounded-full text-sm transition-colors ${
                   d === demographic
                     ? 'bg-[#0066FF] text-white'
-                    : 'border border-[#E5E7EB] text-[#1E2024] hover:bg-slate-50'
+                    : 'border border-[#E5E7EB] bg-white text-[#1E2024] hover:bg-slate-50'
                 }`}
               >
                 {d}
@@ -187,7 +187,7 @@ export default function GroupFinder() {
                 className={`px-4 py-2.5 rounded-full text-sm transition-colors ${
                   selectedDays.includes(day)
                     ? 'bg-[#0066FF] text-white'
-                    : 'border border-[#E5E7EB] text-[#1E2024] hover:bg-slate-50'
+                    : 'border border-[#E5E7EB] bg-white text-[#1E2024] hover:bg-slate-50'
                 }`}
               >
                 {day.slice(0, 3)}
