@@ -64,8 +64,12 @@ export default function PlanVisitSection() {
             More info for first-time visitors →
           </Link>
         </div>
-        {/* Waiting on a church photo: pass its path as `src` and describe it in `label`. */}
-        <PlaceholderImage label="Sunday Service" aspectRatio="aspect-[4/3] md:aspect-[544/567]" />
+        <PlaceholderImage
+          src="/what-to-expect-sunday.webp"
+          label="Two people laughing together in their seats on a Sunday at Mosaic"
+          position="70% 50%"
+          aspectRatio="aspect-[4/3] md:aspect-[544/567]"
+        />
       </div>
     </section>
   )
