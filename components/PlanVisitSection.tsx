@@ -35,7 +35,7 @@ export default function PlanVisitSection() {
         <PlaceholderImage
           src="/what-to-expect-sunday.webp"
           label="Two people laughing together in their seats on a Sunday at Mosaic"
-          position="70% 35%"
+          position="64% 35%"
           aspectRatio="aspect-[544/257] lg:aspect-auto"
           sizes="(min-width: 1024px) 60vw, 100vw"
           className="rounded-t-[12px] rounded-b-none lg:rounded-2xl lg:col-start-2 lg:row-start-1 lg:row-span-3 lg:self-stretch"
