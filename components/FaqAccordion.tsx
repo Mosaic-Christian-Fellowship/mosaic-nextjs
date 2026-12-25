@@ -1,17 +1,20 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 
 interface FaqItem {
   q: string
-  a: string
+  /** A plain string is wrapped in a paragraph. Pass JSX for links or several paragraphs. */
+  a: ReactNode
 }
 
 interface Props {
   items: FaqItem[]
+  /** Unique per accordion, so ids don't repeat when a page has more than one. */
+  idPrefix?: string
 }
 
-export default function FaqAccordion({ items }: Props) {
+export default function FaqAccordion({ items, idPrefix = 'faq' }: Props) {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
 
   return (
@@ -24,8 +27,8 @@ export default function FaqAccordion({ items }: Props) {
               type="button"
               onClick={() => setOpenIndex(isOpen ? null : i)}
               aria-expanded={isOpen}
-              aria-controls={`faq-panel-${i}`}
-              id={`faq-trigger-${i}`}
+              aria-controls={`${idPrefix}-panel-${i}`}
+              id={`${idPrefix}-trigger-${i}`}
               className="w-full flex justify-between items-center gap-4 py-5 text-left group"
             >
               <span className="font-bold text-lg text-[#1E2024]">{q}</span>
@@ -39,15 +42,16 @@ export default function FaqAccordion({ items }: Props) {
               </span>
             </button>
             <div
-              id={`faq-panel-${i}`}
+              id={`${idPrefix}-panel-${i}`}
               role="region"
-              aria-labelledby={`faq-trigger-${i}`}
+              inert={!isOpen}
+              aria-labelledby={`${idPrefix}-trigger-${i}`}
               className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
                 isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
               }`}
             >
               <div className="overflow-hidden">
-                <p className="pb-5 pr-8 text-[#6B7280]">{a}</p>
+                <div className="pb-5 pr-8 text-[#6B7280]">{typeof a === 'string' ? <p>{a}</p> : a}</div>
               </div>
             </div>
           </div>
