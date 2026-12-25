@@ -53,6 +53,12 @@ export default function BentoTile({
   caption,
 }: Props) {
   const isLarge = size === 'large'
+  // Sermon titles run long, so a small clamped tile starts at a smaller size.
+  const titleSize = isLarge
+    ? 'text-[24px] lg:text-[32px]'
+    : clampTitle
+      ? 'text-[15px] lg:text-[17px] xl:text-[22px]'
+      : 'text-[17px] lg:text-[22px]'
   const fade = 'transition-opacity duration-500 ease-smooth'
   const reveal = revealOnHover
     ? `opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-has-focus-visible:opacity-100 ${fade} ${
@@ -95,7 +101,9 @@ export default function BentoTile({
         )}
 
         <div
-          className={`absolute inset-0 hidden flex-col justify-end gap-2 bg-gradient-to-t from-black/85 via-black/60 to-black/35 p-4 md:flex lg:p-6 ${reveal} ${
+          className={`absolute inset-0 hidden flex-col justify-end gap-2 bg-gradient-to-t from-black/85 via-black/60 to-black/35 md:flex lg:p-6 ${
+            clampTitle && !isLarge ? 'p-3' : 'p-4'
+          } ${reveal} ${
             actions ? 'pointer-events-none' : ''
           }`}
         >
@@ -108,12 +116,20 @@ export default function BentoTile({
               {eyebrow}
             </p>
           )}
-          {meta && <p className="text-[14px] leading-snug text-white/85">{meta}</p>}
-          <div className="flex items-center justify-between gap-4">
+          {meta && (
+            <p
+              className={`leading-snug text-white/85 ${
+                clampTitle && !isLarge ? 'text-[12px] lg:text-[14px]' : 'text-[14px]'
+              }`}
+            >
+              {meta}
+            </p>
+          )}
+          <div className={`flex items-center justify-between ${clampTitle ? 'gap-3' : 'gap-4'}`}>
             <h3
-              className={`font-semibold leading-[1.15] tracking-[-0.02em] text-white ${
-                isLarge ? 'text-[24px] lg:text-[32px]' : 'text-[17px] lg:text-[22px]'
-              } ${clampTitle ? 'line-clamp-2' : ''}`}
+              className={`font-semibold leading-[1.15] tracking-[-0.02em] text-white ${titleSize} ${
+                clampTitle ? 'line-clamp-2' : ''
+              }`}
             >
               {title}
             </h3>

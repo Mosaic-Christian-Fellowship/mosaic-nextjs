@@ -94,7 +94,7 @@ function SermonTile({
       clampTitle
       description={isLarge ? sermon.description : undefined}
       actions={
-        isLarge ? <SermonActions sermon={sermon} className="focus-visible:outline-white" /> : undefined
+        isLarge ? <SermonActions sermon={sermon} className="focus-visible:outline-white!" /> : undefined
       }
       caption={
         <div className="flex flex-col gap-1">
