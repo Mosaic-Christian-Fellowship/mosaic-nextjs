@@ -2,9 +2,10 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
-import { formatDate, formatEventTime, type EventData } from '@/lib/api'
-import { displayableLocation } from '@/lib/events'
+import EventCover from '@/components/EventCover'
+import EventDateBadge from '@/components/EventDateBadge'
+import type { EventData } from '@/lib/api'
+import { compareEvents, displayableLocation, eventBadge, formatEventWhen, plainText } from '@/lib/events'
 
 type Layout = 'list' | 'grid'
 type SortKey = 'date-asc' | 'date-desc' | 'name-asc'
@@ -35,10 +36,6 @@ function withinWindow(event: EventData, win: WindowFilter): boolean {
   return true
 }
 
-function stripHtml(html: string): string {
-  return html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim()
-}
-
 export default function EventsBrowser({ events }: Props) {
   const [layout, setLayout] = useState<Layout>('list')
   const [search, setSearch] = useState('')
@@ -58,8 +55,7 @@ export default function EventsBrowser({ events }: Props) {
     }
     result = [...result].sort((a, b) => {
       if (sortKey === 'name-asc') return a.name.localeCompare(b.name)
-      const cmp = a.startsAt.localeCompare(b.startsAt)
-      return sortKey === 'date-asc' ? cmp : -cmp
+      return sortKey === 'date-asc' ? compareEvents(a, b) : b.startsAt.localeCompare(a.startsAt)
     })
     return result
   }, [events, search, windowFilter, sortKey])
@@ -171,10 +167,8 @@ export default function EventsBrowser({ events }: Props) {
 }
 
 function EventRow({ event }: { event: EventData }) {
-  const date = new Date(event.startsAt)
-  const month = date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase()
-  const day = date.getDate()
-  const desc = event.summary || (event.description ? stripHtml(event.description) : '')
+  const badge = eventBadge(event)
+  const desc = event.summary || plainText(event.description)
 
   return (
     <li>
@@ -182,34 +176,16 @@ function EventRow({ event }: { event: EventData }) {
         href={`/events/${event.id}`}
         className="group flex items-center gap-5 py-5 transition-colors hover:bg-warm-100 -mx-3 px-3 rounded-[8px]"
       >
-        <div className="relative shrink-0 w-[96px] aspect-[5/3] rounded-[10px] overflow-hidden bg-[#F5F5F7]">
-          {event.imageUrl ? (
-            <Image
-              src={event.imageUrl}
-              alt={event.name}
-              fill
-              sizes="96px"
-              className="object-cover"
-            />
-          ) : (
-            <div
-              aria-hidden
-              className="absolute inset-0"
-              style={{ background: 'linear-gradient(135deg, #0066FF 0%, #0041A2 100%)' }}
-            />
-          )}
-          <div className="absolute top-1.5 left-1.5 w-9 h-9 rounded-[6px] bg-white/95 backdrop-blur-sm flex flex-col items-center justify-center">
-            <span className="text-[8px] font-bold text-[#0066FF] leading-none">{month}</span>
-            <span className="text-[13px] font-bold text-[#1E2024] leading-none">{day}</span>
-          </div>
+        <div className="relative shrink-0 w-[96px] aspect-video rounded-[10px] overflow-hidden bg-[#F5F5F7]">
+          <EventCover id={event.id} imageUrl={event.imageUrl} sizes="96px" />
+          <EventDateBadge badge={badge} size="sm" className="top-1.5 left-1.5" />
         </div>
         <div className="min-w-0 flex-1">
           <h3 className="text-[16px] font-semibold text-[#1E2024] group-hover:text-[#0066FF] transition-colors">
             {event.name}
           </h3>
           <p className="text-[13px] text-[#6B7280] mt-0.5">
-            {formatDate(event.startsAt)}
-            {!event.allDay && ` · ${formatEventTime(event.startsAt, event.endsAt)}`}
+            {formatEventWhen(event)}
             {event.recurrenceDescription && ` · ${event.recurrenceDescription}`}
           </p>
           {desc && (
@@ -235,10 +211,8 @@ function EventRow({ event }: { event: EventData }) {
 }
 
 function EventCard({ event }: { event: EventData }) {
-  const date = new Date(event.startsAt)
-  const month = date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase()
-  const day = date.getDate()
-  const desc = event.summary || (event.description ? stripHtml(event.description) : '')
+  const badge = eventBadge(event)
+  const desc = event.summary || plainText(event.description)
 
   return (
     <li>
@@ -246,34 +220,16 @@ function EventCard({ event }: { event: EventData }) {
         href={`/events/${event.id}`}
         className="group flex flex-col h-full rounded-[12px] border border-[#E5E7EB] bg-white overflow-hidden transition-colors hover:border-[#0066FF]/40"
       >
-        <div className="relative aspect-[5/3] bg-[#F5F5F7]">
-          {event.imageUrl ? (
-            <Image
-              src={event.imageUrl}
-              alt={event.name}
-              fill
-              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              className="object-cover"
-            />
-          ) : (
-            <div
-              aria-hidden
-              className="absolute inset-0"
-              style={{ background: 'linear-gradient(135deg, #0066FF 0%, #0041A2 100%)' }}
-            />
-          )}
-          <div className="absolute top-3 left-3 w-12 h-12 rounded-[10px] bg-white/95 backdrop-blur-sm flex flex-col items-center justify-center">
-            <span className="text-[10px] font-bold text-[#0066FF]">{month}</span>
-            <span className="text-[16px] font-bold text-[#1E2024] leading-none">{day}</span>
-          </div>
+        <div className="relative aspect-video bg-[#F5F5F7]">
+          <EventCover id={event.id} imageUrl={event.imageUrl} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
+          <EventDateBadge badge={badge} className="top-3 left-3" />
         </div>
         <div className="flex flex-col flex-1 gap-1 p-4">
           <h3 className="text-[16px] font-semibold leading-[1.3] text-[#1E2024] group-hover:text-[#0066FF] transition-colors line-clamp-2">
             {event.name}
           </h3>
           <p className="text-[12px] text-[#6B7280]">
-            {formatDate(event.startsAt)}
-            {!event.allDay && ` · ${formatEventTime(event.startsAt, event.endsAt)}`}
+            {formatEventWhen(event)}
           </p>
           {desc && (
             <p className="text-[13px] text-[#4B4F56] mt-1 line-clamp-2">{desc}</p>

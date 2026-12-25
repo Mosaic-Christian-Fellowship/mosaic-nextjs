@@ -1,17 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { kvGet } from '@/lib/kv'
+import { getUpcomingEvents } from '@/lib/events-store'
 
 export async function GET(req: NextRequest) {
   try {
-    const allEvents = await kvGet<Record<string, unknown>[]>('events:all')
-    if (!allEvents) return NextResponse.json({ data: [], meta: { total: 0 } })
-
-    // Only return future events
-    const now = new Date().toISOString()
-    let filtered = allEvents.filter((e) => (e.startsAt as string) >= now)
-
-    // Sort by start date ascending (soonest first)
-    filtered.sort((a, b) => (a.startsAt as string).localeCompare(b.startsAt as string))
+    const filtered = await getUpcomingEvents()
 
     // Optional limit (for homepage "What's Happening" — next 5)
     const limit = parseInt(req.nextUrl.searchParams.get('limit') ?? '') || filtered.length

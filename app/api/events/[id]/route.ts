@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { kvGet } from '@/lib/kv'
+import { getUpcomingEvents } from '@/lib/events-store'
 
 export async function GET(
   _req: Request,
@@ -8,8 +8,7 @@ export async function GET(
   const { id } = await params
 
   try {
-    const allEvents = await kvGet<Record<string, unknown>[]>('events:all')
-    const event = allEvents?.find((e) => e.id === id || e.eventId === id)
+    const event = (await getUpcomingEvents()).find((e) => e.id === id)
 
     if (!event) return NextResponse.json({ error: 'Event not found' }, { status: 404 })
     return NextResponse.json({ data: event }, {

@@ -1,5 +1,7 @@
 # PCO Events — Field Audit
 
+> **Superseded 2026-12-25.** Events now come from Planning Center Registrations signups, not Calendar. See `lib/sync/events.ts` and `docs/pco-event-cover-image-guide.md`. This audit is kept for the Calendar field reference.
+
 A complete inventory of what PCO's Calendar API returns for an Event Instance, what we're capturing in `events:all` (KV), and what we're dropping. Use this to decide what's worth adding before client review.
 
 **Source:** Live audit of `/calendar/v2/event_instances?include=event,tags,event_times,resource_bookings` against the production PCO PAT, 2026-04-29.
