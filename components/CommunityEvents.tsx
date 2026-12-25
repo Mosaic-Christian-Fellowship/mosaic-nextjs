@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import MoreLink from '@/components/MoreLink'
 import EventCover from '@/components/EventCover'
@@ -112,13 +113,26 @@ function BentoCard({ event, size }: { event: Event; size: 'large' | 'small' }) {
               {[event.date, event.location].filter(Boolean).join(' · ')}
             </p>
           )}
-          <h3
-            className={`font-semibold leading-[1.15] tracking-[-0.02em] text-white ${
-              isLarge ? 'text-[24px] lg:text-[32px]' : 'text-[17px] lg:text-[22px]'
-            }`}
-          >
-            {event.title}
-          </h3>
+          <div className="flex items-center justify-between gap-4">
+            <h3
+              className={`font-semibold leading-[1.15] tracking-[-0.02em] text-white ${
+                isLarge ? 'text-[24px] lg:text-[32px]' : 'text-[17px] lg:text-[22px]'
+              }`}
+            >
+              {event.title}
+            </h3>
+            {/* Follows the text in after a beat, and leaves with it straight away. */}
+            <Image
+              src="/arrow-right-green.svg"
+              alt=""
+              width={30}
+              height={22}
+              unoptimized
+              className={`h-auto shrink-0 -translate-x-6 opacity-0 transition-[translate,opacity] duration-500 ease-smooth group-hover:translate-x-0 group-hover:opacity-100 group-hover:delay-200 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:delay-200 motion-reduce:delay-0! lg:mr-1 ${
+                isLarge ? 'w-[29.33px]' : 'w-[22px]'
+              }`}
+            />
+          </div>
           {event.description && (
             <p
               className={`max-w-[48ch] text-[13px] leading-[1.5] text-white/85 ${
