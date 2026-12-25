@@ -22,7 +22,7 @@ const services = [
 
 export default function PlanVisitSection() {
   return (
-    <section className="py-16 md:py-24 px-6 bg-white">
+    <section className="py-16 md:py-24 px-6">
       <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-start">
         <div className="flex flex-col gap-8">
           <SectionHeader

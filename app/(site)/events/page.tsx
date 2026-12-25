@@ -29,7 +29,7 @@ export default async function EventsPage() {
   const events = await getAllEvents()
 
   return (
-    <div className="bg-white">
+    <div>
       <PageHero
         overline="What's Happening"
         title="All Upcoming Events"

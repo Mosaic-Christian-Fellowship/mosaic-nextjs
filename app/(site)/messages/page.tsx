@@ -40,7 +40,7 @@ export default function Messages() {
         title="Messages"
         subtitle="Sermons, testimonies and podcasts — everything Mosaic teaches, in one place."
       />
-      <section className="py-16 md:py-20 px-6 bg-white">
+      <section className="py-16 md:py-20 px-6">
         <div className="max-w-6xl mx-auto @container">
           <ul className="grid grid-cols-1 @2xl:grid-cols-3 gap-6 list-none p-0 m-0">
             {SECTIONS.map((s) => (

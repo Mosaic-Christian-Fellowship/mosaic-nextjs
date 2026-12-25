@@ -198,7 +198,7 @@ export default function Education() {
       </section>
 
       {/* Ministries */}
-      <section className="py-16 md:py-20 px-6 bg-[#FFFFFF]">
+      <section className="py-16 md:py-20 px-6">
         <div className="max-w-6xl mx-auto flex flex-col gap-16">
           <SectionHeader overline="Children and Youth" heading="Our ministries by age" centered />
           {MINISTRIES.map((m, i) => (
@@ -316,7 +316,7 @@ export default function Education() {
       </section>
 
       {/* FAQ */}
-      <section className="py-16 md:py-20 px-6 bg-[#FFFFFF]">
+      <section className="py-16 md:py-20 px-6">
         <div className="max-w-3xl mx-auto flex flex-col gap-8">
           <SectionHeader overline="FAQs" heading="Questions parents ask" centered />
           <FaqAccordion items={FAQS} />

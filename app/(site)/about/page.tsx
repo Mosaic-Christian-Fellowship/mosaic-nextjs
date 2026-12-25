@@ -66,7 +66,7 @@ export default function About() {
       </section>
 
       {/* Mission & Values */}
-      <section className="py-16 md:py-20 px-6 bg-[#FFFFFF]">
+      <section className="py-16 md:py-20 px-6">
         <div className="max-w-6xl mx-auto flex flex-col gap-12">
           <SectionHeader overline="Our Mission" heading="Reach. Embrace. Disciple." centered />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -75,7 +75,7 @@ export default function About() {
               { word: 'Embrace', description: 'Everyone who walks through our doors is met with genuine warmth and a place at the table, regardless of background.' },
               { word: 'Disciple', description: 'We are committed to helping people grow in their faith through teaching, community, and intentional formation.' },
             ].map(({ word, description }) => (
-              <div key={word} className="flex flex-col gap-4 p-6 rounded-2xl border border-[#E5E7EB]">
+              <div key={word} className="flex flex-col gap-4 p-6 rounded-2xl border border-[#E5E7EB] bg-white">
                 <PlaceholderImage label={`${word} photo`} aspectRatio="aspect-[4/3]" />
                 <span className="text-xl md:text-2xl font-bold text-[#0066FF]">{word}</span>
                 <p className="text-[#6B7280]">{description}</p>
@@ -144,7 +144,7 @@ export default function About() {
       </section>
 
       {/* Mosaic Name — What It Means */}
-      <section className="py-16 md:py-20 px-6 bg-[#FFFFFF]">
+      <section className="py-16 md:py-20 px-6">
         <div className="max-w-3xl mx-auto text-center flex flex-col gap-6">
           <SectionHeader overline="Why Mosaic?" heading="Broken Pieces, Beautiful Together" centered />
           <p className="text-[#6B7280] text-base md:text-lg leading-relaxed">

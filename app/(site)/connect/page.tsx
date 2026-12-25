@@ -24,7 +24,7 @@ export default function Connect() {
       />
 
       {/* Formation Groups */}
-      <section id="community-groups" className="py-16 md:py-20 px-6 bg-white">
+      <section id="community-groups" className="py-16 md:py-20 px-6">
         <div className="max-w-6xl mx-auto flex flex-col gap-12">
           <SectionHeader overline="Formation Groups" heading="Find Your People"/>
           <GroupFinder />
@@ -41,7 +41,7 @@ export default function Connect() {
       </section>
 
       {/* Serve Teams */}
-      <section id="ways-to-serve" className="py-16 md:py-20 px-6 bg-white">
+      <section id="ways-to-serve" className="py-16 md:py-20 px-6">
         <div className="max-w-6xl mx-auto flex flex-col gap-12">
           <div className="flex flex-col gap-4">
             <SectionHeader overline="Ways to Serve" heading="Join a Serve Team" />

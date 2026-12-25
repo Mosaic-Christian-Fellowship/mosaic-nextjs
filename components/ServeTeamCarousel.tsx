@@ -77,7 +77,7 @@ export default function ServeTeamCarousel() {
           onClick={() => setScrollIndex((i) => Math.max(0, i - 1))}
           disabled={scrollIndex === 0}
           aria-label="Previous teams"
-          className="w-11 h-11 rounded-full border border-[#E5E7EB] flex items-center justify-center disabled:opacity-30 hover:border-[#0066FF] transition-colors"
+          className="w-11 h-11 rounded-full border border-[#E5E7EB] bg-white flex items-center justify-center disabled:opacity-30 hover:border-[#0066FF] transition-colors"
         >
           ←
         </button>
@@ -85,7 +85,7 @@ export default function ServeTeamCarousel() {
           onClick={() => setScrollIndex((i) => Math.min(maxIndex, i + 1))}
           disabled={scrollIndex >= maxIndex}
           aria-label="Next teams"
-          className="w-11 h-11 rounded-full border border-[#E5E7EB] flex items-center justify-center disabled:opacity-30 hover:border-[#0066FF] transition-colors"
+          className="w-11 h-11 rounded-full border border-[#E5E7EB] bg-white flex items-center justify-center disabled:opacity-30 hover:border-[#0066FF] transition-colors"
         >
           →
         </button>

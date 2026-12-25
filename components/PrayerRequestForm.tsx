@@ -71,7 +71,7 @@ export default function PrayerRequestForm() {
           rows={4}
           required
           aria-describedby={error ? 'prayer-error' : undefined}
-          className="w-full px-4 py-3 rounded-xl border border-[#E5E7EB] text-sm focus:border-[#0066FF] resize-none"
+          className="w-full px-4 py-3 rounded-xl border border-[#E5E7EB] bg-white text-sm focus:border-[#0066FF] resize-none"
         />
       </div>
 
@@ -83,21 +83,21 @@ export default function PrayerRequestForm() {
           <input type="text" id="first-name" autoComplete="given-name" placeholder="First name" value={form.firstName}
             onChange={(e) => setForm({ ...form, firstName: e.target.value })}
             aria-describedby="optional-fields-help"
-            className="w-full px-4 py-3 rounded-xl border border-[#E5E7EB] text-sm focus:border-[#0066FF]" />
+            className="w-full px-4 py-3 rounded-xl border border-[#E5E7EB] bg-white text-sm focus:border-[#0066FF]" />
         </div>
         <div>
           <label htmlFor="last-name" className="sr-only">Last name</label>
           <input type="text" id="last-name" autoComplete="family-name" placeholder="Last name" value={form.lastName}
             onChange={(e) => setForm({ ...form, lastName: e.target.value })}
             aria-describedby="optional-fields-help"
-            className="w-full px-4 py-3 rounded-xl border border-[#E5E7EB] text-sm focus:border-[#0066FF]" />
+            className="w-full px-4 py-3 rounded-xl border border-[#E5E7EB] bg-white text-sm focus:border-[#0066FF]" />
         </div>
         <div>
           <label htmlFor="email" className="sr-only">Email</label>
           <input type="email" id="email" autoComplete="email" placeholder="Email" value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
             aria-describedby="optional-fields-help"
-            className="w-full px-4 py-3 rounded-xl border border-[#E5E7EB] text-sm focus:border-[#0066FF]" />
+            className="w-full px-4 py-3 rounded-xl border border-[#E5E7EB] bg-white text-sm focus:border-[#0066FF]" />
         </div>
       </div>
 

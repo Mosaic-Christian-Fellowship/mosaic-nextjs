@@ -6,7 +6,7 @@ interface EpisodeListProps {
 }
 
 const linkClass =
-  'inline-flex items-center justify-center px-4 py-2 min-h-11 rounded-full border border-[#E5E7EB] text-sm font-semibold text-[#1E2024] hover:border-[#0066FF] hover:text-[#0066FF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] focus-visible:ring-offset-2'
+  'inline-flex items-center justify-center px-4 py-2 min-h-11 rounded-full border border-[#E5E7EB] bg-white text-sm font-semibold text-[#1E2024] hover:border-[#0066FF] hover:text-[#0066FF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] focus-visible:ring-offset-2'
 
 /**
  * The podcast archive as a list, not a card grid. Every episode shares the same
