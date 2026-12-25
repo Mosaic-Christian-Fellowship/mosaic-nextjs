@@ -45,7 +45,7 @@ export default function DiscipleshipAcademy() {
       />
 
       {/* What it is */}
-      <section className="py-20 px-6">
+      <section className="py-16 md:py-20 px-6">
         <div className="max-w-3xl mx-auto flex flex-col gap-6">
           <SectionHeader overline="About the Academy" heading="What Discipleship Academy is" />
           <p className="text-[#6B7280] leading-relaxed">
@@ -71,7 +71,7 @@ export default function DiscipleshipAcademy() {
       </section>
 
       {/* Dates and registration */}
-      <section className="py-20 px-6 bg-[#FFFFFF]">
+      <section className="py-16 md:py-20 px-6 bg-[#FFFFFF]">
         <div className="max-w-3xl mx-auto flex flex-col gap-8">
           <SectionHeader overline="2027 Class" heading="Dates and registration" />
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -120,7 +120,7 @@ export default function DiscipleshipAcademy() {
       </section>
 
       {/* What a participant needs */}
-      <section className="py-20 px-6">
+      <section className="py-16 md:py-20 px-6">
         <div className="max-w-3xl mx-auto flex flex-col gap-6">
           <SectionHeader overline="Before You Sign Up" heading="What we still need to tell you" />
           <ToFillIn

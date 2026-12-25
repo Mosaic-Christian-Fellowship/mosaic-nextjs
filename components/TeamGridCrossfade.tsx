@@ -130,13 +130,13 @@ export default function TeamGridCrossfade() {
   }, [flipTile])
 
   return (
-    <section className="py-20 px-6 bg-[#1E2024]">
+    <section className="py-16 md:py-20 px-6 bg-[#1E2024]">
       <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
         <div className="flex flex-col gap-6">
           <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#0066FF]">
             Our Team
           </span>
-          <h2 className="text-3xl md:text-4xl font-semibold text-white leading-tight">
+          <h2 className="text-2xl md:text-4xl font-semibold text-white leading-tight">
             Meet the People Behind Mosaic
           </h2>
           <p className="text-white/70 text-base md:text-lg leading-relaxed max-w-md">

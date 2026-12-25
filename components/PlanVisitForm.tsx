@@ -69,7 +69,7 @@ export default function PlanVisitForm() {
   if (success) {
     return (
       <div className="text-center py-12">
-        <p className="text-2xl font-bold text-[#1E2024] mb-2">We can&apos;t wait to meet you!</p>
+        <p className="text-xl md:text-2xl font-bold text-[#1E2024] mb-2">We can&apos;t wait to meet you!</p>
         <p className="text-[#6B7280]">We&apos;ve received your information and our welcome team will be ready for you.</p>
       </div>
     )

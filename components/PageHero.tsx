@@ -41,16 +41,16 @@ export default function PageHero({
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_120%_at_50%_0%,rgba(0,102,255,0.20),transparent_70%)]"
         />
-        <div className={`relative max-w-4xl mx-auto px-6 ${media ? 'pt-24 pb-12' : 'py-24'}`}>
+        <div className={`relative max-w-4xl mx-auto px-6 ${media ? 'pt-14 md:pt-24 pb-10 md:pb-12' : 'py-14 md:py-24'}`}>
           <div className={`flex flex-col gap-4 ${alignment}`}>
             {overline && (
               <span className="text-xs font-semibold uppercase tracking-widest text-[#7AA9FF]">
                 {overline}
               </span>
             )}
-            <h1 className="text-4xl md:text-5xl font-bold leading-tight">{title}</h1>
+            <h1 className="text-[28px] md:text-5xl font-bold leading-tight">{title}</h1>
             {subtitle && (
-              <p className="text-white/80 text-lg max-w-2xl leading-relaxed">{subtitle}</p>
+              <p className="text-white/80 text-base md:text-lg max-w-2xl leading-relaxed">{subtitle}</p>
             )}
             {children && <div className="pt-2">{children}</div>}
           </div>

@@ -129,7 +129,7 @@ function BentoCard({ event, size }: { event: Event; size: 'large' | 'small' }) {
         )}
         <h3
           className={`font-sans font-semibold tracking-[-0.04em] text-white leading-[1.15] ${
-            isLarge ? 'text-[32px]' : 'text-[22px]'
+            isLarge ? 'text-2xl md:text-[32px]' : 'text-xl md:text-[22px]'
           }`}
         >
           {event.title}
@@ -149,10 +149,10 @@ export default async function CommunityEvents() {
   const [hero, ...rest] = events
 
   return (
-    <section className="bg-white py-20 md:py-24 px-6 md:px-8">
+    <section className="bg-white py-16 md:py-24 px-6 md:px-8">
       <div className="mx-auto max-w-[1200px]">
         <div className="mb-10 flex items-end justify-between gap-4">
-          <h2 className="text-[30px] md:text-[40px] font-semibold leading-[1.15] tracking-[-0.02em] text-[#1E2024]">
+          <h2 className="text-2xl md:text-[40px] font-semibold leading-[1.15] tracking-[-0.02em] text-[#1E2024]">
             Upcoming Community Events
           </h2>
           <div className="hidden md:block">
