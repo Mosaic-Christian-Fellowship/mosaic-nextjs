@@ -81,7 +81,7 @@ function SanityLandingView({ page }: { page: LandingPage }) {
         </div>
       </section>
       {page.ctaType && page.ctaType !== 'none' && page.ctaType === 'external-link' && page.ctaUrl && (
-        <section className="py-16 md:py-20 px-6 bg-warm-100">
+        <section className="py-16 md:py-20 px-6 warm-band">
           <div className="max-w-lg mx-auto text-center">
             <a
               href={page.ctaUrl}

@@ -139,7 +139,7 @@ export default function Resources() {
           key={section.slug}
           id={section.slug}
           // Clears the nav plus the docked jump bar, which together are 150px.
-          className={`scroll-mt-[150px] py-16 px-6 ${i % 2 === 0 ? '' : 'bg-warm-100'}`}
+          className={`scroll-mt-[150px] py-16 px-6 ${i % 2 === 0 ? '' : 'warm-band'}`}
         >
           <div className="max-w-6xl mx-auto @container flex flex-col gap-10">
             <SectionHeader heading={section.title} subtext={INTROS[section.slug]} />

@@ -220,7 +220,7 @@ export default function ImNew() {
       </section>
 
       {/* Connect with Us */}
-      <section id="connect" className={`py-16 md:py-20 px-6 bg-warm-100 ${SECTION_OFFSET}`}>
+      <section id="connect" className={`py-16 md:py-20 px-6 warm-band ${SECTION_OFFSET}`}>
         <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           <div className="flex flex-col gap-6">
             <SectionHeader overline="We'd Love to Hear From You" heading="Connect with Us" />

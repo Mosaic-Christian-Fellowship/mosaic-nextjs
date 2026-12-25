@@ -107,7 +107,7 @@ Poppins for text · `#0066FF` and `#0041A2` blues · `#1E2024` for dark ink · `
 **Warm scale** (`warm-50` to `warm-900`, defined in `app/globals.css`). Use the named classes, such as `bg-warm-50`:
 
 - `warm-50` is the page background. Cards, forms, menus, the nav and the footer stay white on top of it.
-- `warm-100` is for alternating bands, `warm-200` for borders on warm sections.
+- Full-width alternating bands use the `warm-band` class (`warm-100` with a thin `warm-200` line at each edge). `warm-200` is also for borders on warm sections.
 - `warm-300` is for chip outlines and the warm button, with `warm-900` for its text.
 - Don't put `#6B7280` or `#0066FF` text on `warm-200` or darker. It fails contrast.
 
