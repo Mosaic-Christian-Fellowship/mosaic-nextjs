@@ -1,33 +1,38 @@
 import Link from 'next/link'
-import ProgressiveBlur from '@/components/ProgressiveBlur'
 import MoreLink from '@/components/MoreLink'
 import EventCover from '@/components/EventCover'
+import EventDateBadge from '@/components/EventDateBadge'
 import { getUpcomingEvents } from '@/lib/events-store'
-import { displayableLocation, formatEventDates, plainText } from '@/lib/events'
+import { displayableLocation, eventBadge, formatEventWhen, plainText } from '@/lib/events'
 
 type Event = {
+  id: string
   title: string
   description: string
   image: string | null
   href: string
   date?: string
+  badge?: ReturnType<typeof eventBadge>
   location?: string
 }
 
 const PLACEHOLDER_EVENTS: Event[] = [
   {
+    id: 'Formation Groups',
     title: 'Formation Groups',
     description: 'Add a short description to explain this card.',
     image: '/framer/events/DZe6dlJCd284zYdtTrAhEeA0Eko.png',
     href: '#',
   },
   {
+    id: 'Bible Study',
     title: 'Bible Study',
     description: 'Add a short description to explain this card.',
     image: '/framer/events/Dho9fqWUmd9f4hz0WBrCY4kGw.png',
     href: '#',
   },
   {
+    id: 'Soda Summer Retreat',
     title: 'Soda Summer Retreat',
     description: 'Add a short description to explain this card.',
     image: '/framer/events/oEbRG6TrgZJOQJCvILBod9cv1s.png',
@@ -42,11 +47,13 @@ async function getHomepageEvents(): Promise<Event[]> {
     if (selected.length === 0) return PLACEHOLDER_EVENTS
 
     return selected.map((e) => ({
+      id: e.id,
       title: e.name,
       description: e.summary || plainText(e.description),
       image: e.imageUrl,
       href: `/events/${e.id}`,
-      date: formatEventDates(e),
+      date: formatEventWhen(e),
+      badge: eventBadge(e),
       location: displayableLocation(e.location) ?? undefined,
     }))
   } catch {
@@ -56,51 +63,78 @@ async function getHomepageEvents(): Promise<Event[]> {
 
 function BentoCard({ event, size }: { event: Event; size: 'large' | 'small' }) {
   const isLarge = size === 'large'
+  // Staff covers carry their own lettering, so they show clean until hover or
+  // keyboard focus. Patterns and placeholder photos have none: the title stays on.
+  const revealOnHover = Boolean(event.image && event.badge)
+  const fade = 'transition-opacity duration-500 ease-smooth'
+  const reveal = revealOnHover
+    ? `opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 ${fade}`
+    : ''
+
   return (
-    <Link
-      href={event.href}
-      className="group relative block h-full overflow-hidden rounded-[12px] bg-black"
-    >
-      <EventCover
-        id={event.href}
-        imageUrl={event.image}
-        sizes={isLarge ? '(min-width: 810px) 66vw, 100vw' : '(min-width: 810px) 33vw, 100vw'}
-        priority={isLarge}
-      />
-      {event.image && <ProgressiveBlur direction="to left" />}
-
-      {/* Persistent scrim so the title is always legible (incl. touch + keyboard). */}
+    <Link href={event.href} className="group flex h-full flex-col gap-3 rounded-[12px]">
       <div
-        className="absolute inset-x-0 bottom-0 z-10 h-2/3 bg-gradient-to-t from-black/80 via-black/40 to-transparent"
-        aria-hidden
-      />
-      {/* Extra darkening on hover/focus as enhancement only. */}
-      <div
-        className="absolute inset-0 z-10 opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-visible:opacity-100"
-        style={{ backgroundColor: 'rgba(0, 46, 116, 0.6)' }}
-        aria-hidden
-      />
-
-      <div className="relative z-20 flex h-full flex-col justify-end gap-3 p-6">
-        {(event.date || event.location) && (
-          <div className="flex flex-wrap items-baseline gap-x-2 text-[14px] font-medium leading-tight">
-            {event.date && <span className="text-[#22D3EE]">{event.date}</span>}
-            {event.date && event.location && <span aria-hidden className="text-white/40">|</span>}
-            {event.location && <span className="text-white/70">{event.location}</span>}
-          </div>
-        )}
-        <h3
-          className={`font-sans font-semibold tracking-[-0.04em] text-white leading-[1.15] ${
-            isLarge ? 'text-2xl md:text-[32px]' : 'text-xl md:text-[22px]'
+        className={`relative aspect-video w-full overflow-hidden rounded-[12px] bg-[#1E2024] ${
+          isLarge ? 'md:aspect-auto md:flex-1' : ''
+        }`}
+      >
+        <div
+          className={`absolute inset-0 ${
+            revealOnHover
+              ? 'transition-[filter,scale] duration-500 ease-smooth md:group-hover:scale-105 md:group-hover:blur-[14px] md:group-focus-visible:scale-105 md:group-focus-visible:blur-[14px]'
+              : ''
           }`}
         >
-          {event.title}
-        </h3>
-        {event.description && (
-          <p className="max-w-[36ch] line-clamp-2 text-[13px] leading-[1.5] text-white/85">
-            {event.description}
-          </p>
+          <EventCover
+            id={event.id}
+            imageUrl={event.image}
+            sizes={isLarge ? '(min-width: 768px) 66vw, 100vw' : '(min-width: 768px) 33vw, 100vw'}
+            priority={isLarge}
+          />
+        </div>
+
+        {event.badge && (
+          <EventDateBadge
+            badge={event.badge}
+            className={`bottom-3 left-3 ${
+              revealOnHover
+                ? `md:group-hover:opacity-0 md:group-focus-visible:opacity-0 ${fade}`
+                : 'md:hidden'
+            }`}
+          />
         )}
+
+        <div
+          className={`absolute inset-0 hidden flex-col justify-end gap-2 bg-gradient-to-t from-black/85 via-black/60 to-black/35 p-4 md:flex lg:p-6 ${reveal}`}
+        >
+          {(event.date || event.location) && (
+            <p className="text-[14px] font-medium leading-snug text-white/85">
+              {[event.date, event.location].filter(Boolean).join(' · ')}
+            </p>
+          )}
+          <h3
+            className={`font-semibold leading-[1.15] tracking-[-0.02em] text-white ${
+              isLarge ? 'text-[24px] lg:text-[32px]' : 'text-[17px] lg:text-[22px]'
+            }`}
+          >
+            {event.title}
+          </h3>
+          {event.description && (
+            <p
+              className={`max-w-[48ch] text-[13px] leading-[1.5] text-white/85 ${
+                isLarge ? 'line-clamp-2' : 'hidden lg:line-clamp-2'
+              }`}
+            >
+              {event.description}
+            </p>
+          )}
+        </div>
+      </div>
+
+      {/* Phones have no hover, so the title sits under the cover. */}
+      <div className="md:hidden">
+        <h3 className="text-[17px] font-semibold leading-[1.3] text-[#1E2024]">{event.title}</h3>
+        {event.date && <p className="mt-0.5 text-[14px] text-[#6B7280]">{event.date}</p>}
       </div>
     </Link>
   )
@@ -122,12 +156,12 @@ export default async function CommunityEvents() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-[10px] md:grid-cols-12 md:auto-rows-[200px]">
-          <div className="h-[360px] md:col-span-8 md:row-span-2 md:h-auto">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-[10px]">
+          <div className="md:col-span-8 md:row-span-2">
             <BentoCard event={hero} size="large" />
           </div>
           {rest.map((event) => (
-            <div key={event.title} className="h-[200px] md:col-span-4 md:h-auto">
+            <div key={event.id} className="md:col-span-4">
               <BentoCard event={event} size="small" />
             </div>
           ))}

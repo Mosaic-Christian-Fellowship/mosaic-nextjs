@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import EventCover from '@/components/EventCover'
+import EventDateBadge from '@/components/EventDateBadge'
 import type { EventData } from '@/lib/api'
 import { compareEvents, displayableLocation, eventBadge, formatEventWhen, plainText } from '@/lib/events'
 
@@ -177,10 +178,7 @@ function EventRow({ event }: { event: EventData }) {
       >
         <div className="relative shrink-0 w-[96px] aspect-video rounded-[10px] overflow-hidden bg-[#F5F5F7]">
           <EventCover id={event.id} imageUrl={event.imageUrl} sizes="96px" />
-          <div className="absolute top-1.5 left-1.5 w-9 h-9 rounded-[6px] bg-white/95 backdrop-blur-sm flex flex-col items-center justify-center">
-            <span className="text-[8px] font-bold text-[#0066FF] leading-none">{badge.label}</span>
-            <span className="text-[13px] font-bold text-[#1E2024] leading-none">{badge.value}</span>
-          </div>
+          <EventDateBadge badge={badge} size="sm" className="top-1.5 left-1.5" />
         </div>
         <div className="min-w-0 flex-1">
           <h3 className="text-[16px] font-semibold text-[#1E2024] group-hover:text-[#0066FF] transition-colors">
@@ -224,10 +222,7 @@ function EventCard({ event }: { event: EventData }) {
       >
         <div className="relative aspect-video bg-[#F5F5F7]">
           <EventCover id={event.id} imageUrl={event.imageUrl} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
-          <div className="absolute top-3 left-3 w-12 h-12 rounded-[10px] bg-white/95 backdrop-blur-sm flex flex-col items-center justify-center">
-            <span className="text-[10px] font-bold text-[#0066FF]">{badge.label}</span>
-            <span className="text-[16px] font-bold text-[#1E2024] leading-none">{badge.value}</span>
-          </div>
+          <EventDateBadge badge={badge} className="top-3 left-3" />
         </div>
         <div className="flex flex-col flex-1 gap-1 p-4">
           <h3 className="text-[16px] font-semibold leading-[1.3] text-[#1E2024] group-hover:text-[#0066FF] transition-colors line-clamp-2">

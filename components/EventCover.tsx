@@ -8,12 +8,15 @@ interface Props {
   priority?: boolean
 }
 
-// Each set is a ground and three tile colors from the site palette.
+// Each set is a ground and its tile colors. Two lead with orange, two with blue
+// and two blend them, so a page of patterns stays balanced.
 const PALETTES = [
-  ['#FAC68F', '#FDF3ED', '#EDA759', '#ECDDCE'],
-  ['#0041A2', '#0066FF', '#FAC68F', '#003380'],
-  ['#ECDDCE', '#FAC68F', '#FEF9F5', '#D08A35'],
-  ['#815217', '#D08A35', '#FAC68F', '#5F3C11'],
+  ['#FAC68F', '#FDF3ED', '#EDA759', '#D08A35', '#0066FF'],
+  ['#0041A2', '#0066FF', '#7AA9FF', '#003380', '#FAC68F'],
+  ['#FDF3ED', '#0066FF', '#EDA759', '#0041A2', '#FAC68F'],
+  ['#EDA759', '#FAC68F', '#FDF3ED', '#D08A35', '#FEF9F5'],
+  ['#D6E4FF', '#0066FF', '#7AA9FF', '#0041A2', '#FFFFFF'],
+  ['#0041A2', '#EDA759', '#0066FF', '#FAC68F', '#FDF3ED'],
 ]
 
 const COLS = 8
@@ -29,7 +32,7 @@ function hash(text: string): number {
 /** Broken pieces forming a picture: quarter circles, triangles and squares set in a grid. */
 function MosaicPattern({ id }: { id: string }) {
   const seed = hash(id)
-  const [ground, ...colors] = PALETTES[seed % PALETTES.length]
+  const [ground, ...colors] = PALETTES[(seed >>> 8) % PALETTES.length]
   const tiles = Array.from({ length: COLS * ROWS }, (_, i) => {
     const n = hash(`${id}:${i}`)
     const x = (i % COLS) * TILE
