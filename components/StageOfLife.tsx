@@ -5,21 +5,28 @@ import Image from 'next/image'
 import Link from 'next/link'
 import ProgressiveBlur from '@/components/ProgressiveBlur'
 
-type Card = { image: string; title: string; href: string; description?: string }
+type Card = {
+  image: string
+  title: string
+  href: string
+  description?: string
+  /** CSS object-position, when the default crop cuts someone off. */
+  position?: string
+}
 
 const cards: Card[] = [
-  { image: '/framer/stage-of-life/SxhzxV8ao1HtFEGdS1v6nT8KFw.jpg', title: 'Formation Groups', href: '/connect' },
-  { image: '/framer/stage-of-life/ULigcCSyd0TmrohdwqwgMb67Nrw.jpg', title: 'Education Department', href: '#' },
-  { image: '/framer/stage-of-life/YRLYlc5g2NeUUHNg9EKHwwsLeKw.jpg', title: 'Ministries Directory', href: '/connect' },
-  { image: '/framer/stage-of-life/Cpk7jBgsOKx9HczmVdH3AOE9pjg.jpg', title: 'Mosaic Team', href: '/about' },
-  { image: '/framer/stage-of-life/zSVrJnDUK64kiEjToVnYgtBCOxc.jpg', title: 'Community Gallery', href: '#' },
-  { image: '/framer/stage-of-life/MUKMullc3RpovcMHfY2iLUrJ3s.jpg', title: 'Testimonies', href: '/messages/testimonies' },
-  { image: '/framer/stage-of-life/psZwfs8AeLrbTtHECDGwhd6rx0.jpg', title: 'Resources', href: '#' },
-  { image: '/framer/stage-of-life/gSKDv0TsW9e19h9d9UB7CClHZg.jpg', title: 'Discipleship Academy', href: '#' },
-  { image: '/framer/stage-of-life/VlWjAVp8XQYKAZvnXG20aiBTcY.jpg', title: 'Sermons', href: '/messages/sermons' },
+  { image: '/community/formation-groups.webp', title: 'Formation Groups', href: '/connect' },
+  { image: '/community/education.webp', title: 'Education Department', href: '#' },
+  { image: '/community/ministries.webp', title: 'Ministries Directory', href: '/connect' },
+  { image: '/community/team.webp', title: 'Mosaic Team', href: '/about' },
+  { image: '/community/gallery.webp', title: 'Community Gallery', href: '#' },
+  { image: '/community/testimonies.webp', title: 'Testimonies', href: '/messages/testimonies' },
+  { image: '/community/resources.webp', title: 'Resources', href: '#' },
+  { image: '/community/academy.webp', title: 'Discipleship Academy', href: '#' },
+  { image: '/community/sermons.webp', title: 'Sermons', href: '/messages/sermons' },
 ]
 
-const CARD_W = 300
+const CARD_W = 340
 const GAP = 24
 const STEP = CARD_W + GAP
 const AUTOSCROLL_MS = 3500
@@ -30,18 +37,22 @@ function CommunityCard({ card }: { card: Card }) {
       href={card.href}
       draggable={false}
       className="relative block overflow-hidden rounded-[12px] bg-black shrink-0"
-      style={{ width: CARD_W, aspectRatio: '8 / 15' }}
+      style={{ width: CARD_W, aspectRatio: '3 / 4' }}
     >
       <Image
         src={card.image}
         alt={card.title}
         fill
-        sizes="300px"
+        sizes="340px"
         className="object-cover object-top opacity-80 select-none pointer-events-none"
+        style={{ objectPosition: card.position }}
         draggable={false}
       />
 
-      <ProgressiveBlur direction="to bottom" />
+      {/* Blur only behind the text, so faces stay sharp. */}
+      <div className="absolute inset-x-0 bottom-0 h-[42%]" aria-hidden>
+        <ProgressiveBlur direction="to bottom" />
+      </div>
 
       <div
         className="absolute inset-0 z-10 pointer-events-none"

@@ -61,7 +61,11 @@ export default function About() {
               building — and there&apos;s a place in it for you.
             </p>
           </div>
-          <PlaceholderImage label="Church History Photo" aspectRatio="aspect-[4/3]" />
+          <PlaceholderImage
+            src="/about/who-we-are.webp"
+            label="People from Mosaic gathered outdoors at a congregational retreat"
+            aspectRatio="aspect-[4/3]"
+          />
         </div>
       </section>
 
@@ -71,12 +75,12 @@ export default function About() {
           <SectionHeader overline="Our Mission" heading="Reach. Embrace. Disciple." centered />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { word: 'Reach', description: 'We actively pursue those who are far from God — through relationships, outreach, and a culture of welcome.' },
-              { word: 'Embrace', description: 'Everyone who walks through our doors is met with genuine warmth and a place at the table, regardless of background.' },
-              { word: 'Disciple', description: 'We are committed to helping people grow in their faith through teaching, community, and intentional formation.' },
-            ].map(({ word, description }) => (
+              { word: 'Reach', photo: '/about/reach.webp', alt: 'Volunteers in hair nets packing meals', description: 'We actively pursue those who are far from God — through relationships, outreach, and a culture of welcome.' },
+              { word: 'Embrace', photo: '/about/embrace.webp', alt: 'People shaking hands across the seats on a Sunday', description: 'Everyone who walks through our doors is met with genuine warmth and a place at the table, regardless of background.' },
+              { word: 'Disciple', photo: '/about/disciple.webp', alt: 'Four people talking in a small circle of chairs', description: 'We are committed to helping people grow in their faith through teaching, community, and intentional formation.' },
+            ].map(({ word, photo, alt, description }) => (
               <div key={word} className="flex flex-col gap-4 p-6 rounded-2xl border border-[#E5E7EB] bg-white">
-                <PlaceholderImage label={`${word} photo`} aspectRatio="aspect-[4/3]" />
+                <PlaceholderImage src={photo} label={alt} aspectRatio="aspect-[4/3]" />
                 <span className="text-xl md:text-2xl font-bold text-[#0066FF]">{word}</span>
                 <p className="text-[#6B7280]">{description}</p>
               </div>
