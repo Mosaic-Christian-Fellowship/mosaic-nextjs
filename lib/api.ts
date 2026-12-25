@@ -42,7 +42,6 @@ export interface SeriesData {
 export interface EventData {
   id: string
   eventId: string
-  recurringEventId?: string
   name: string
   description: string
   summary: string
@@ -52,7 +51,6 @@ export interface EventData {
   location: string | null
   imageUrl: string | null
   featured: boolean
-  visibleInChurchCenter?: boolean
   hasRegistration: boolean
   churchCenterUrl: string | null
   registrationUrl: string | null
@@ -130,12 +128,4 @@ export function formatDate(dateStr: string): string {
     day: 'numeric',
     year: 'numeric',
   })
-}
-
-export function formatEventTime(startsAt: string, endsAt: string): string {
-  const start = new Date(startsAt)
-  const end = new Date(endsAt)
-  const time = start.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
-  const endTime = end.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
-  return `${time} – ${endTime}`
 }

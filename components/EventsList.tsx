@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { apiFetch, formatDate, formatEventTime, type EventData } from '@/lib/api'
-import { displayableLocation } from '@/lib/events'
+import { apiFetch, type EventData } from '@/lib/api'
+import { displayableLocation, eventBadge, formatEventWhen } from '@/lib/events'
 
 interface Props {
   limit?: number
@@ -11,9 +11,7 @@ interface Props {
 }
 
 function EventTile({ event, size = 'default' }: { event: EventData; size?: 'default' | 'large' | 'stacked' | 'small' }) {
-  const date = new Date(event.startsAt)
-  const month = date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase()
-  const day = date.getDate()
+  const badge = eventBadge(event)
 
   const aspectClass = size === 'large' ? 'h-full min-h-[400px]'
     : size === 'stacked' ? 'flex-1 min-h-[192px]'
@@ -29,8 +27,8 @@ function EventTile({ event, size = 'default' }: { event: EventData; size?: 'defa
       {/* Date badge */}
       <div className="relative z-[2]">
         <div className="w-14 h-14 rounded-xl bg-white/15 backdrop-blur-sm flex flex-col items-center justify-center">
-          <span className="text-[10px] font-bold text-[#0066FF]">{month}</span>
-          <span className="text-lg font-bold text-white">{day}</span>
+          <span className="text-[10px] font-bold text-[#0066FF]">{badge.label}</span>
+          <span className="text-lg font-bold text-white">{badge.value}</span>
         </div>
       </div>
 
@@ -38,7 +36,7 @@ function EventTile({ event, size = 'default' }: { event: EventData; size?: 'defa
       <div className="relative z-[2]">
         <h3 className={`${size === 'large' ? 'text-xl' : 'text-lg'} font-bold text-white leading-snug`}>{event.name}</h3>
         <p className="text-sm text-white/60 mt-1">
-          {formatDate(event.startsAt)} · {formatEventTime(event.startsAt, event.endsAt)}
+          {formatEventWhen(event)}
         </p>
         {event.summary && size !== 'small' && (
           <p className="text-sm text-white/50 mt-2 line-clamp-2">{event.summary}</p>
@@ -49,23 +47,21 @@ function EventTile({ event, size = 'default' }: { event: EventData; size?: 'defa
 }
 
 function EventCard({ event, featured = false }: { event: EventData; featured?: boolean }) {
-  const date = new Date(event.startsAt)
-  const month = date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase()
-  const day = date.getDate()
+  const badge = eventBadge(event)
 
   if (featured) {
     return (
       <div className="flex flex-col justify-end p-8 rounded-2xl border border-[#E5E7EB] bg-[#1E2024] h-full min-h-[320px] relative overflow-hidden">
         <div className="absolute top-6 left-8">
           <div className="w-16 h-16 rounded-xl bg-white/10 flex flex-col items-center justify-center">
-            <span className="text-xs font-bold text-[#0066FF]">{month}</span>
-            <span className="text-xl font-bold text-white">{day}</span>
+            <span className="text-xs font-bold text-[#0066FF]">{badge.label}</span>
+            <span className="text-xl font-bold text-white">{badge.value}</span>
           </div>
         </div>
         <div>
           <h3 className="text-xl font-bold text-white">{event.name}</h3>
           <p className="text-sm text-white/60 mt-1">
-            {formatDate(event.startsAt)} · {formatEventTime(event.startsAt, event.endsAt)}
+            {formatEventWhen(event)}
           </p>
           {(() => {
             const loc = displayableLocation(event.location)
@@ -82,13 +78,13 @@ function EventCard({ event, featured = false }: { event: EventData; featured?: b
   return (
     <div className="flex gap-4 p-5 rounded-2xl border border-[#E5E7EB] bg-white h-full">
       <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-[#0066FF]/10 flex flex-col items-center justify-center">
-        <span className="text-xs font-bold text-[#0066FF]">{month}</span>
-        <span className="text-lg font-bold text-[#1E2024]">{day}</span>
+        <span className="text-xs font-bold text-[#0066FF]">{badge.label}</span>
+        <span className="text-lg font-bold text-[#1E2024]">{badge.value}</span>
       </div>
       <div className="flex-1 min-w-0">
         <h3 className="text-base font-bold text-[#1E2024]">{event.name}</h3>
         <p className="text-sm text-[#6B7280] mt-0.5">
-          {formatDate(event.startsAt)} · {formatEventTime(event.startsAt, event.endsAt)}
+          {formatEventWhen(event)}
         </p>
         {(() => {
           const loc = displayableLocation(event.location)

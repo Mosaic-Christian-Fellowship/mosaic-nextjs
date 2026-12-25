@@ -1,10 +1,9 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import ProgressiveBlur from '@/components/ProgressiveBlur'
 import MoreLink from '@/components/MoreLink'
-import { kvGet } from '@/lib/kv'
-import type { EventData } from '@/lib/api'
-import { displayableLocation } from '@/lib/events'
+import EventCover from '@/components/EventCover'
+import { getUpcomingEvents } from '@/lib/events-store'
+import { displayableLocation, formatEventDates, plainText } from '@/lib/events'
 
 type Event = {
   title: string
@@ -13,14 +12,6 @@ type Event = {
   href: string
   date?: string
   location?: string
-}
-
-function formatBentoDate(iso: string): string {
-  const d = new Date(iso)
-  const month = d.toLocaleDateString('en-US', { month: 'short' })
-  const day = String(d.getDate()).padStart(2, '0')
-  const weekday = d.toLocaleDateString('en-US', { weekday: 'long' })
-  return `${month} ${day}, ${weekday}`
 }
 
 const PLACEHOLDER_EVENTS: Event[] = [
@@ -46,33 +37,16 @@ const PLACEHOLDER_EVENTS: Event[] = [
 
 async function getHomepageEvents(): Promise<Event[]> {
   try {
-    const all = await kvGet<EventData[]>('events:all')
-    if (!all || all.length === 0) return PLACEHOLDER_EVENTS
-
-    const now = new Date().toISOString()
-    const upcoming = all
-      .filter((e) => e.startsAt >= now)
-      .sort((a, b) => a.startsAt.localeCompare(b.startsAt))
-
-    const seen = new Set<string>()
-    const dedupedByParent = upcoming.filter((e) => {
-      if (seen.has(e.eventId)) return false
-      seen.add(e.eventId)
-      return true
-    })
-
-    const featured = dedupedByParent.filter((e) => e.featured)
-    const rest = dedupedByParent.filter((e) => !e.featured)
-    const selected = [...featured, ...rest].slice(0, 3)
+    const selected = (await getUpcomingEvents()).slice(0, 3)
 
     if (selected.length === 0) return PLACEHOLDER_EVENTS
 
     return selected.map((e) => ({
       title: e.name,
-      description: e.summary || '',
+      description: e.summary || plainText(e.description),
       image: e.imageUrl,
       href: `/events/${e.id}`,
-      date: formatBentoDate(e.startsAt),
+      date: formatEventDates(e),
       location: displayableLocation(e.location) ?? undefined,
     }))
   } catch {
@@ -87,25 +61,13 @@ function BentoCard({ event, size }: { event: Event; size: 'large' | 'small' }) {
       href={event.href}
       className="group relative block h-full overflow-hidden rounded-[12px] bg-black"
     >
-      {event.image ? (
-        <>
-          <Image
-            src={event.image}
-            alt={event.title}
-            fill
-            sizes={isLarge ? '(min-width: 810px) 66vw, 100vw' : '(min-width: 810px) 33vw, 100vw'}
-            className="object-cover object-top"
-            priority={isLarge}
-          />
-          <ProgressiveBlur direction="to left" />
-        </>
-      ) : (
-        <div
-          aria-hidden
-          className="absolute inset-0"
-          style={{ background: 'linear-gradient(135deg, #0066FF 0%, #0041A2 100%)' }}
-        />
-      )}
+      <EventCover
+        id={event.href}
+        imageUrl={event.image}
+        sizes={isLarge ? '(min-width: 810px) 66vw, 100vw' : '(min-width: 810px) 33vw, 100vw'}
+        priority={isLarge}
+      />
+      {event.image && <ProgressiveBlur direction="to left" />}
 
       {/* Persistent scrim so the title is always legible (incl. touch + keyboard). */}
       <div
@@ -135,7 +97,7 @@ function BentoCard({ event, size }: { event: Event; size: 'large' | 'small' }) {
           {event.title}
         </h3>
         {event.description && (
-          <p className="max-w-[36ch] text-[13px] leading-[1.5] text-white/85">
+          <p className="max-w-[36ch] line-clamp-2 text-[13px] leading-[1.5] text-white/85">
             {event.description}
           </p>
         )}

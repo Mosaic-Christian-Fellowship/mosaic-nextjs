@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { kvGet } from '@/lib/kv'
+import { getUpcomingEvents } from '@/lib/events-store'
 import type { EventData } from '@/lib/api'
 import PageHero from '@/components/PageHero'
 import EventsBrowser from './EventsBrowser'
@@ -14,12 +14,7 @@ export const metadata: Metadata = {
 
 async function getAllEvents(): Promise<EventData[]> {
   try {
-    const all = await kvGet<EventData[]>('events:all')
-    if (!all) return []
-    const now = new Date().toISOString()
-    return all
-      .filter((e) => e.startsAt >= now)
-      .sort((a, b) => a.startsAt.localeCompare(b.startsAt))
+    return await getUpcomingEvents()
   } catch {
     return []
   }

@@ -1,12 +1,12 @@
 import { notFound } from 'next/navigation'
-import Image from 'next/image'
 import Link from 'next/link'
 import { sanityFetch } from '@/sanity/sanity.client'
 import { landingPageQuery, allLandingPagesQuery } from '@/sanity/lib/queries'
 import { PortableText, type PortableTextBlock } from '@portabletext/react'
-import { kvGet } from '@/lib/kv'
-import { formatDate, formatEventTime, type EventData } from '@/lib/api'
-import { displayableLocation } from '@/lib/events'
+import { getUpcomingEvents } from '@/lib/events-store'
+import type { EventData } from '@/lib/api'
+import { displayableLocation, formatEventDates, formatEventTimes, plainText } from '@/lib/events'
+import EventCover from '@/components/EventCover'
 import SanitizedRichText from '@/components/SanitizedRichText'
 import PageHero from '@/components/PageHero'
 
@@ -44,15 +44,10 @@ async function getSanityLandingPage(slug: string): Promise<LandingPage | null> {
 
 async function getPcoEvent(id: string): Promise<EventData | null> {
   try {
-    const all = await kvGet<EventData[]>('events:all')
-    return all?.find((e) => e.id === id) ?? null
+    return (await getUpcomingEvents()).find((e) => e.id === id) ?? null
   } catch {
     return null
   }
-}
-
-function stripHtml(html: string): string {
-  return html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim()
 }
 
 export default async function EventDetail({
@@ -99,8 +94,9 @@ function SanityLandingView({ page }: { page: LandingPage }) {
 }
 
 function PcoEventView({ event }: { event: EventData }) {
-  const descriptionPlain = event.description ? stripHtml(event.description) : ''
+  const descriptionPlain = plainText(event.description)
   const summary = event.summary && event.summary !== descriptionPlain ? event.summary : null
+  const times = formatEventTimes(event)
   const showDescription = descriptionPlain && descriptionPlain !== summary
 
   return (
@@ -155,31 +151,28 @@ function PcoEventView({ event }: { event: EventData }) {
           </div>
 
           <aside className="md:col-span-5 flex flex-col gap-4">
-            {event.imageUrl && (
-              <div className="relative aspect-[4/3] rounded-[12px] overflow-hidden bg-[#F5F5F7]">
-                <Image
-                  src={event.imageUrl}
-                  alt={event.name}
-                  fill
-                  sizes="(min-width: 768px) 40vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-            )}
+            <div className="relative aspect-video rounded-[12px] overflow-hidden bg-[#F5F5F7]">
+              <EventCover
+                id={event.id}
+                imageUrl={event.imageUrl}
+                sizes="(min-width: 768px) 40vw, 100vw"
+                priority
+              />
+            </div>
             <div className="flex flex-col gap-3 p-5 rounded-[12px] border border-[#E5E7EB] bg-white">
               <div className="flex flex-col gap-1">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6B7280]">
                   Date
                 </span>
-                <span className="text-[15px] text-[#1E2024]">{formatDate(event.startsAt)}</span>
+                <span className="text-[15px] text-[#1E2024]">{formatEventDates(event)}</span>
               </div>
-              {!event.allDay && (
+              {times && (
                 <div className="flex flex-col gap-1">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6B7280]">
                     Time
                   </span>
                   <span className="text-[15px] text-[#1E2024]">
-                    {formatEventTime(event.startsAt, event.endsAt)}
+                    {times}
                   </span>
                 </div>
               )}
