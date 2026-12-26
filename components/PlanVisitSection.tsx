@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import SectionHeader from './SectionHeader'
 import PlaceholderImage from './PlaceholderImage'
+import type { Photo } from '@/lib/rotating-photos'
 
 const services = [
   {
@@ -20,7 +21,7 @@ const services = [
   },
 ]
 
-export default function PlanVisitSection() {
+export default function PlanVisitSection({ photo }: { photo: Photo }) {
   return (
     <section className="py-16 md:py-24 px-6">
       {/* Phones: the photo is the top of the service-times card. From lg it moves to its own column
@@ -33,9 +34,9 @@ export default function PlanVisitSection() {
           />
         </div>
         <PlaceholderImage
-          src="/what-to-expect-sunday.webp"
-          label="Two people laughing together in their seats on a Sunday at Mosaic"
-          position="64% 35%"
+          src={photo.src}
+          label={photo.alt}
+          position={photo.position}
           aspectRatio="aspect-[544/257] lg:aspect-auto"
           sizes="(min-width: 1024px) 60vw, 100vw"
           className="rounded-t-[12px] rounded-b-none lg:rounded-2xl lg:col-start-2 lg:row-start-1 lg:row-span-3 lg:self-stretch"

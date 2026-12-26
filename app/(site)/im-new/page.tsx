@@ -8,12 +8,15 @@ import JumpLinks from '@/components/JumpLinks'
 import StepRail from '@/components/StepRail'
 import Callout from '@/components/Callout'
 import MinisCapacityNotice from '@/components/MinisCapacityNotice'
+import { choosePhotos, IM_NEW_POOLS } from '@/lib/rotating-photos'
 
 export const metadata: Metadata = {
   title: "I'm New",
   description:
     'Planning your first visit to Mosaic? Service times, what to expect on a Sunday, kids programming, FAQs, and a way to let us know you’re coming.',
 }
+
+export const revalidate = 600
 
 const AGE_GROUPS = [
   'MINIs (ages 2–6)',
@@ -91,6 +94,8 @@ const getToKnowSteps = [
 ]
 
 export default function ImNew() {
+  const { kids } = choosePhotos(IM_NEW_POOLS)
+
   return (
     <div>
       <PageHero
@@ -114,8 +119,9 @@ export default function ImNew() {
       <section id="for-families" className={`py-16 md:py-20 px-6 ${SECTION_OFFSET}`}>
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
           <PlaceholderImage
-            src="/im-new/kids-ministry.webp"
-            label="Children's ministry teachers clapping and cheering"
+            src={kids.src}
+            label={kids.alt}
+            position={kids.position}
             aspectRatio="aspect-[4/3]"
           />
           <div className="flex flex-col gap-6">

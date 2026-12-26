@@ -1,16 +1,24 @@
+import type { CSSProperties } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import type { Photo } from '@/lib/rotating-photos'
 
-export default function FullWidthBanner() {
+export default function FullWidthBanner({ photo }: { photo: Photo }) {
   return (
     <section className="relative min-h-[660px] md:min-h-[720px] flex items-end pt-20 pb-12 md:pb-16 px-6 overflow-hidden bg-black">
       <Image
-        src="/home/banner.webp"
-        alt=""
+        src={photo.src}
+        alt={photo.alt}
         fill
         sizes="100vw"
         priority={false}
-        className="object-cover object-[64%_50%] md:object-center"
+        className="object-cover object-[var(--pos-phone)] md:object-[var(--pos)]"
+        style={
+          {
+            '--pos': photo.position,
+            '--pos-phone': photo.phonePosition ?? photo.position,
+          } as CSSProperties
+        }
       />
       {/* Dark only behind the text, so the face above it stays clear. */}
       <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.85)_0%,rgba(0,0,0,0.7)_35%,rgba(0,0,0,0)_70%)]" />
