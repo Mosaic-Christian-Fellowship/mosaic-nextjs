@@ -27,7 +27,7 @@ export const metadata = draftAwareMetadata(pageMeta, {
 
 const CURRENT_TRIPS: { place: string; work: string[]; photo?: string }[] = [
   { place: 'Africa', work: ['English Camp', 'Prayer Walk'], photo: '/missions/trips/africa.webp' },
-  { place: 'Córdoba, Argentina', work: ['English Camp', 'Pastors Seminar'], photo: '/missions/trips/argentina.webp' },
+  { place: 'Córdoba, Argentina', work: ['English Camp', 'Pastors Seminar'], photo: '/missions/trips/cordoba.webp' },
   { place: 'Cambodia', work: ['English Camp', 'Science VBS'] },
 ]
 
@@ -97,6 +97,28 @@ export default function Missions() {
               </div>
             ))}
           </div>
+          {/* The photo's license requires this credit. Remove it only if the photo changes. */}
+          <p className="-mt-6 text-center text-xs text-[#6B7280] [text-wrap:balance]">
+            Córdoba photo by Nicolás Riofrio, cropped (
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Catedral_cordoba_2.jpg"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-[#1E2024]"
+            >
+              source
+            </a>
+            ,{' '}
+            <a
+              href="https://creativecommons.org/licenses/by-sa/3.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-[#1E2024]"
+            >
+              CC BY-SA 3.0
+            </a>
+            )
+          </p>
           <ToFillIn
             items={[
               {
