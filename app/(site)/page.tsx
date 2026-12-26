@@ -10,12 +10,14 @@ import { sanityFetch } from '@/sanity/sanity.client'
 import { homePageHeroQuery } from '@/sanity/lib/queries'
 import { urlFor } from '@/sanity/lib/image'
 import { resolveHero, type HeroData } from '@/lib/hero'
+import { choosePhotos, HOME_POOLS } from '@/lib/rotating-photos'
 
 export const revalidate = 600
 
 export default async function Home() {
   const hero = await sanityFetch<HeroData | null>(homePageHeroQuery)
   const r = resolveHero(hero)
+  const photos = choosePhotos(HOME_POOLS)
   const imageUrl = r.heroImage
     ? urlFor(r.heroImage)?.width(1920).height(1080).auto('format').url() ?? null
     : null
@@ -30,9 +32,9 @@ export default async function Home() {
         videoUrl={r.videoUrl}
         imageUrl={imageUrl}
       />
-      <PlanVisitSection />
+      <PlanVisitSection photo={photos.sunday} />
       <CommunityEvents />
-      <FullWidthBanner />
+      <FullWidthBanner photo={photos.banner} />
       <StageOfLife />
       <FeaturedSermonSection />
       <ExtendedCut />
