@@ -44,16 +44,15 @@ export default function Hero({
       // Phones: fill the screen but leave 96px so the first line of the next section's heading peeks in whole.
       className="relative min-h-[calc(100svh-96px)] sm:min-h-[600px] md:min-h-[720px] flex items-end sm:items-center overflow-hidden bg-black"
     >
-      {/* objectPosition is centred for /hero-video.mp4 (1920x1080, centre-weighted
-          montage). Retune it if that asset is swapped for differently-framed footage. */}
+      {/* Tablets show only part of the video's width, so they show its left side, which puts
+          the people to the right of the text. Retune if the footage is reframed. */}
       <video
         autoPlay={!reduceMotion}
         muted
         loop={!reduceMotion}
         playsInline
         poster={imageUrl ?? undefined}
-        className="absolute inset-x-0 top-0 w-full h-[calc(100%-180px)] sm:h-full object-cover"
-        style={{ objectPosition: '50% 50%' }}
+        className="absolute inset-x-0 top-0 w-full h-[calc(100%-180px)] sm:h-full object-cover object-center sm:object-[28%_50%] lg:object-center"
       >
         {/* The square cut only matches the built-in video, not one uploaded in Sanity. */}
         {videoUrl === HERO_FALLBACK.videoUrl && (
@@ -64,8 +63,10 @@ export default function Hero({
 
       {/* Phones: the video sits in the upper part so faces clear the text, and fades to
           black behind it. Stops are in px from the bottom, where the text is anchored;
-          181px covers the video's lower edge. */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,1)_181px,rgba(0,0,0,0.7)_300px,rgba(0,0,0,0.4)_400px,rgba(0,0,0,0)_480px)] sm:bg-[linear-gradient(to_right,rgba(0,0,0,0.75)_0%,rgba(0,0,0,0.6)_30%,rgba(0,0,0,0)_60%)]" />
+          181px covers the video's lower edge.
+          Wider screens: --text-x is the left edge of the text column. The scrim stays dark
+          behind the text and is gone 690px later, which is 60% across a 1440px screen. */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,1)_181px,rgba(0,0,0,0.7)_300px,rgba(0,0,0,0.4)_400px,rgba(0,0,0,0)_480px)] sm:[--text-x:max(24px,calc(50vw-552px))] sm:bg-[linear-gradient(to_right,rgba(0,0,0,0.75)_0%,rgba(0,0,0,0.68)_calc(var(--text-x)+480px),rgba(0,0,0,0.4)_calc(var(--text-x)+590px),rgba(0,0,0,0)_calc(var(--text-x)+690px))]" />
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 pt-[104px] pb-6 sm:py-24 w-full">
         <div className="max-w-[300px] sm:max-w-2xl mx-auto sm:mx-0 text-center sm:text-left flex flex-col gap-4 sm:gap-6">
