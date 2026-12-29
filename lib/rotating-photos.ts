@@ -63,7 +63,6 @@ export const HOME_POOLS = {
   banner: [
     { original: '1hVlR7Dc90vmfYopqSTPxxLmKA1KRJYtt', src: '/home/banner.webp', alt: 'A man raising his hand in prayer among others seated with heads bowed', position: '50% 50%', phonePosition: '64% 50%' },
     { original: '1hjDH7KLfkddO41ULmv-Ecuzzad-5-uDs', src: '/home/banner/worship.webp', alt: 'People standing in worship, facing the lyrics on the screen', position: '50% 40%' },
-    { original: DSC04394, src: '/home/banner/tree.webp', alt: 'A large group posing under a tree with orange fall leaves', position: '50% 75%' },
     { original: '1KpuzvknMwSVb0EHdETQ7RLNt4RILlG2u', src: '/home/banner/room.webp', alt: 'The congregation gathered for a group photo behind tables set for a meal', position: '50% 55%' },
   ],
 } satisfies Record<string, Pool>

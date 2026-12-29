@@ -120,12 +120,12 @@ export default async function CommunityEvents() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-[10px]">
-          <div className="md:col-span-8 md:row-span-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-[10px] md:[@media(hover:none)]:gap-y-6">
+          <div className="md:col-span-8 md:row-span-2 md:[@media(hover:none)]:col-span-12 md:[@media(hover:none)]:row-span-1">
             <EventTile event={hero} size="large" />
           </div>
           {rest.map((event) => (
-            <div key={event.id} className="md:col-span-4">
+            <div key={event.id} className="md:col-span-4 md:[@media(hover:none)]:col-span-6">
               <EventTile event={event} size="small" />
             </div>
           ))}
