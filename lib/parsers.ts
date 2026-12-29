@@ -31,6 +31,9 @@ const SPEAKER_BY_RE = /\bby:?\s+((?:(?:Pastor|Rev|Dr)\.?\s+)*)([A-Z][a-zA-Z'’]
 // "Pastor Name" preceded by a closing quote or pipe (catches titles that drop "by").
 const SPEAKER_PASTOR_RE = /(?:["”]|\|)\s*(Pastor\s+[A-Z][a-zA-Z'’]+(?:\s+[A-Z][a-zA-Z'’]+){0,2})\b/i
 
+// `Service “Title”ㅣName`: the separator is U+3163, a Korean vowel that looks like a pipe.
+const KOREAN_BAR_RE = /["“]([^"“”]+)["”]\s*\u3163\s*([A-Z][a-zA-Z'’]+(?:\s+[A-Z][a-zA-Z'’]+){1,3})\s*$/
+
 // The last "by Name" that isn't part of a quoted title, so "Known by Love" keeps its "by".
 function findSpeakerBy(raw: string): RegExpMatchArray | undefined {
   return [...raw.matchAll(SPEAKER_BY_RE)].findLast((m) => {
@@ -62,6 +65,11 @@ function stripSpeakerTail(raw: string): string {
 }
 
 export function parseSermonTitle(raw: string): ParsedSermonTitle {
+  const koreanBarMatch = raw.match(KOREAN_BAR_RE)
+  if (koreanBarMatch) {
+    return { title: koreanBarMatch[1].trim(), speaker: koreanBarMatch[2], seriesHint: null, parsed: true }
+  }
+
   const speaker = extractSpeaker(raw)
 
   // Pattern: Mosaic Christian Fellowship[: / Live: / Live |] "Title" ...

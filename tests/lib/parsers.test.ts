@@ -104,6 +104,16 @@ describe('parseSermonTitle', () => {
   })
 })
 
+describe('parseSermonTitle with a Korean vowel typed as a bar', () => {
+  it('reads the quoted title and the speaker after it', () => {
+    expect(parseSermonTitle('Christmas Service “What Are You Seeking”ㅣDave Park')).toMatchObject({
+      title: 'What Are You Seeking',
+      speaker: 'Dave Park',
+      parsed: true,
+    })
+  })
+})
+
 describe('parseSermonTitle with a titled guest speaker', () => {
   it.each([
     ['Jesus and First Century City Speeches by Dr. Mac Pier', 'Jesus and First Century City Speeches', 'Dr. Mac Pier'],
