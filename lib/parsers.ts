@@ -22,9 +22,11 @@ export interface ParsedSermonTitle {
   parsed: boolean
 }
 
-// "by [Pastor] Name" — captured globally so we can take the LAST match.
+const HONORIFICS: Record<string, string> = { pastor: 'Pastor', rev: 'Rev.', dr: 'Dr.' }
+
+// "by [Pastor | Rev. | Dr.] Name" — captured globally so we can take the LAST match.
 // (Titles can contain mid-phrase "by", e.g., "Walk by Faith" — speaker is the trailing one.)
-const SPEAKER_BY_RE = /\bby:?\s+(Pastor\s+)?([A-Z][a-zA-Z'’]+(?:\s+[A-Z][a-zA-Z'’]+){0,2})\b/gi
+const SPEAKER_BY_RE = /\bby:?\s+((?:(?:Pastor|Rev|Dr)\.?\s+)*)([A-Z][a-zA-Z'’]+(?:\s+[A-Z][a-zA-Z'’]+){0,2})\b/gi
 
 // "Pastor Name" preceded by a closing quote or pipe (catches titles that drop "by").
 const SPEAKER_PASTOR_RE = /(?:["”]|\|)\s*(Pastor\s+[A-Z][a-zA-Z'’]+(?:\s+[A-Z][a-zA-Z'’]+){0,2})\b/i
@@ -41,8 +43,8 @@ function findSpeakerBy(raw: string): RegExpMatchArray | undefined {
 function extractSpeaker(raw: string): string | null {
   const last = findSpeakerBy(raw)
   if (last) {
-    const prefix = last[1] ? 'Pastor ' : ''
-    return `${prefix}${last[2]}`.replace(/\s+/g, ' ').trim()
+    const honorifics = (last[1].match(/[a-z]+/gi) ?? []).map((h) => HONORIFICS[h.toLowerCase()])
+    return [...honorifics, last[2]].join(' ').replace(/\s+/g, ' ').trim()
   }
   const pastorMatch = raw.match(SPEAKER_PASTOR_RE)
   if (pastorMatch) return pastorMatch[1].replace(/\s+/g, ' ').trim()

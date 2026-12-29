@@ -104,6 +104,16 @@ describe('parseSermonTitle', () => {
   })
 })
 
+describe('parseSermonTitle with a titled guest speaker', () => {
+  it.each([
+    ['Jesus and First Century City Speeches by Dr. Mac Pier', 'Jesus and First Century City Speeches', 'Dr. Mac Pier'],
+    ['Mosaic Christian Fellowship Live | "Work, For the Lord is with You" by Rev. Dr. Stephen Coleman', 'Work, For the Lord is with You', 'Rev. Dr. Stephen Coleman'],
+    ['"Life Changing Christ Encounters" by Dr. Ron Walborn | Feb. 4 | Book of Joshua', 'Life Changing Christ Encounters', 'Dr. Ron Walborn'],
+  ])('keeps the whole name in %s', (raw, title, speaker) => {
+    expect(parseSermonTitle(raw)).toMatchObject({ title, speaker })
+  })
+})
+
 describe('parseGroupName', () => {
   it('parses "Demographic FG # (Day @ Location)"', () => {
     const result = parseGroupName('YA Co-Ed FG 1 (Tuesdays @ Dumont)')

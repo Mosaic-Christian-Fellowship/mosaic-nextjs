@@ -39,6 +39,12 @@ export interface PlaylistConfig {
    * series (the playlist is gone) or a hand-kept exclusion list.
    */
   videoIds?: string[]
+  /**
+   * Only for 'series': a playlist the church reuses every year. Returns the series name for
+   * a video published on `date` (YYYY-MM-DD). Videos named differently from `name` form
+   * their own series.
+   */
+  nameForDate?: (date: string) => string
   /** Only for 'excluded': videos in this playlist that stay published. */
   keep?: string[]
 }
@@ -81,6 +87,17 @@ function isMissingPlaylist(err: unknown): boolean {
   return (err as { status?: number } | null)?.status === 404
 }
 
+// Prefer the video's own publish date over the playlist-add date (see PlaylistItem doc).
+// Falls back to publishedAt for fixtures/records that predate that field.
+function videoDate(item: PlaylistItem): string {
+  return (item.videoPublishedAt ?? item.publishedAt).split('T')[0]
+}
+
+function seriesFor(sp: PlaylistConfig, item: PlaylistItem): { id: string; name: string } {
+  const name = sp.nameForDate?.(videoDate(item)) ?? sp.name
+  return { id: name === sp.name ? sp.id : `${sp.id}:${name}`, name }
+}
+
 function toSermonData(
   item: PlaylistItem,
   detail: VideoDetail,
@@ -98,9 +115,7 @@ function toSermonData(
     speaker: parsed.speaker ?? UNATTRIBUTED_SPEAKER,
     seriesId: series?.id ?? null,
     seriesName: series?.name ?? null,
-    // Prefer the video's own publish date over the playlist-add date (see PlaylistItem
-    // doc). Falls back to publishedAt for fixtures/records that predate this field.
-    date: (item.videoPublishedAt ?? item.publishedAt).split('T')[0],
+    date: videoDate(item),
     duration: detail.durationSeconds,
     thumbnail: detail.thumbnail,
     youtubeId: item.videoId,
@@ -154,7 +169,7 @@ export async function syncSermons(playlists: PlaylistConfig[]): Promise<SyncSerm
     }
     for (const item of items) {
       if (!videoToSeries.has(item.videoId)) {
-        videoToSeries.set(item.videoId, { id: sp.id, name: sp.name })
+        videoToSeries.set(item.videoId, seriesFor(sp, item))
       }
       if (!allItemsMap.has(item.videoId)) {
         allItemsMap.set(item.videoId, item)
@@ -259,19 +274,21 @@ export async function syncSermons(playlists: PlaylistConfig[]): Promise<SyncSerm
   )
 
   // 7. Build series records — only series that ended up with at least one sermon.
-  const activeSeries = new Set(sermons.filter((s) => s.seriesId).map((s) => s.seriesId!))
-  const series: SeriesData[] = seriesPlaylists
-    .filter((sp) => activeSeries.has(sp.id))
-    .map((sp) => {
-      const seriesSermons = sermons.filter((s) => s.seriesId === sp.id)
-      return {
-        id: sp.id,
-        name: sp.name,
-        playlistId: sp.id,
-        thumbnail: seriesSermons[0]?.thumbnail ?? null,
-        sermonCount: seriesSermons.length,
-      }
-    })
+  //    A playlist with `nameForDate` can produce several.
+  const series: SeriesData[] = seriesPlaylists.flatMap((sp) => {
+    const byId = new Map<string, SermonData[]>()
+    for (const s of sermons) {
+      if (s.seriesId !== sp.id && !s.seriesId?.startsWith(`${sp.id}:`)) continue
+      byId.set(s.seriesId, [...(byId.get(s.seriesId) ?? []), s])
+    }
+    return Array.from(byId, ([id, seriesSermons]) => ({
+      id,
+      name: seriesSermons[0].seriesName!,
+      playlistId: sp.id,
+      thumbnail: seriesSermons[0].thumbnail,
+      sermonCount: seriesSermons.length,
+    }))
+  })
 
   // No duration floor here. The floor keeps promos out of the SERMON archive;
   // a testimony is often short, and the playlist is curated by staff, so
