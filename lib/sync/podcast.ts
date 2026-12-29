@@ -1,6 +1,6 @@
 import { fetchSpotifyEpisodes, type SpotifyEpisode } from '../spotify'
 import { fetchAppleEpisodes, type AppleEpisode } from '../itunes'
-import { SPOTIFY_SHOW_ID, APPLE_PODCAST_ID } from './config'
+import { SERMON_PODCAST, type PodcastShow } from './config'
 import type { PodcastEpisode } from '../api'
 
 /**
@@ -101,8 +101,10 @@ export function matchAppleLinks(
   return links
 }
 
-export async function syncPodcastEpisodes(): Promise<PodcastEpisode[]> {
-  const spotify = await fetchSpotifyEpisodes(SPOTIFY_SHOW_ID)
+export async function syncPodcastEpisodes(
+  show: PodcastShow = SERMON_PODCAST
+): Promise<PodcastEpisode[]> {
+  const spotify = await fetchSpotifyEpisodes(show.spotifyId)
 
   // fetchSpotifyEpisodes answers [] on missing credentials or a failed auth,
   // which is indistinguishable here from a genuinely empty show. Throwing keeps
@@ -116,7 +118,7 @@ export async function syncPodcastEpisodes(): Promise<PodcastEpisode[]> {
   // still lists in full with Spotify links.
   let apple: AppleEpisode[] = []
   try {
-    apple = await fetchAppleEpisodes(APPLE_PODCAST_ID)
+    apple = await fetchAppleEpisodes(show.appleId)
   } catch (err) {
     console.error(
       'Apple Podcasts lookup failed, listing Spotify links only:',

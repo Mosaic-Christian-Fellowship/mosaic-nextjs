@@ -4,7 +4,7 @@ import { syncSermons, enrichWithSpotify } from '@/lib/sync/sermons'
 import { syncEvents } from '@/lib/sync/events'
 import { syncGroups } from '@/lib/sync/groups'
 import { syncPodcastEpisodes } from '@/lib/sync/podcast'
-import { PLAYLISTS } from '@/lib/sync/config'
+import { EXTENDED_CUT, PLAYLISTS } from '@/lib/sync/config'
 
 export const maxDuration = 60
 
@@ -109,6 +109,19 @@ export async function GET(req: NextRequest) {
     console.error('Podcast sync failed:', msg)
     await kvSetSyncStatus('podcast', false, { error: msg })
     results.podcast = { success: false, error: msg }
+  }
+
+  // Extended Cut, the second podcast, listed on the home page.
+  try {
+    const episodes = await syncPodcastEpisodes(EXTENDED_CUT)
+    await kvSet('extended-cut:episodes', episodes)
+    await kvSetSyncStatus('extended-cut', true, { itemCount: episodes.length })
+    results['extended-cut'] = { success: true, count: episodes.length }
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Unknown error'
+    console.error('Extended Cut sync failed:', msg)
+    await kvSetSyncStatus('extended-cut', false, { error: msg })
+    results['extended-cut'] = { success: false, error: msg }
   }
 
   // A failed source answers 500 so the run shows as failed in Vercel's cron logs. The

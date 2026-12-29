@@ -9,6 +9,24 @@ export const APPLE_PODCAST_ID = '1440078295'
 export const APPLE_PODCAST_SHOW_URL =
   'https://podcasts.apple.com/us/podcast/nj-mosaic-christian-fellowship/id1440078295'
 
+export interface PodcastShow {
+  spotifyId: string
+  appleId: string
+}
+
+export const SERMON_PODCAST: PodcastShow = {
+  spotifyId: SPOTIFY_SHOW_ID,
+  appleId: APPLE_PODCAST_ID,
+}
+
+// The follow-up discussion of the past Sunday's sermon. A separate show from the one above.
+export const EXTENDED_CUT: PodcastShow = {
+  spotifyId: '7ofUh0l0Qpzm6W37D077cg',
+  appleId: '1877706237',
+}
+export const EXTENDED_CUT_SPOTIFY_URL = `https://open.spotify.com/show/${EXTENDED_CUT.spotifyId}`
+export const EXTENDED_CUT_APPLE_URL = `https://podcasts.apple.com/us/podcast/extended-cut/id${EXTENDED_CUT.appleId}`
+
 // kind:
 //   'master'   — the full pool of candidate videos; always exactly one
 //   'series'   — sermon series; videos surface in the archive AND group under the series
