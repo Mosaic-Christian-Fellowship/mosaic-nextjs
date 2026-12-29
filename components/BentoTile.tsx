@@ -15,9 +15,10 @@ interface Props {
    * keyboard focus. Without it the details stay on.
    */
   revealOnHover: boolean
-  /** Shows the details at rest on touch screens, which have no hover. */
-  detailsOnTouch?: boolean
-  /** Makes a large tile stretch to the height of the tiles beside it. */
+  /**
+   * Makes a large tile stretch to the height of the tiles beside it. Without hover the grids
+   * put it on its own row, so its cover isn't cropped.
+   */
   stretch?: boolean
   badge?: ReturnType<typeof eventBadge>
   eyebrow?: string | null
@@ -30,7 +31,7 @@ interface Props {
    * is clickable for a pointer, and the keyboard goes to the buttons.
    */
   actions?: React.ReactNode
-  /** Sits under the cover on phones, which have no hover. */
+  /** Sits under the cover on phones, and on tablets without hover when the details are hidden. */
   caption: React.ReactNode
 }
 
@@ -41,7 +42,6 @@ export default function BentoTile({
   external = false,
   cover,
   revealOnHover,
-  detailsOnTouch = false,
   stretch = true,
   badge,
   eyebrow,
@@ -61,9 +61,7 @@ export default function BentoTile({
       : 'text-[17px] lg:text-[22px]'
   const fade = 'transition-opacity duration-500 ease-smooth'
   const reveal = revealOnHover
-    ? `opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-has-focus-visible:opacity-100 ${fade} ${
-        detailsOnTouch ? '[@media(hover:none)]:opacity-100' : ''
-      }`
+    ? `opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-has-focus-visible:opacity-100 ${fade} md:[@media(hover:none)]:hidden`
     : ''
   const newTab = external ? { target: '_blank', rel: 'noopener noreferrer' } : {}
   const frame = 'group flex h-full flex-col gap-3 rounded-[12px]'
@@ -72,15 +70,17 @@ export default function BentoTile({
     <>
       <div
         className={`relative aspect-video w-full overflow-hidden rounded-[12px] bg-[#1E2024] ${
-          isLarge && stretch ? 'md:aspect-auto md:flex-1' : ''
+          isLarge && stretch
+              ? 'md:aspect-auto md:flex-1 md:[@media(hover:none)]:aspect-video md:[@media(hover:none)]:flex-none'
+              : ''
         }`}
       >
         <div
           className={`absolute inset-0 ${
             revealOnHover
-              ? 'transition-[filter,scale] duration-500 ease-smooth md:group-hover:scale-105 md:group-hover:blur-[14px] md:group-focus-visible:scale-105 md:group-focus-visible:blur-[14px] md:group-has-focus-visible:scale-105 md:group-has-focus-visible:blur-[14px]'
+              ? 'transition-[filter,scale] duration-500 ease-smooth md:group-hover:scale-105 md:group-hover:blur-[14px] md:group-focus-visible:scale-105 md:group-focus-visible:blur-[14px] md:group-has-focus-visible:scale-105 md:group-has-focus-visible:blur-[14px] [@media(hover:none)]:scale-100! [@media(hover:none)]:blur-none!'
               : ''
-          } ${revealOnHover && detailsOnTouch ? 'md:[@media(hover:none)]:blur-[14px]' : ''}`}
+          }`}
         >
           {cover}
         </div>
@@ -94,7 +94,7 @@ export default function BentoTile({
             badge={badge}
             className={`bottom-3 left-3 ${
               revealOnHover
-                ? `md:group-hover:opacity-0 md:group-focus-visible:opacity-0 md:group-has-focus-visible:opacity-0 ${fade}`
+                ? `md:group-hover:opacity-0 md:group-focus-visible:opacity-0 md:group-has-focus-visible:opacity-0 [@media(hover:none)]:opacity-100! ${fade}`
                 : 'md:hidden'
             }`}
           />
@@ -142,7 +142,7 @@ export default function BentoTile({
               unoptimized
               className={`h-auto shrink-0 -translate-x-6 opacity-0 transition-[translate,opacity] duration-500 ease-smooth group-hover:translate-x-0 group-hover:opacity-100 group-hover:delay-200 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:delay-200 group-has-focus-visible:translate-x-0 group-has-focus-visible:opacity-100 group-has-focus-visible:delay-200 motion-reduce:delay-0! lg:mr-1 ${
                 isLarge ? 'w-[29.33px]' : 'w-[22px]'
-              } ${detailsOnTouch ? '[@media(hover:none)]:translate-x-0 [@media(hover:none)]:opacity-100' : ''}`}
+              }`}
             />
           </div>
           {description && (
@@ -158,7 +158,7 @@ export default function BentoTile({
         </div>
       </div>
 
-      <div className="md:hidden">{caption}</div>
+      <div className={`md:hidden ${revealOnHover ? 'md:[@media(hover:none)]:block' : ''}`}>{caption}</div>
     </>
   )
 

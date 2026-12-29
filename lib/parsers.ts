@@ -29,10 +29,18 @@ const SPEAKER_BY_RE = /\bby:?\s+(Pastor\s+)?([A-Z][a-zA-Z'’]+(?:\s+[A-Z][a-zA-
 // "Pastor Name" preceded by a closing quote or pipe (catches titles that drop "by").
 const SPEAKER_PASTOR_RE = /(?:["”]|\|)\s*(Pastor\s+[A-Z][a-zA-Z'’]+(?:\s+[A-Z][a-zA-Z'’]+){0,2})\b/i
 
+// The last "by Name" that isn't part of a quoted title, so "Known by Love" keeps its "by".
+function findSpeakerBy(raw: string): RegExpMatchArray | undefined {
+  return [...raw.matchAll(SPEAKER_BY_RE)].findLast((m) => {
+    const quotesBefore = raw.slice(0, m.index).match(/["“”]/g)?.length ?? 0
+    const insideQuotes = quotesBefore % 2 === 1 && /["”]/.test(raw.slice(m.index))
+    return !insideQuotes
+  })
+}
+
 function extractSpeaker(raw: string): string | null {
-  const byMatches = [...raw.matchAll(SPEAKER_BY_RE)]
-  if (byMatches.length > 0) {
-    const last = byMatches[byMatches.length - 1]
+  const last = findSpeakerBy(raw)
+  if (last) {
     const prefix = last[1] ? 'Pastor ' : ''
     return `${prefix}${last[2]}`.replace(/\s+/g, ' ').trim()
   }
@@ -44,7 +52,7 @@ function extractSpeaker(raw: string): string | null {
 // Strip a trailing "by [...] Name" tail from a title for cleaner display.
 // Conservative: only strip if the match sits within the last 30 chars.
 function stripSpeakerTail(raw: string): string {
-  const m = raw.match(/\bby:?\s+(?:Pastor\s+)?[A-Z][a-zA-Z'’]+(?:\s+[A-Z][a-zA-Z'’]+){0,2}\b/i)
+  const m = findSpeakerBy(raw)
   if (!m || m.index === undefined) return raw
   const matchEnd = m.index + m[0].length
   if (raw.length - matchEnd > 30) return raw

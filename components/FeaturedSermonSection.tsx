@@ -86,7 +86,6 @@ function SermonTile({
         />
       }
       revealOnHover
-      detailsOnTouch
       stretch={stretch}
       eyebrow={sermon.seriesName}
       meta={meta}
@@ -161,11 +160,11 @@ export default async function FeaturedSermonSection() {
         </div>
 
         {/* Two smaller messages: the latest stretches beside them. Fewer: equal tiles. */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-[10px]">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-[10px] md:[@media(hover:none)]:gap-y-6">
           <div
             className={
               rest.length === 2
-                ? 'md:col-span-8 md:row-span-2'
+                ? 'md:col-span-8 md:row-span-2 md:[@media(hover:none)]:col-span-12 md:[@media(hover:none)]:row-span-1'
                 : rest.length === 1
                   ? 'md:col-span-6'
                   : 'md:col-span-12'
@@ -174,7 +173,7 @@ export default async function FeaturedSermonSection() {
             <SermonTile sermon={latest} size="large" stretch={rest.length === 2} />
           </div>
           {rest.map((sermon) => (
-            <div key={sermon.id} className={rest.length === 2 ? 'md:col-span-4' : 'md:col-span-6'}>
+            <div key={sermon.id} className={rest.length === 2 ? 'md:col-span-4 md:[@media(hover:none)]:col-span-6' : 'md:col-span-6'}>
               <SermonTile sermon={sermon} size="small" />
             </div>
           ))}

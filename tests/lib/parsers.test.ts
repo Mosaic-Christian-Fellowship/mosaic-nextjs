@@ -46,6 +46,19 @@ describe('parseSermonTitle', () => {
     expect(result.speaker).toBe('Pastor Gene Joo')
   })
 
+  it('keeps "by" inside a series or quoted title', () => {
+    const known = parseSermonTitle('Guard and Contend: "Known By Love" by Pastor Richard Lee')
+    expect(known.title).toBe('Guard and Contend: "Known By Love"')
+    expect(known.speaker).toBe('Pastor Richard Lee')
+
+    const design = parseSermonTitle('Different by Design: "Money" by Pastor Dave Park')
+    expect(design.title).toBe('Different by Design: "Money"')
+
+    const unnamed = parseSermonTitle('Guard and Contend: "Known By Love"')
+    expect(unnamed.title).toBe('Guard and Contend: "Known By Love"')
+    expect(unnamed.speaker).toBeNull()
+  })
+
   it('captures speaker from "by:" with colon', () => {
     const result = parseSermonTitle('"From Idolatry to Promise" by: Pastor Dave Park')
     expect(result.title).toBe('From Idolatry to Promise')
