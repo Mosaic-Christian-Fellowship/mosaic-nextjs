@@ -4,12 +4,15 @@ import PageHero from '@/components/PageHero'
 import PlaceholderImage from '@/components/PlaceholderImage'
 import TeamGridCrossfade from '@/components/TeamGridCrossfade'
 import CTASection from '@/components/CTASection'
+import { choosePhotos, ABOUT_POOLS } from '@/lib/rotating-photos'
 
 export const metadata: Metadata = {
   title: 'About',
   description:
     'Who we are at Mosaic Christian Fellowship — our mission to Reach, Embrace, and Disciple, what we believe, and the story behind the name.',
 }
+
+export const revalidate = 600
 
 const CORE_VALUES = [
   'Gospel Centered',
@@ -36,6 +39,8 @@ const STATEMENT_OF_FAITH = [
 ]
 
 export default function About() {
+  const { whoWeAre } = choosePhotos(ABOUT_POOLS)
+
   return (
     <div>
       <PageHero
@@ -62,8 +67,9 @@ export default function About() {
             </p>
           </div>
           <PlaceholderImage
-            src="/about/who-we-are.webp"
-            label="People from Mosaic gathered outdoors at a congregational retreat"
+            src={whoWeAre.src}
+            label={whoWeAre.alt}
+            position={whoWeAre.position}
             aspectRatio="aspect-[4/3]"
           />
         </div>
