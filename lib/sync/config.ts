@@ -86,8 +86,8 @@ export const PLAYLISTS: PlaylistConfig[] = [
   // These entries take precedence over the live playlists.
   //
   // An entry with `nameForDate` is a playlist the church reuses every year, so the year in
-  // the series name comes from each video's date. `name` is the
-  // season that keeps the plain playlist id, so leave it as is in later years.
+  // the series name comes from each video's date. `name` is the season that keeps the plain
+  // playlist id, so leave it as is in later years.
   { id: 'PLV7YfeUWx0bU', name: 'Guard and Contend (2026)', kind: 'series' },
   { id: 'PLEkN7-wwFrmg', name: 'Advent', kind: 'series' },
   { id: 'PLa7MUUaBoWM4', name: 'Different by Design (2026)', kind: 'series' },
