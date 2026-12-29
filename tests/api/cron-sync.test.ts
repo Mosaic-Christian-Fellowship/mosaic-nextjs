@@ -118,6 +118,17 @@ describe('GET /api/cron/sync', () => {
     expect(mockedKv.kvSet).toHaveBeenCalledWith('sermons:all', [{ id: 'v1' }])
   })
 
+  it('keeps the two podcasts in separate cache keys', async () => {
+    mockedPodcast.syncPodcastEpisodes.mockImplementation(
+      async (show) => [{ id: show ? 'extended-cut' : 'sermon' }] as never
+    )
+
+    await GET(request())
+
+    expect(mockedKv.kvSet).toHaveBeenCalledWith('podcast:episodes', [{ id: 'sermon' }])
+    expect(mockedKv.kvSet).toHaveBeenCalledWith('extended-cut:episodes', [{ id: 'extended-cut' }])
+  })
+
   it('writes each category to its own cache key', async () => {
     mockedSermons.syncSermons.mockResolvedValue({
       sermons: [],

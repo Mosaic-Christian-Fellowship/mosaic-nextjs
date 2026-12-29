@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { kvSet, kvSetSyncStatus } from '@/lib/kv'
 import { syncPodcastEpisodes } from '@/lib/sync/podcast'
+import { EXTENDED_CUT } from '@/lib/sync/config'
 
 export const maxDuration = 60
 
 /**
- * Manual podcast refresh, mirroring /api/admin/sync-sermons. The daily cron
+ * Manual refresh of both podcasts, mirroring /api/admin/sync-sermons. The daily cron
  * covers the normal case; this exists for the maintainer to pull a new episode
  * in immediately after it publishes, without waiting for 09:00 UTC.
  */
@@ -20,9 +21,14 @@ export async function GET(req: NextRequest) {
     await kvSet('podcast:episodes', episodes)
     await kvSetSyncStatus('podcast', true, { itemCount: episodes.length })
 
+    const extendedCut = await syncPodcastEpisodes(EXTENDED_CUT)
+    await kvSet('extended-cut:episodes', extendedCut)
+    await kvSetSyncStatus('extended-cut', true, { itemCount: extendedCut.length })
+
     return NextResponse.json({
       ok: true,
       episodeCount: episodes.length,
+      extendedCutCount: extendedCut.length,
       appleLinked: episodes.filter((e) => e.appleUrl).length,
       syncedAt: new Date().toISOString(),
     })
