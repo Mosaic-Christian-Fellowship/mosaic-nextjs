@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { syncSermons, MIN_SERMON_DURATION_SECONDS, type PlaylistConfig } from '@/lib/sync/sermons'
+import { PLAYLISTS as LIVE_PLAYLISTS } from '@/lib/sync/config'
 import { UNATTRIBUTED_SPEAKER } from '@/lib/parsers'
 import * as youtube from '@/lib/youtube'
 
@@ -429,6 +430,47 @@ describe('syncSermons', () => {
       expect(result.sermons.map((s) => s.id)).toEqual(['sermon'])
       expect(result.categories.testimonies.map((v) => v.id)).toEqual(['t1'])
     })
+  })
+})
+
+describe('syncSermons with playlists the church reuses every year', () => {
+  const ADVENT = 'PLDl3KhJZdQ-8'
+  const CONSECRATE = 'PLJ9zQKneZnJ8'
+  const videos: Record<string, [id: string, published: string][]> = {
+    [ADVENT]: [['nye26', '2027-01-01'], ['xmas26', '2026-12-27'], ['nye25', '2026-01-01'], ['xmas25', '2025-12-22']],
+    [CONSECRATE]: [['easter27', '2027-03-28'], ['jan27', '2027-01-06'], ['easter26', '2026-04-06']],
+  }
+
+  it('names each season from the video date and lists the seasons separately', async () => {
+    mockedYt.fetchPlaylistItems.mockImplementation(async (plId) =>
+      (videos[plId] ?? []).map(([videoId, date], position) => ({
+        videoId, title: videoId, publishedAt: `${date}T03:00:00Z`, position,
+      }))
+    )
+    mockedYt.fetchVideoDetails.mockImplementation(async (ids) =>
+      ids.map((id) => ({ id, title: id, description: '', thumbnail: 't', durationSeconds: 4000 }))
+    )
+
+    const { sermons, series } = await syncSermons(LIVE_PLAYLISTS)
+
+    expect(Object.fromEntries(sermons.map((s) => [s.id, s.seriesName]))).toEqual({
+      nye26: 'Advent & New Years Eve (2026)',
+      xmas26: 'Advent & New Years Eve (2026)',
+      nye25: 'Advent & New Years Eve (2025)',
+      xmas25: 'Advent & New Years Eve (2025)',
+      easter27: 'Holy Week Consecrate & Easter (2027)',
+      jan27: 'Consecrate (January 2027)',
+      easter26: 'Holy Week Consecrate & Easter (2026)',
+    })
+    expect(series.map((s) => [s.name, s.sermonCount]).sort()).toEqual([
+      ['Advent & New Years Eve (2025)', 2],
+      ['Advent & New Years Eve (2026)', 2],
+      ['Consecrate (January 2027)', 1],
+      ['Holy Week Consecrate & Easter (2026)', 1],
+      ['Holy Week Consecrate & Easter (2027)', 1],
+    ])
+    expect(new Set(series.map((s) => s.id)).size).toBe(series.length)
+    expect(sermons.find((s) => s.id === 'xmas25')?.seriesId).toBe(ADVENT)
   })
 })
 

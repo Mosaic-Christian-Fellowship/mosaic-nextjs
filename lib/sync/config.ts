@@ -27,6 +27,9 @@ export const EXTENDED_CUT: PodcastShow = {
 export const EXTENDED_CUT_SPOTIFY_URL = `https://open.spotify.com/show/${EXTENDED_CUT.spotifyId}`
 export const EXTENDED_CUT_APPLE_URL = `https://podcasts.apple.com/us/podcast/extended-cut/id${EXTENDED_CUT.appleId}`
 
+const year = (date: string) => Number(date.slice(0, 4))
+const month = (date: string) => Number(date.slice(5, 7))
+
 // kind:
 //   'master'   — the full pool of candidate videos; always exactly one
 //   'series'   — sermon series; videos surface in the archive AND group under the series
@@ -81,19 +84,36 @@ export const PLAYLISTS: PlaylistConfig[] = [
   // An entry with `videoIds` is a playlist the channel no longer has. It is not fetched;
   // the ids keep the series name (and `?series=<id>`) on sermons already in the archive.
   // These entries take precedence over the live playlists.
+  //
+  // An entry with `nameForDate` is a playlist the church reuses every year, so the year in
+  // the series name comes from each video's date. `name` is the
+  // season that keeps the plain playlist id, so leave it as is in later years.
   { id: 'PLV7YfeUWx0bU', name: 'Guard and Contend (2026)', kind: 'series' },
   { id: 'PLEkN7-wwFrmg', name: 'Advent', kind: 'series' },
   { id: 'PLa7MUUaBoWM4', name: 'Different by Design (2026)', kind: 'series' },
-  { id: 'PLG6ycQOcF6LA', name: 'Family Series (2026)', kind: 'series' },
-  { id: 'PLJ9zQKneZnJ8', name: 'Holy Week Consecrate & Easter (2026)', kind: 'series' },
-  { id: 'PLGxoIkT6QRl0', name: 'Mosaic Vision Series (2026)', kind: 'series' },
+  { id: 'PLG6ycQOcF6LA', name: 'Family Series (2026)', kind: 'series', nameForDate: (d) => `Family Series (${year(d)})` },
+  {
+    id: 'PLJ9zQKneZnJ8',
+    name: 'Holy Week Consecrate & Easter (2026)',
+    kind: 'series',
+    // Holds both the January Consecrate week and Holy Week.
+    nameForDate: (d) =>
+      month(d) <= 2 ? `Consecrate (January ${year(d)})` : `Holy Week Consecrate & Easter (${year(d)})`,
+  },
+  { id: 'PLGxoIkT6QRl0', name: 'Mosaic Vision Series (2026)', kind: 'series', nameForDate: (d) => `Mosaic Vision Series (${year(d)})` },
   { id: 'PLcVnilxMSYGLTHy8xjdb3CaIB0axomgxd', name: 'The God of Promise (2026)', kind: 'series' },
   { id: 'PLI4jKi9SCPLc', name: 'Unshaken Faith (2026)', kind: 'series' },
   { id: 'PLYul7S3Q4m4k', name: '1 Thessalonians (2025)', kind: 'series' },
-  { id: 'PLDl3KhJZdQ-8', name: 'Advent & New Years Eve (2025)', kind: 'series' },
+  {
+    id: 'PLDl3KhJZdQ-8',
+    name: 'Advent & New Years Eve (2025)',
+    kind: 'series',
+    // The New Year's Eve service is published on January 1 but belongs to the old year.
+    nameForDate: (d) => `Advent & New Years Eve (${month(d) === 1 ? year(d) - 1 : year(d)})`,
+  },
   { id: 'PLcVnilxMSYGI3tJD8kfKVO8JdTDuw416N', name: 'Healing, Anchoring, Thriving (2025)', kind: 'series' },
   { id: 'PLKjuun3vlVUc', name: 'Holy Week Consecrate & Easter (2025)', kind: 'series', videoIds: RETIRED_SERIES['PLKjuun3vlVUc'] },
-  { id: 'PLOnz-mzXgTP0', name: 'Missions Month (2025)', kind: 'series' },
+  { id: 'PLOnz-mzXgTP0', name: 'Missions Month (2025)', kind: 'series', nameForDate: (d) => `Missions Month (${year(d)})` },
   { id: 'PLOzuzO5YDkjA', name: 'Mosaic Vision Series (2025)', kind: 'series', videoIds: RETIRED_SERIES['PLOzuzO5YDkjA'] },
   { id: 'PLYDsYYw1YC18', name: 'Nehemiah (2025)', kind: 'series' },
   { id: 'PLD_nH7f2HsPM', name: 'Unfamiliar Prophets (2025)', kind: 'series' },
