@@ -114,6 +114,13 @@ describe('parseSermonTitle with a Korean vowel typed as a bar', () => {
   })
 })
 
+describe('parseSermonTitle with a featured guest', () => {
+  it.each(['ft. Ruby', 'feat. Ruby', 'featuring Ruby'])('leaves "%s" out of the speaker name', (guest) => {
+    expect(parseSermonTitle(`"A Title" by Pastor Richard ${guest}`).speaker).toBe('Pastor Richard')
+    expect(parseSermonTitle(`"A Title" | Pastor Richard ${guest}`).speaker).toBe('Pastor Richard')
+  })
+})
+
 describe('parseSermonTitle with a titled guest speaker', () => {
   it.each([
     ['Jesus and First Century City Speeches by Dr. Mac Pier', 'Jesus and First Century City Speeches', 'Dr. Mac Pier'],

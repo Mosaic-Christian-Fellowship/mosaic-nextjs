@@ -26,10 +26,11 @@ const HONORIFICS: Record<string, string> = { pastor: 'Pastor', rev: 'Rev.', dr: 
 
 // "by [Pastor | Rev. | Dr.] Name" — captured globally so we can take the LAST match.
 // (Titles can contain mid-phrase "by", e.g., "Walk by Faith" — speaker is the trailing one.)
-const SPEAKER_BY_RE = /\bby:?\s+((?:(?:Pastor|Rev|Dr)\.?\s+)*)([A-Z][a-zA-Z'’]+(?:\s+[A-Z][a-zA-Z'’]+){0,2})\b/gi
+// The name stops before "ft.", "feat." or "featuring", so a featured guest isn't read as a surname.
+const SPEAKER_BY_RE = /\bby:?\s+((?:(?:Pastor|Rev|Dr)\.?\s+)*)([A-Z][a-zA-Z'’]+(?:\s+(?!(?:ft|feat|featuring)\b)[A-Z][a-zA-Z'’]+){0,2})\b/gi
 
 // "Pastor Name" preceded by a closing quote or pipe (catches titles that drop "by").
-const SPEAKER_PASTOR_RE = /(?:["”]|\|)\s*(Pastor\s+[A-Z][a-zA-Z'’]+(?:\s+[A-Z][a-zA-Z'’]+){0,2})\b/i
+const SPEAKER_PASTOR_RE = /(?:["”]|\|)\s*(Pastor\s+[A-Z][a-zA-Z'’]+(?:\s+(?!(?:ft|feat|featuring)\b)[A-Z][a-zA-Z'’]+){0,2})\b/i
 
 // `Service “Title”ㅣName`: the separator is U+3163, a Korean vowel that looks like a pipe.
 const KOREAN_BAR_RE = /["“]([^"“”]+)["”]\s*\u3163\s*([A-Z][a-zA-Z'’]+(?:\s+[A-Z][a-zA-Z'’]+){1,3})\s*$/
